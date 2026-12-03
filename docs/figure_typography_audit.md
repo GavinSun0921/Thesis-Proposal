@@ -1,5 +1,7 @@
 # 全部插图规范与可读性问题汇总
 
+2026-11-27 补记：图 6 已换为 [CoFuse4D 论文稿方法图](../latex/figures/chapters/ch01-basis/cofuse4d-method/figure.pdf)，其后新增新视角合成与关键点迁移结果图。下文图号、页码与字号记录对应 2026-11-01 快照。
+
 更新日期：2026-11-01。对象仍为当前报告的 **13 张活动插图**，以[当前阅读版 PDF](../latex/build/main.pdf)为入文依据；该文件共39页，已按本轮字体配置重建。图号、图题和图源与[图件清单](../latex/figures/manifest.json)核对。本轮调整了可编辑图件并重建报告。
 
 优先问题仍集中在 **图3–5的普通文字过小**，以及 **图3–5的预测数量与现有统计口径不一致**。图1已按“观测—当前状态—未来预测—行动—反馈”主线重新组织，删除解释句并放大必要标签；图1、图5及图8–13的数学字形和相关图文记号已统一。6处先图后首次引述、图6–7的局部可读性及说明问题仍待处理。图2当前清晰度没有确认缺陷；图6–7主要是局部可读性和说明不足。问题类别存在交叉，不能直接相加作为问题图数量。
@@ -31,12 +33,12 @@
 
 | 图及图源 | 当前页码 | 普通文字约字号 | 主要问题和优先级 |
 | --- | --- | --- | --- |
-| 1 [感知—预测—行动闭环](../latex/figures/chapters/ch01-basis/world-model-loop/diagram.svg) | p.3（1） | **7.1–9.8 pt** | 已删去不适合放在图内的解释句，以“观测—当前状态—未来预测—行动—反馈”重排主线；“场景状态”作为小标题，几何、语义、运动用等宽标签并排呈现。普通文字已高于七号下限。数学字形使用正文Computer Modern，o、s、a为粗正体向量，t为标量斜体，并保留帽号和下标。 |
+| 1 [感知—预测—行动闭环](../latex/figures/chapters/ch01-basis/world-model-loop/diagram.svg) | p.3（1） | **7.1–9.8 pt** | 已删去不适合放在图内的解释句，以“观测—当前表征—未来预测—行动—反馈”重排主线；“场景表征”作为小标题，几何、语义、运动用等宽标签并排呈现。普通文字已高于七号下限。数学字形使用正文Computer Modern，o、s、a为粗正体向量，t为标量斜体，并保留帽号和下标。 |
 | 2 [在轨维护信息图](../latex/figures/chapters/ch01-basis/spacecraft-maintenance/figure.pptx)（[正文PDF](../latex/figures/chapters/ch01-basis/spacecraft-maintenance/figure.pdf)） | p.4（2） | 可编辑文字；未反推入文字号 | **P3/来源待核**：PPTX含11个可编辑文字对象和1张内嵌位图；当前PDF嵌入SimHei，与用户确认的黑体设置一致。尚未独立核清底图与NASA RRM-P2案例的对应及素材来源；未确认有清晰度问题。 |
 | 3 [四维重建时间轴](../latex/figures/chapters/ch01-basis/reconstruction-timeline/diagram.svg) | p.5（3） | **4.83–9.92 pt** | **P1**：Dynamic 3D Gaussians、Consistent Instance Field等长标题约4.83 pt，Shape of Motion约5.35 pt，低于七号；“2026预测≈300”无配套预测依据。另有先图后文、曲线缺少说明及灰度分类难辨问题。 |
 | 4 [世界模型时间轴](../latex/figures/chapters/ch01-basis/world-model-evolution/diagram.svg) | p.7（5） | **4.56–10.00 pt** | **P1**：会议/来源行约4.56 pt、年份约4.76 pt，低于七号；“2026预测≈800”缺少依据。等距压缩多年区间，不适合直接表达定量年度趋势；部分虚线卡片未解释，灰度分类较弱。 |
 | 5 [动作学习时间轴](../latex/figures/chapters/ch01-basis/action-learning-timeline/diagram.svg) | p.9（7） | **4.83–9.92 pt** | **P1**：Move-Then-Operate约4.83 pt，Diffusion Policy/Action-Sketcher约5.35 pt，低于七号；“2026预测≈800”缺少依据。横轴跳年仍等距，另有先图后文及灰度分类问题。图题已解释†，无需重复补充。 |
-| 6 [CoFuse4D方法框架](../latex/figures/chapters/ch01-basis/cofuse4d-method/diagram.tex) | p.11（9） | 6.58–9.17 pt | **P2**：小灰字“单目视频”“联合更新”“输出”等对比偏弱；A–D面板之间没有主数据流箭头；PCK@24框内77.1→86.5未标百分号，精度与正文77.15%→86.54%不同。普通标签未发现低于七号。 |
+| 6 CoFuse4D 方法框架（旧 TikZ 图） | p.11（9） | 6.58–9.17 pt | **P2**：小灰字“单目视频”“联合更新”“输出”等对比偏弱；A–D面板之间没有主数据流箭头；PCK@24框内77.1→86.5未标百分号，精度与正文77.15%→86.54%不同。普通标签未发现低于七号。 |
 | 7 [PS-VLA方法框架](../latex/figures/chapters/ch01-basis/psvla-method/diagram.tex) | p.12（10） | 6.89–9.36 pt | **P2**：底部状态、公式和小注释密集，灰字与彩色细线在灰度下偏弱；投影符号C的函数/矩阵用法需说明。中文字体已按SimSun配置，公式沿用正文Computer Modern；未见视觉缺字或确定的公式重叠。 |
 | 8 [研究框架](../latex/figures/chapters/ch02-content/research-framework/diagram.svg) | p.13（11） | 7.86–11.30 pt | 预测输入已标为“预测相关表征”，总产出和预期成果统一表述为连续动态世界表征及其持续维护；下标`r_t`保留并正确排版。**P3**：两科学问题与四研究内容没有映射连线，等宽布局容易被读成2+2归属，需澄清而非直接判为研究关系错误。 |
 | 9 [总体技术路线](../latex/figures/chapters/ch03-plan/overall-technical-route/diagram.svg) | p.19（17） | 7.37–10.81 pt | G/C/M/Z/E、R(t)及其他公式记号已按正文花体和Computer Modern公式字族统一；动态场景产出标为连续动态世界表征，结构变化范围扩为结构关系变化。辅助说明较小但当前可辨，未见裁切或遮挡。 |

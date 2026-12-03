@@ -1,0 +1,87 @@
+\documentclass[tikz]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{graphicx}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}}{%
+  \IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{}}
+\IfFontExistsTF{SimHei}{\setCJKfamilyfont{zhhei}{SimHei}}{%
+  \IfFontExistsTF{Heiti SC}{\setCJKfamilyfont{zhhei}{Heiti SC}}{}}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{observed}{HTML}{087C8C}
+\definecolor{query}{HTML}{55418C}
+\definecolor{rulegray}{HTML}{81909E}
+\definecolor{insetbg}{HTML}{F4F6F8}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm, y=1mm,
+  every node/.style={inner sep=0pt, font=\fontsize{9}{11}\selectfont},
+  panel label/.style={font=\heiti\fontsize{10}{12}\selectfont},
+  inset label/.style={font=\fontsize{8}{10}\selectfont},
+  photo/.style={anchor=north west, outer sep=0pt},
+]
+  \draw[rulegray!80!black, line width=.5pt] (-2.7,1.3) rectangle (158.7,94.7);
+
+  \node[panel label, anchor=north west] at (0,92) {（a）保留训练帧（相机 0）};
+  \node[anchor=north east] at (156,92) {采样步长 4};
+  % These viewports reproduce the presentation's fractional crop of the original 360 x 480 images.
+  \foreach \left/\frame in {6/248,106/252} {
+    \node[photo] at (\left,86) {
+      \includegraphics[viewport=0 209.28 360 387.84,clip,width=44mm]{assets/cam0-\frame.png}
+    };
+  }
+
+  \filldraw[fill=insetbg, draw=rulegray!50, line width=.35pt] (53,64.2) rectangle (103,86);
+  \node[inset label] at (78,82.7) {相机 0 轨迹（俯视放大）};
+  % The five projected camera centers retain the relative placement of slide 7.
+  \draw[observed, line width=.7pt]
+    (59,73.8) -- (69.3,73.5) -- (78.3,74.0) -- (87.4,74.4) -- (97,73.8);
+  \draw[observed, -{Stealth[length=1.3mm]}, line width=.55pt] (73,73.7) -- (76,73.87);
+  \foreach \px/\py in {59/73.8,97/73.8} {
+    \draw[observed, fill=observed!8, line width=.35pt]
+      (\px,\py) -- (\px-2.2,\py+4.1) -- (\px+1.6,\py+4.4) -- cycle;
+    \draw[observed, -{Stealth[length=.85mm]}, line width=.35pt] (\px,\py) -- (\px-.35,\py+3.9);
+    \fill[observed] (\px,\py) circle[radius=.63mm];
+  }
+  \foreach \px/\py in {69.3/73.5,78.3/74.0} {
+    \filldraw[white, draw=observed, line width=.5pt] (\px,\py) circle[radius=.43mm];
+  }
+  \filldraw[white, draw=query, line width=.8pt] (87.4,74.4) circle[radius=.8mm];
+  \node[inset label] at (59,70.6) {248};
+  \node[inset label, text=query] at (87.4,70.6) {251};
+  \node[inset label] at (97,70.6) {252};
+  \node[inset label] at (78,66.5) {0.13 s 内平移 1.7 cm、旋转 2.7°};
+
+  \draw[rulegray, -{Stealth[length=1.7mm]}, line width=.55pt] (21,61) -- (135,61);
+  \foreach \px/\frame in {28/248,128/252} {
+    \draw[rulegray, line width=.35pt] (\px,64.2) -- (\px,61);
+    \fill[observed] (\px,61) circle[radius=.87mm];
+    \node at (\px,56.7) {第 \frame\ 帧};
+  }
+  \filldraw[white, draw=query, line width=1pt] (103,61) circle[radius=1mm];
+  \node[text=query] at (103,56.7) {留出第 251 帧};
+
+  \draw[rulegray!50, line width=.35pt] (0,51.5) -- (156,51.5);
+  \node[panel label, anchor=west] at (0,47.9) {（b）第 251 帧的新视角对比（相机 2）};
+  \node[anchor=east] at (156,47.9) {LPIPS $\downarrow$};
+  \foreach \left/\file/\method/\score in {
+      0/reference/留出参考/局部放大,
+      39.5/mosca/MoSca/0.368,
+      79/se3bsplinegs/SE3BSplineGS/0.679,
+      118.5/cofuse4d/CoFuse4D/\textbf{0.201}
+  } {
+    \node[anchor=south] at (\left+18.75,40.35) {\method};
+    \node[photo] at (\left,39.4) {
+      \includegraphics[viewport=0 170.9952 360 360.96,clip,width=37.5mm]{assets/cam2-251-\file.png}
+    };
+    % Identical box and detail viewport in all four renderings.
+    \draw[white, line width=.65pt] (\left+17.175,37.05) rectangle (\left+31.3125,23.0);
+    \node[photo] at (\left,17.35) {
+      \includegraphics[viewport=164.88 203.52 300.6 338.4,clip,width=13.3mm]{assets/cam2-251-\file.png}
+    };
+    \node at (\left+24.8,10.7) {\score};
+  }
+\end{tikzpicture}
+\end{document}

@@ -9,8 +9,8 @@
       "output": "chapters/ch01-basis/world-model-loop/figure.pdf",
       "format": "editable SVG with embedded image resources; math outlined in Computer Modern",
       "included": true,
-      "source_sha256": "7e22c6212555597efb85de3231381ffa1f1512a2ccd2549ac11620f11a69c7f2",
-      "output_sha256": "ac433bd2954a830c10256568788ce16d44c2e4fe398beed83b7df4af2b8bfad6"
+      "source_sha256": "cbe0aa175a356a65239bce804bab38b06109e488e3787458309061089b1c442b",
+      "output_sha256": "e3c8110faa705a62621eb26003a89cfbd68d5b4dbd490de87d76073c2efb17d6"
     },
     "ch01.spacecraft-maintenance": {
       "chapter": "1.1",
@@ -19,8 +19,8 @@
       "output": "chapters/ch01-basis/spacecraft-maintenance/figure.pdf",
       "format": "editable PowerPoint with 11 text objects and one embedded image; PDF text uses embedded SimHei",
       "included": true,
-      "source_sha256": "88affe504d83a99d09fe94d87efafda8ad95a8e6f5eac145cadd8acaf47d6b21",
-      "output_sha256": "c40cdd5d38a3f35ed5ce2edae409f52be15aa13984d625dba57b34df42f5e9d3"
+      "source_sha256": "4cbef43535ff4c864b92d7f161cd8d36b8db7786ca4b4025cece25fe30ce1439",
+      "output_sha256": "567230c07fa3f76441660cb96d062528e0ccd72df40e2c532602e7412a8c88d9"
     },
     "ch01.reconstruction-timeline": {
       "chapter": "1.2.1",
@@ -29,8 +29,8 @@
       "output": "chapters/ch01-basis/reconstruction-timeline/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "d558c9e105b6f623d9e50f3ab0abecd592db3fd4ab2573a7f1a6f272645505f3",
-      "output_sha256": "be4ba260a9c55b48a03773654b749d209e2b78e4987237766e6de9bf38c2ca19"
+      "source_sha256": "791cdb796385602679c9fd3c8ea491f3a53f96f6e43b3d5bb8b49d68e932cc9d",
+      "output_sha256": "3c74acf4d41d4cc208df5d2ffa809db5a2ad1f01b64549ee015005145d7a3ad4"
     },
     "ch01.world-model-evolution": {
       "chapter": "1.2.2",
@@ -39,8 +39,8 @@
       "output": "chapters/ch01-basis/world-model-evolution/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "e5126026b86a10c2571feceb08d004f626f4a87afde0a002c399a1edc51cdc02",
-      "output_sha256": "852ae40e4ac0e069ea4e9c3e292528639dc3237f902766e064c7f6cf76da26d6"
+      "source_sha256": "1ccd128c1552d530662168655a3fcf980288d70ecf652ba11fb7b983c875a20b",
+      "output_sha256": "5669b1e2600603bd50770ed5220b10c47bdd9e02926b13eb3ec9c130135ac460"
     },
     "ch01.action-learning-timeline": {
       "chapter": "1.2.3",
@@ -49,25 +49,44 @@
       "output": "chapters/ch01-basis/action-learning-timeline/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "7866646a51b4589a3969a8ad8d5462ae39832f8748b9e31144576d72b0af265f",
-      "output_sha256": "170cb27685805778bc4937da3210101e4ce489569f0e0871c5162b106dbaec0b"
+      "source_sha256": "8d3be258439fc913d3b253ee22da2e2404c8ecea56177047f3efec1dcb460ac3",
+      "output_sha256": "66330cf32652e8d97d8fd363a300ff30966244b83dc5011eede2438f184f3551"
     },
     "ch01.cofuse4d-method": {
       "chapter": "1.3.1",
       "caption": "CoFuse4D 的方法框架",
-      "source": "chapters/ch01-basis/cofuse4d-method/diagram.tex",
-      "assets": "chapters/ch01-basis/cofuse4d-method/assets/",
-      "output": null,
-      "format": "TikZ included and compiled in main report",
+      "source": null,
+      "output": "chapters/ch01-basis/cofuse4d-method/figure.pdf",
+      "format": "Author manuscript vector PDF with embedded example images",
       "included": true,
-      "source_sha256": "d8c055517976e272c84179af761d379f7f0b240ba20957b689c9e00a91a609ee",
+      "output_sha256": "bb810211793bca9c0ca4034add9e2e008587a4edcda788753ac243b1aa51201b"
+    },
+    "ch01.cofuse4d-novel-view": {
+      "chapter": "1.3.1",
+      "caption": "DyCheck wheel 序列的新视角合成",
+      "source": null,
+      "output": "chapters/ch01-basis/cofuse4d-novel-view/figure.pdf",
+      "format": "Author manuscript PDF limited to the visible novel-view figure",
+      "included": true,
+      "output_sha256": "b741ff648468273c0a58331c2893395af270e7b2f4c1b96f456752a679e6b907"
+    },
+    "ch01.cofuse4d-temporal-reconstruction": {
+      "chapter": "1.3.1",
+      "caption": "DyCheck paper-windmill 序列的留出时刻新视角重建",
+      "source": "chapters/ch01-basis/cofuse4d-temporal-reconstruction/diagram.tex",
+      "assets": "chapters/ch01-basis/cofuse4d-temporal-reconstruction/assets",
+      "output": "chapters/ch01-basis/cofuse4d-temporal-reconstruction/figure.pdf",
+      "format": "standalone XeLaTeX figure using original frames and renderings from CoFuse4D slide 7",
+      "included": true,
+      "source_sha256": "3a90586f86a1347211214c058eb92d8d9ba385f7ebd2f26e8b810f5e0606c215",
+      "output_sha256": "984500a2725a6db5e6b05dc4769024346f8de4c304da026735fa6b1d17ab00fe",
       "asset_sha256": {
-        "chapters/ch01-basis/cofuse4d-method/assets/depth_118.png": "dcf8e1ecec698d24f99f21fac917a2703418b3d72edc856ca8b69ecff34958cc",
-        "chapters/ch01-basis/cofuse4d-method/assets/identity_118.png": "5276d76e340d72f66ef5e9478b569369427161ea6e274d2649a80aad36cff3af",
-        "chapters/ch01-basis/cofuse4d-method/assets/input_00000.png": "d95bbec8a4b18f181a3f66efb8a2ed7cbd07dd6d99cbcd8e02e16ffa591809bb",
-        "chapters/ch01-basis/cofuse4d-method/assets/input_00118.png": "07c18ec3ab070f131a67f4f2889da6c5ae48076b25060046050df593e9bcb8ce",
-        "chapters/ch01-basis/cofuse4d-method/assets/input_00237.png": "24f6c9a813de2f150ce623460ab99b3a842763686b66e98483f27392d4ad248f",
-        "chapters/ch01-basis/cofuse4d-method/assets/track_overlay_118.png": "0d020b23371dc03e165189fc5d56639feea45cd6b08668fe45602ab8e37710d9"
+        "chapters/ch01-basis/cofuse4d-temporal-reconstruction/assets/cam0-248.png": "4befa2a64431e59a225ba6faf3cf5fd4c7cb951f1c2255d9fef583b5669e13d9",
+        "chapters/ch01-basis/cofuse4d-temporal-reconstruction/assets/cam0-252.png": "11a459d2a62b2c548fc8a11704bcbfd8bc5ffd1ed4cf62e216037847e89818d1",
+        "chapters/ch01-basis/cofuse4d-temporal-reconstruction/assets/cam2-251-cofuse4d.png": "f307ed4b5e26a998291544b0d5c70fe245c26490ec1b21c91ec6c984a0e4374e",
+        "chapters/ch01-basis/cofuse4d-temporal-reconstruction/assets/cam2-251-mosca.png": "dfa0c17698b8d59e69a31f000d43535ed039d087aeed88c30bf72c6ea49c61b4",
+        "chapters/ch01-basis/cofuse4d-temporal-reconstruction/assets/cam2-251-reference.png": "1823db6bdab89011a4c35cf6d3052acc4253b313debe80cdee664b13647e0d7a",
+        "chapters/ch01-basis/cofuse4d-temporal-reconstruction/assets/cam2-251-se3bsplinegs.png": "2070dde71e97401ce42c5b374ae8693e4eabdd326d1e48bd7cc2c6800d294516"
       }
     },
     "ch01.psvla-method": {
@@ -87,8 +106,8 @@
       "output": "chapters/ch02-content/research-framework/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts and Computer Modern math",
       "included": true,
-      "source_sha256": "7792747d90fc7a65400315dc0cbc0a9d2ec331be23d9458ee73b907cf510334d",
-      "output_sha256": "5f1415b44f61da324e0993365891db44cf11333fc1d5c790f819a7d28e3d80cf"
+      "source_sha256": "8f25c6f9fc9c1d13dcf41ada332f13612bfe0e2d0a6841231e544d0bd6dabab4",
+      "output_sha256": "d69d1a5e605ba760cab8fb233f7b3c32e886e564ed9c44174649c20c5f8c5c89"
     },
     "ch03.overall-technical-route": {
       "chapter": "3.3",
@@ -97,25 +116,27 @@
       "output": "chapters/ch03-plan/overall-technical-route/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts and Computer Modern math",
       "included": true,
-      "source_sha256": "136261173e74b36c0321b769206a1f23555a8e2fd8ea013ed924893f50c37589",
-      "output_sha256": "be1467fc5fca966d83ede7b4fcb96720673bd23b5d533f95774f70971c118e2f"
+      "source_sha256": "51c6b11d4b2b8c8cc950b8f24e807d3e2756276d712d3bc2bde6cb1688614a41",
+      "output_sha256": "32b692d43db207deebf8f1c72c808ca7334d8e5c19efa7e8e152fb2f912bc941"
     },
     "ch03.continuous-time-route": {
       "chapter": "3.3.1",
       "caption": "不确定性感知的连续时间场景表征技术路线",
       "source": "chapters/ch03-plan/continuous-time-route/diagram.svg",
       "output": "chapters/ch03-plan/continuous-time-route/figure.pdf",
-      "format": "editable SVG with explicit SimSun/SimHei/Times New Roman fonts and Computer Modern math; generated by scripts/export_route_diagrams.py",
+      "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
       "included": true,
-      "source_sha256": "c91e848282d6e6c0584f7f2ee71c20ff21bfc5d3eec117e76dd13913dddd9bbf",
-      "output_sha256": "24a12f25bd5f11d58ff711f53f601a5976ba60ad7d747c8ae6fed5caab3ccbe3",
-      "text_blocks": 29,
+      "source_sha256": "e363d655f61bbfbf0c1fd4b142ae4bdb08f514239d39c0fbe868492f1329ace1",
+      "output_sha256": "a27d3140c496acf1482f3c95fa95a91c4dfcbef2eb23202be57ef853d2c968ce",
+      "text_blocks": 34,
       "font_sizes_px": [
-        42.0,
-        44.0,
-        46.0,
-        48.0,
-        50.0
+        19.0,
+        20.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        37.0
       ]
     },
     "ch03.object-consistency-route": {
@@ -123,54 +144,83 @@
       "caption": "连续运动引导的对象时空一致性建模技术路线",
       "source": "chapters/ch03-plan/object-consistency-route/diagram.svg",
       "output": "chapters/ch03-plan/object-consistency-route/figure.pdf",
-      "format": "editable SVG with explicit SimSun/SimHei/Times New Roman fonts and Computer Modern math; generated by scripts/export_route_diagrams.py",
+      "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
       "included": true,
-      "source_sha256": "08969a930def40b834ff4981e6c25738e1586e0b496260fcb58d5687aa2bbd32",
-      "output_sha256": "fd9befda875d378801a232fa5236faf728bff836d9b2bbd4ad5bc9e953810741",
-      "text_blocks": 29,
+      "source_sha256": "2831d5b885881220477d0e30564a9152ff5c145cc5346d4f73d615aed278100e",
+      "output_sha256": "8ac8382fd53729aefa6de088972265e1938aa8c64d4fc92dc863f4987499df9e",
+      "text_blocks": 39,
       "font_sizes_px": [
-        42.0,
-        44.0,
-        46.0,
-        48.0,
-        50.0
+        19.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        37.0
       ]
+    },
+    "ch03.object-consistency-data-flow": {
+      "chapter": "3.3.2",
+      "caption": "遮挡后轨迹接续的数据流示意",
+      "source": "chapters/ch03-plan/object-consistency-data-flow/diagram.tex",
+      "output": "chapters/ch03-plan/object-consistency-data-flow/figure.pdf",
+      "format": "standalone TikZ PDF with schematic attention weights, trajectory residuals, and state update",
+      "included": false,
+      "source_sha256": "1773f4e5796fd4695a7695387c5c17ee475c93a4d8939a598cbab79f9002372a",
+      "output_sha256": "1396fa00ad4fad57d70b9c66897117e4da18c2322c6607e93943a0451ef798a9"
     },
     "ch03.topology-change-route": {
       "chapter": "3.3.3",
       "caption": "结构约束关系变化下的动态场景表征维护技术路线",
       "source": "chapters/ch03-plan/topology-change-route/diagram.svg",
       "output": "chapters/ch03-plan/topology-change-route/figure.pdf",
-      "format": "editable SVG with explicit SimSun/SimHei/Times New Roman fonts and Computer Modern math; generated by scripts/export_route_diagrams.py",
+      "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
       "included": true,
-      "source_sha256": "20b87a8bf8da496c0dd8ca2c6335e4fa08cfd64ed3aeeb60514db54ae9ec8905",
-      "output_sha256": "75c639260a1db8b1fd3a9d8cbb1654160233a6b36d9f8bb1ad62aa0c1763bdcb",
-      "text_blocks": 29,
+      "source_sha256": "f1dbcf5d53fdeedc870244821dc542cbd889f0e11d7e492b093b6ac05f1b980d",
+      "output_sha256": "b2a94335abc6c8d739fa6245ea9debcc86d3e851e600a4596f3321ee62cdcf44",
+      "text_blocks": 42,
       "font_sizes_px": [
-        42.0,
-        44.0,
-        46.0,
-        48.0,
-        50.0
+        19.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        37.0
       ]
     },
     "ch03.action-response-route": {
       "chapter": "3.3.4",
-      "caption": "动作后果预测与连续动态表征协同建模技术路线",
+      "caption": "基于连续动态表征的动作后果预测技术路线",
       "source": "chapters/ch03-plan/action-response-route/diagram.svg",
       "output": "chapters/ch03-plan/action-response-route/figure.pdf",
-      "format": "editable SVG with explicit SimSun/SimHei/Times New Roman fonts and Computer Modern math; generated by scripts/export_route_diagrams.py",
+      "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
       "included": true,
-      "source_sha256": "5cebb5d086947874d6203ebc20ad86a0f4e4fc98d93cd8273295ed3f615efeb8",
-      "output_sha256": "4602640188901cb3f409f0c09193075d4f9cfa2083f730b225757228a5f61919",
-      "text_blocks": 49,
+      "source_sha256": "361763c3e00d961a4a24f467ebadf79af399ef198c92c8e3d329e527561ec939",
+      "output_sha256": "7876dba7c31e5273c219ab51d5b3ff0239d545bf1d0377f949706e901ec2aaea",
+      "text_blocks": 40,
       "font_sizes_px": [
-        42.0,
-        44.0,
-        46.0,
-        48.0,
-        50.0
+        19.0,
+        20.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        37.0
       ]
+    },
+    "ch03.action-response-data-flow": {
+      "chapter": "3.3.4",
+      "caption": "动作条件下的交互数据流",
+      "source": "chapters/ch03-plan/action-response-data-flow/diagram.tex",
+      "output": "chapters/ch03-plan/action-response-data-flow/figure.pdf",
+      "assets": "chapters/ch03-plan/action-response-data-flow/assets",
+      "format": "standalone TikZ PDF with recorded interaction frames and schematic relation graph and trajectory",
+      "included": false,
+      "source_sha256": "43ac3311385b8c36022eb038be56a839d0961ad87fad8f16f0eb93a8ec499826",
+      "output_sha256": "d54e74aba769d0663f38f8f882fd79512110b1bc319ce8d73c4bca6ad05553d6",
+      "asset_sha256": {
+        "chapters/ch03-plan/action-response-data-flow/assets/rope-future.png": "c309cd8eefd2e3e0dcac8ca1c82fbc0ec44708eba763cf5ec0f8b2bf5409d049",
+        "chapters/ch03-plan/action-response-data-flow/assets/rope-start.png": "90775e39cfeea2c21eaa974d279d35a1dcafba625dc0ad225577b100e6a2c056"
+      }
     }
   }
 }

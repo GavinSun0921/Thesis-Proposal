@@ -75,8 +75,8 @@
   <g filter="url(#shadow)">
     <rect x="344.0" y="920.0" width="322" height="100" rx="8" fill="#E3F1E6" stroke="#89BC9B" stroke-width="1.7" stroke-opacity=".65" fill-opacity="0.90" />
   </g>
-  <g font-size="28.3" fill="#152238" data-figure-label="true" aria-label="DayDreamer" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="28.3" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="426.428809" y="964.000000">DayDreamer</text>
+  <g font-size="30.7" fill="#152238" data-figure-label="true" aria-label="DayDreamer" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="30.7" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="420.042787" y="964.000000">DayDreamer</text>
   </g>
   <g font-size="26" fill="#334155" data-figure-label="true" aria-label="CoRL 2022" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#334155" xml:space="preserve" x="443.967285" y="994.000000">CoRL 2022</text>
@@ -84,8 +84,8 @@
   <g filter="url(#shadow)">
     <rect x="674.0" y="1035.0" width="322" height="100" rx="8" fill="#E2ECF9" stroke="#86A2D8" stroke-width="1.7" stroke-opacity=".65" fill-opacity="0.90" />
   </g>
-  <g font-size="24.8" fill="#152238" data-figure-label="true" aria-label="Diffusion Policy" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="24.8" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="749.568359" y="1079.000000">Diffusion Policy</text>
+  <g font-size="30.7" fill="#152238" data-figure-label="true" aria-label="Diffusion Policy" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="30.7" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="730.532937" y="1079.000000">Diffusion Policy</text>
   </g>
   <g font-size="26" fill="#334155" data-figure-label="true" aria-label="RSS 2023" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#334155" xml:space="preserve" x="782.619141" y="1109.000000">RSS 2023</text>
@@ -111,8 +111,8 @@
   <g filter="url(#shadow)">
     <rect x="1004.0" y="1035.0" width="322" height="100" rx="8" fill="#E2ECF9" stroke="#86A2D8" stroke-width="1.7" stroke-opacity=".65" fill-opacity="0.90" />
   </g>
-  <g font-size="27.1" fill="#152238" data-figure-label="true" aria-label="RoboFlamingo" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="27.1" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1079.174512" y="1079.000000">RoboFlamingo</text>
+  <g font-size="30.7" fill="#152238" data-figure-label="true" aria-label="RoboFlamingo" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="30.7" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1067.773100" y="1079.000000">RoboFlamingo</text>
   </g>
   <g font-size="26" fill="#334155" data-figure-label="true" aria-label="ICLR 2024" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#334155" xml:space="preserve" x="1106.138184" y="1109.000000">ICLR 2024</text>
@@ -192,8 +192,8 @@
   <g filter="url(#shadow)">
     <rect x="1664.0" y="1035.0" width="322" height="100" rx="8" fill="#E3F1E6" stroke="#89BC9B" stroke-width="1.7" stroke-opacity=".65" fill-opacity="0.90" />
   </g>
-  <g font-size="28.3" fill="#152238" data-figure-label="true" aria-label="PointWorld" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="28.3" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1753.462354" y="1079.000000">PointWorld</text>
+  <g font-size="30.7" fill="#152238" data-figure-label="true" aria-label="PointWorld" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="30.7" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1748.242325" y="1079.000000">PointWorld</text>
   </g>
   <g font-size="26" fill="#334155" data-figure-label="true" aria-label="CVPR 2026" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#334155" xml:space="preserve" x="1761.790039" y="1109.000000">CVPR 2026</text>
@@ -249,14 +249,14 @@
   <g font-size="30.7" fill="#152238" data-figure-label="true" aria-label="DreamZero" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="30.7" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1748.287476" y="389.000000">DreamZero</text>
   </g>
-  <g font-size="26" fill="#334155" data-figure-label="true" aria-label="arXiv 2026†" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#334155" xml:space="preserve" x="1759.650879" y="419.000000">arXiv 2026†</text>
+  <g font-size="26" fill="#334155" data-figure-label="true" aria-label="CoRL 2026" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#334155" xml:space="preserve" x="1763.967285" y="419.000000">CoRL 2026</text>
   </g>
   <g filter="url(#shadow)">
     <rect x="1664.0" y="230.0" width="322" height="100" rx="8" fill="#E2ECF9" stroke="#86A2D8" stroke-width="1.7" stroke-opacity=".65" fill-opacity="0.90" />
   </g>
-  <g font-size="24.8" fill="#152238" data-figure-label="true" aria-label="Action-Sketcher" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="24.8" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1738.908398" y="274.000000">Action-Sketcher</text>
+  <g font-size="30.7" fill="#152238" data-figure-label="true" aria-label="Action-Sketcher" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="30.7" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1718.426629" y="274.000000">Action-Sketcher</text>
   </g>
   <g font-size="26" fill="#334155" data-figure-label="true" aria-label="CVPR 2026" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#334155" xml:space="preserve" x="1761.790039" y="304.000000">CVPR 2026</text>
@@ -264,8 +264,8 @@
   <g filter="url(#shadow)">
     <rect x="1664.0" y="115.0" width="322" height="100" rx="8" fill="#E2ECF9" stroke="#86A2D8" stroke-width="1.7" stroke-opacity=".65" fill-opacity="0.90" />
   </g>
-  <g font-size="22.4" fill="#152238" data-figure-label="true" aria-label="Move-Then-Operate" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="22.4" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1726.715625" y="159.000000">Move-Then-Operate</text>
+  <g font-size="30.7" fill="#152238" data-figure-label="true" aria-label="Move-Then-Operate" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="30.7" font-weight="700" font-style="normal" text-anchor="start" fill="#152238" xml:space="preserve" x="1690.297514" y="159.000000">Move-Then-Operate</text>
   </g>
   <g font-size="26" fill="#334155" data-figure-label="true" aria-label="ICML 2026" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#334155" xml:space="preserve" x="1763.250000" y="189.000000">ICML 2026</text>

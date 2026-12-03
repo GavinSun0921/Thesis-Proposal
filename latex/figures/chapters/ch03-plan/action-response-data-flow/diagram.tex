@@ -1,0 +1,106 @@
+\documentclass[tikz]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}}{%
+  \IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{}}
+\IfFontExistsTF{SimHei}{\setCJKfamilyfont{zhhei}{SimHei}}{%
+  \IfFontExistsTF{Heiti SC}{\setCJKfamilyfont{zhhei}{Heiti SC}}{}}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{25334A}
+\definecolor{stateblue}{HTML}{265D99}
+\definecolor{actionorange}{HTML}{B75627}
+\definecolor{partviolet}{HTML}{7957A5}
+\definecolor{geometryteal}{HTML}{087969}
+\definecolor{referencegray}{HTML}{647286}
+\definecolor{hairline}{HTML}{C0CAD6}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  every node/.style={inner sep=0pt,text=ink,font=\fontsize{10.5}{12.5}\selectfont},
+  heading/.style={font=\heiti\fontsize{10.5}{12.5}\selectfont},
+  flow/.style={line width=.65pt,-{Stealth[length=1.6mm,width=1.15mm]}},
+  curve/.style={line width=.95pt,line cap=round,line join=round},
+  photo/.style={draw=hairline,line width=.4pt},
+  observed contact/.style={draw=white,line width=.9pt},
+  direct contact/.style={fill=actionorange,draw=white,line width=.55pt},
+]
+  \path[use as bounding box] (0,0) rectangle (156,74);
+  \foreach \left/\right/\hue/\title in {
+    .4/48.6/stateblue/{（a）预测起点},
+    53.1/103.3/actionorange/{（b）动作对齐与前馈预测},
+    107.8/155.6/geometryteal/{（c）连续查询与参照}
+  } {
+    \fill[\hue!8] (\left,67.5) rectangle (\right,73.5);
+    \draw[\hue,line width=.75pt] (\left,73.5) -- (\right,73.5);
+    \node[heading,anchor=west] at (\left+1.25,70.35) {\title};
+  }
+
+  % Use the two observation frames without baked-in labels. The white
+  % circles mark the approximate contact region in the image plane.
+  \node at (24.5,51.15) {\includegraphics[width=44mm]{assets/rope-start.png}};
+  \draw[photo] (2.5,37.88) rectangle (46.5,64.42);
+  \draw[observed contact] (22.8,51.4) circle[radius=1.65mm];
+  \node at (24.5,34.7) {起点实拍 $t_0$};
+  \draw[flow,stateblue] (24.5,32.2) -- (24.5,28.9);
+  \fill[stateblue!6,rounded corners=1.1mm] (2.5,6.8) rectangle (46.5,27.6);
+  \node at (24.5,24.2) {$\mathcal R^{+}(t_0)$};
+  \draw[curve,stateblue!55] (8.5,13.4) .. controls (17,13.8) and (27,12.5) .. (33,14.3)
+    .. controls (35,15) and (38,16) .. (41,15.8);
+  \foreach \x/\y/\dx/\dy in {9/13.5/.6/1.7,17/13.5/.5/2.3,25/13.45/1.1/3.7,33/14.3/1.15/3.5,41/15.8/.7/1.7} {
+    \fill[stateblue] (\x,\y) circle[radius=.7mm];
+    \draw[stateblue,flow] (\x+.55,\y+.6) -- +(\dx,\dy);
+  }
+  \node[text=stateblue] at (24.5,9.8) {$\mathbf x_i,\ \mathbf v_i,\ \mathcal Z,\ \mathcal E$};
+  \draw[flow,stateblue] (47.35,16.9) -- (51.1,16.9) |- (56.75,37.8);
+
+  % Highlight where the action aligns with the represented geometry.
+  % The connectors indicate relation features consumed by one predictor.
+  \fill[actionorange!10,rounded corners=1mm] (59,56.5) rectangle (97.4,64.7);
+  \node[text=actionorange] at (78.2,60.6) {给定动作 $a(t)$};
+  \draw[flow,actionorange,line width=1.05pt] (78.2,56.2) -- (78.2,42.8);
+  \node[text=actionorange,anchor=west] at (80.2,49.9) {空间对齐};
+  \coordinate (p1) at (57.8,37.8);
+  \coordinate (p2) at (67.1,36.7);
+  \coordinate (pi) at (78.2,40.7);
+  \coordinate (p4) at (89.7,38.8);
+  \coordinate (p5) at (98.9,41.1);
+  \draw[geometryteal,line width=.88pt] (p1) -- (p2) -- (pi) -- (p4) -- (p5);
+  \draw[partviolet,line width=.9pt,dotted,line cap=round] (p1)
+    .. controls (66,27.8) and (77,28.5) .. (p4);
+  \foreach \name in {p1,p2,p4,p5}
+    \filldraw[fill=white,draw=geometryteal,line width=.85pt] (\name) circle[radius=.9mm];
+  \filldraw[direct contact] (pi) circle[radius=1.35mm];
+  \node[anchor=north,text=actionorange] at (78.2,38.65) {$i$};
+  \draw[flow,ink] (78.2,30.2) -- (78.2,27.1);
+  \fill[partviolet!8,rounded corners=1.1mm] (55,17.6) rectangle (101.65,26.3);
+  \node[text=partviolet] at (78.3,21.95) {一次前向 $F_\theta$};
+  \draw[flow,ink] (78.2,17.1) -- (78.2,14.4);
+  \node at (78.2,10.7) {样条系数 $\{\widehat{\mathbf c}_{ik}\}$};
+  \draw[flow,ink] (98.9,10.7) -- (108.5,10.7);
+
+  % Query two times on the same illustrative node trajectory. The
+  % recorded future frame supplies a separate comparison target.
+  \node at (131.7,51.15) {\includegraphics[width=44mm]{assets/rope-future.png}};
+  \draw[photo] (109.7,37.88) rectangle (153.7,64.42);
+  \draw[observed contact] (130.8,42.35) circle[radius=1.65mm];
+  \node at (131.7,34.7) {后续实拍 $t_0+H$};
+  \draw[flow,referencegray,densely dashed] (119.3,26.75) -- (119.3,31.9);
+  \node[text=referencegray,anchor=west] at (122.5,29.1) {监督／评估};
+  \fill[geometryteal!6,rounded corners=1.1mm] (109.7,1.4) rectangle (153.7,25.8);
+  \draw[curve,hairline] (113.8,12.8) .. controls (120.3,13.1) and (129,12.25) .. (135,13.5)
+    .. controls (142,15.1) and (145.5,15.75) .. (149.6,15.1);
+  \draw[curve,geometryteal] (113.7,9.8) .. controls (122,10.6) and (128.1,11.25) .. (133,13.8)
+    .. controls (139,16.55) and (141.9,20.4) .. (149.6,21.8);
+  \draw[flow,actionorange,densely dashed] (129.3,12.95)
+    .. controls (130,19.4) and (138,22.1) .. (146.4,21.05);
+  \filldraw[direct contact] (133.3,18.7) circle[radius=.9mm];
+  \filldraw[direct contact] (141.6,21.09) circle[radius=.9mm];
+  \node[text=actionorange] at (129.7,19.4) {$t_1$};
+  \node[text=actionorange] at (140,23.45) {$t_2$};
+  \node[text=geometryteal] at (131.7,4.85) {$\widehat{\mathcal G}(t),\,\widehat{\mathcal M}(t)$（示意）};
+\end{tikzpicture}
+\end{document}

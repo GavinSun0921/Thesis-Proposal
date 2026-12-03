@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 LATEX = ROOT / "latex"
 FIGURES = LATEX / "figures"
 MANIFEST = FIGURES / "manifest.json"
-EXPECTED_ACTIVE = 13
+EXPECTED_ACTIVE = 15
 EXTENSIONS = (".pdf", ".png", ".jpg", ".jpeg", ".eps")
 COMMAND = re.compile(r"\\([A-Za-z@]+)")
 FOREACH = re.compile(r"\s*((?:\\[A-Za-z@]+)(?:\s*/\s*\\[A-Za-z@]+)*)\s+in\b")
@@ -34,7 +34,12 @@ FONT_SVG = {
     "ch01.action-learning-timeline", "ch02.research-framework",
     "ch03.overall-technical-route", *ROUTES,
 }
-XELATEX = {"ch01.psvla-method"}
+XELATEX = {
+    "ch01.psvla-method",
+    "ch01.cofuse4d-temporal-reconstruction",
+    "ch03.object-consistency-data-flow",
+    "ch03.action-response-data-flow",
+}
 
 
 def repo_rel(path: Path) -> str:
@@ -414,13 +419,13 @@ def check_project():
 
 def backend_for(figure_id: str) -> str:
     if figure_id in ROUTES:
-        return "font-aware route exporter; Computer Modern math"
+        return "route SVG exporter; Chrome/Chromium for CSS-based sources, CairoSVG for legacy sources"
     if figure_id in FONT_SVG:
         return "font-aware CairoSVG; Computer Modern math"
     if figure_id in XELATEX:
-        return "XeLaTeX standalone; Times New Roman, SimSun, SimHei, Computer Modern math"
-    if figure_id == "ch01.cofuse4d-method":
-        return "unsupported standalone; included in main with assets"
+        return "XeLaTeX standalone; report text fonts and Computer Modern math"
+    if figure_id.startswith("ch01.cofuse4d-"):
+        return "author manuscript PDF; no managed exporter"
     if figure_id == "ch01.spacecraft-maintenance":
         return "PowerPoint source; no managed PDF exporter"
     return "unsupported; no backend configured"
@@ -515,28 +520,31 @@ def export_font_svg(source: Path, output: Path) -> None:
         atomic_install(generated, output)
 
 
-def export_psvla(entry: dict, output: Path) -> None:
+def export_xelatex(entry: dict, output: Path) -> None:
     xelatex = shutil.which("xelatex")
     if not xelatex:
-        raise ValueError("PS-VLA export requires local XeLaTeX with ctex/Fandol fonts")
-    source = figure_path(entry["source"], "PS-VLA source")
+        raise ValueError("figure export requires local XeLaTeX")
+    source = figure_path(entry["source"], "XeLaTeX source")
     standalone = source.with_name("standalone.tex")
-    font_config = source.with_name("font-config.tex")
-    if not standalone.is_file() or not font_config.is_file():
-        raise ValueError("PS-VLA standalone font configuration is incomplete")
-    with tempfile.TemporaryDirectory(prefix="manage-figure-psvla-") as scratch:
+    entrypoint = standalone if standalone.is_file() else source
+    with tempfile.TemporaryDirectory(prefix="manage-figure-xelatex-") as scratch:
         work = Path(scratch)
         shutil.copy2(source, work / source.name)
-        shutil.copy2(standalone, work / standalone.name)
-        shutil.copy2(font_config, work / font_config.name)
+        if entrypoint != source:
+            font_config = source.with_name("font-config.tex")
+            shutil.copy2(entrypoint, work / entrypoint.name)
+            shutil.copy2(font_config, work / font_config.name)
+        if entry.get("assets"):
+            assets = figure_path(entry["assets"], "XeLaTeX assets")
+            shutil.copytree(assets, work / assets.name)
         result = subprocess.run([
             xelatex, "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode",
-            "standalone.tex",
+            entrypoint.name,
         ], cwd=work, text=True, capture_output=True, check=False)
-        generated = work / "standalone.pdf"
+        generated = work / entrypoint.with_suffix(".pdf").name
         if result.returncode or not generated.is_file():
-            detail = (result.stderr or result.stdout).strip()
-            raise ValueError(f"PS-VLA XeLaTeX export failed: {detail[-2500:]}")
+            detail = result.stdout.strip() or result.stderr.strip()
+            raise ValueError(f"figure XeLaTeX export failed: {detail[-2500:]}")
         atomic_install(generated, output)
 
 
@@ -569,7 +577,7 @@ def run_export(figure_id: str, dry_run: bool) -> int:
             raise ValueError("font-managed SVG has external resource links: " + "; ".join(external))
         export_font_svg(source, output)
     elif figure_id in XELATEX:
-        export_psvla(entry, output)
+        export_xelatex(entry, output)
     else:
         raise ValueError(f"no safe exporter configured for {figure_id}; no file changed")
     print("Exported declared PDF only; no preview or manifest was written.")

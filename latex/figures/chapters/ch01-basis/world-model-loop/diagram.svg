@@ -476,8 +476,8 @@
       <g id="state_history_description" font-size="30" fill="#071a40" xml:space="preserve" data-figure-label="true" aria-label="历史观测与动作" data-text-anchor="start" data-font-role="body" font-family="SimSun">
         <text font-family="SimSun" font-size="30.0" font-weight="400" font-style="normal" text-anchor="start" fill="#071a40" xml:space="preserve" x="659.000000" y="533.000000">历史观测与动作</text>
       </g>
-      <g id="state_estimate_description" font-size="30" fill="#071a40" xml:space="preserve" data-figure-label="true" aria-label="场景状态" data-text-anchor="middle" data-font-role="heading" font-family="SimSun">
-        <text font-family="SimHei" font-size="30.0" font-weight="400" font-style="normal" text-anchor="start" fill="#071a40" xml:space="preserve" x="715.000000" y="598.000000">场景状态</text>
+      <g id="state_estimate_description" font-size="30" fill="#071a40" xml:space="preserve" data-figure-label="true" aria-label="场景表征" data-text-anchor="middle" data-font-role="heading" font-family="SimSun">
+        <text font-family="SimHei" font-size="30.0" font-weight="400" font-style="normal" text-anchor="start" fill="#071a40" xml:space="preserve" x="715.000000" y="598.000000">场景表征</text>
       </g>
       <g id="state_consistency_description" font-size="30" fill="#071a40" xml:space="preserve" data-figure-label="true" aria-label="时空一致更新" data-text-anchor="start" data-font-role="body" font-family="SimSun">
         <text font-family="SimSun" font-size="30.0" font-weight="400" font-style="normal" text-anchor="start" fill="#071a40" xml:space="preserve" x="652.000000" y="695.000000">时空一致更新</text>
@@ -538,11 +538,11 @@
       </g>
     </g>
     <g id="text_agent" ns1:label="智能体 文字">
-      <g id="title_agent_zh" font-size="40" fill="white" xml:space="preserve" data-figure-label="true" aria-label="智能体" data-text-anchor="middle" data-font-role="heading" font-family="SimSun">
-        <text font-family="SimHei" font-size="40.0" font-weight="400" font-style="normal" text-anchor="start" fill="white" xml:space="preserve" x="1505.000000" y="92.000000">智能体</text>
+      <g id="title_agent_zh" font-size="38" fill="white" xml:space="preserve" data-figure-label="true" aria-label="智能体" data-text-anchor="middle" data-font-role="heading" font-family="SimSun">
+        <text font-family="SimHei" font-size="38.0" font-weight="400" font-style="normal" text-anchor="start" fill="white" xml:space="preserve" x="1508.000000" y="94.000000">智能体</text>
       </g>
-      <g id="title_planning" font-size="32" fill="#090f23" xml:space="preserve" data-figure-label="true" aria-label="预测驱动规划" data-text-anchor="middle" data-font-role="heading" font-family="SimSun">
-        <text font-family="SimHei" font-size="32.0" font-weight="400" font-style="normal" text-anchor="start" fill="#090f23" xml:space="preserve" x="1468.500000" y="188.000000">预测驱动规划</text>
+      <g id="title_planning" font-size="36" fill="#090f23" xml:space="preserve" data-figure-label="true" aria-label="预测驱动规划" data-text-anchor="middle" data-font-role="heading" font-family="SimSun">
+        <text font-family="SimHei" font-size="36.0" font-weight="400" font-style="normal" text-anchor="start" fill="#090f23" xml:space="preserve" x="1456.500000" y="188.000000">预测驱动规划</text>
       </g>
       <circle id="planning_bullet_1" cx="1397" cy="385.5" r="3.5" fill="#0a1227" />
       <g id="planning_point_1" font-size="30" fill="#071a40" xml:space="preserve" data-figure-label="true" aria-label="评估候选动作" data-text-anchor="start" data-font-role="body" font-family="SimSun">

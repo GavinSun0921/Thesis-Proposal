@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Export and validate the four detailed route diagrams in Chapter 3.
 
-Requires CairoSVG and Cairo. The source SVG and exported PDF live together in
-one chapter-scoped directory. Run from the repository root with:
+The supplied route diagrams use Chromium for SVG/CSS rendering. Legacy
+font-managed route diagrams use CairoSVG. Run from the repository root with:
 
     python3 latex/figures/scripts/export_route_diagrams.py
 """
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
+from html import escape
 import json
+import os
 from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
-
-from figure_fonts import export_svg
 
 FIGURES = Path(__file__).resolve().parents[1]
 NS = {"svg": "http://www.w3.org/2000/svg"}
@@ -25,86 +30,127 @@ ROUTES = {
     "action-response-route": "chapters/ch03-plan/action-response-route",
 }
 STEMS = tuple(ROUTES)
-COLUMNS = ("46", "787", "1528")
-# Share one height across input and numbered-stage dark title bands.
-TITLE_BAND_HEIGHT = "100"
-CANVAS_HEIGHT = 1440
+CANVAS = "0 0 2160 1140"
+PDF_PAGE_SIZE = (1620.0, 855.0)
+LABELS = './/svg:g[@data-figure-label="true"]'
+FONT_POLICY = "SimSun / SimHei / Times New Roman / Computer Modern"
+TYPOGRAPHY = {
+    "heading": (50, "heading"),
+    "body": (44, "body"),
+    "legend": (40, "body"),
+    "band-label": (46, "heading"),
+    "band-text": (44, "body"),
+}
+FIG12_TYPOGRAPHY = {
+    "heading": (44, "heading"),
+    "body": (34, "body"),
+    "legend": (30, "body"),
+    "band-label": (40, "heading"),
+    "band-text": (34, "body"),
+}
 
 
-def check_rects(root: ET.Element, name: str) -> None:
-    rects = root.findall(".//svg:rect", NS)
-    dual_feedback = name == "action-response-route"
-    object_consistency = name == "object-consistency-route"
-    if dual_feedback:
-        result_y, result_height = "858", "204"
-    elif object_consistency:
-        result_y, result_height = "900", "194"
-    else:
-        result_y, result_height = "870", "192"
-    feedback_height = "166" if dual_feedback else "108"
-    if dual_feedback:
-        feedback_y, output_y, output_height = "1114", "1318", "76"
-    elif object_consistency:
-        feedback_y, output_y, output_height = "1142", "1284", "124"
-    else:
-        feedback_y, output_y, output_height = "1114", "1260", "124"
-    panel_height = "836" if object_consistency else "804"
-    step_y = ("390", "564", "738") if object_consistency else ("390", "550", "710")
-    step_height = "144" if object_consistency else "136"
+def label_roles(group):
+    return Counter(label.get("data-route-role") for label in group.findall(LABELS, NS))
 
-    def matching(x: str, y: str, width: str, height: str) -> list[ET.Element]:
-        return [
-            rect for rect in rects
-            if (rect.get("x"), rect.get("y"), rect.get("width"), rect.get("height"))
-            == (x, y, width, height)
-        ]
 
-    groups = [
-        ([(x, "14", "702", "208") for x in COLUMNS], 3, "input frames"),
-        ([(str(int(x) + 1), "15", "700", TITLE_BAND_HEIGHT) for x in COLUMNS], 3, "input title bands"),
-        ([(x, "270", "702", panel_height) for x in COLUMNS], 3, "main panels"),
-        ([(str(int(x) + 1), "271", "700", TITLE_BAND_HEIGHT) for x in COLUMNS], 3, "stage title bands"),
-        ([(str(int(x) + 22), y, "658", step_height) for x in COLUMNS for y in step_y], 9, "step cards"),
-        ([(str(int(x) + 22), result_y, "658", result_height) for x in COLUMNS], 3, "result cards"),
-        ([("146", feedback_y, "1988", feedback_height)], 1, "feedback band"),
-        ([("46", output_y, "2184", output_height)], 1, "output band"),
-    ]
-    for coordinates, expected, label in groups:
-        matched = [rect for item in coordinates for rect in matching(*item)]
-        if len(matched) != expected:
-            raise SystemExit(f"Unexpected {label} geometry in {name}: {len(matched)}/{expected}")
+def validate_route(root, source):
+    from figure_fonts import font_runs
 
-    styles = {
-        "input frames": ("1.7", "15"),
-        "main panels": ("2.2", "17"),
-        "step cards": ("1.6", "12"),
-        "result cards": ("1.6", "11"),
-        "feedback band": ("1.7", "12"),
-        "output band": ("1.8", "14"),
-    }
-    for coordinates, _, label in groups:
-        if label == "stage title bands":
-            matched = [rect for item in coordinates for rect in matching(*item)]
-            if any(rect.get("rx") != "16" for rect in matched):
-                raise SystemExit(f"Inconsistent {label} radius in {name}")
-            continue
-        if label not in styles:
-            continue
-        stroke_width, radius = styles[label]
-        matched = [rect for item in coordinates for rect in matching(*item)]
-        if any(rect.get("stroke-width") != stroke_width or rect.get("rx") != radius for rect in matched):
-            raise SystemExit(f"Inconsistent {label} border style in {name}")
+    if root.get("viewBox") != CANVAS or root.get("data-font-policy") != FONT_POLICY:
+        raise SystemExit(f"Unexpected canvas or font policy in {source}")
+    nodes = root.findall(".//svg:g[@data-route-node]", NS)
+    if not nodes:
+        raise SystemExit(f"Missing method nodes in {source}")
+    for node in nodes:
+        kind = node.get("data-route-node")
+        roles = label_roles(node)
+        if kind not in {"input", "process", "decision", "result"}:
+            raise SystemExit(f"Unexpected node kind in {source}: {kind}")
+        if roles["heading"] != 1 or roles["body"] > 2 or set(roles) - {"heading", "body"}:
+            raise SystemExit(f"Expected one heading and up to two body labels in {source}: {roles}")
+
+    links = root.findall(".//svg:g[@data-route-link]", NS)
+    if not links or any(link.get("data-route-link") not in {"flow", "evidence"} for link in links):
+        raise SystemExit(f"Expected flow or evidence links in {source}")
+    bands = root.findall(".//svg:g[@data-route-band]", NS)
+    if Counter(band.get("data-route-band") for band in bands) != {"out": 1, "check": 1}:
+        raise SystemExit(f"Expected output and verification bands in {source}")
+    for band in bands:
+        if label_roles(band) != {"band-label": 1, "band-text": 1}:
+            raise SystemExit(f"Expected one label and one description in the {band.get('data-route-band')} band in {source}")
+
+    grouped_labels = {label for group in nodes + bands for label in group.findall(LABELS, NS)}
+    labels = root.findall(LABELS, NS)
+    for label in labels:
+        if label not in grouped_labels and label.get("data-route-role") not in {"heading", "legend"}:
+            raise SystemExit(f"Expected a heading or legend outside a node or band in {source}")
+    checked_text = set()
+    sizes = set()
+    for label in labels:
+        typography = FIG12_TYPOGRAPHY if source.parent.name == "continuous-time-route" else TYPOGRAPHY
+        size, font_role = typography[label.get("data-route-role")]
+        description = label.get("aria-label", "")
+        if (float(label.get("font-size", 0)) != size or
+                label.get("data-font-role") != font_role or not description.strip()):
+            raise SystemExit(f"Invalid {font_role} label in {source}: {description}")
+        runs = label.findall(".//svg:text", NS)
+        if not runs:
+            raise SystemExit(f"Missing editable label text in {source}: {description}")
+        for run in runs:
+            expected_fonts = {family for _, family in font_runs(run.text or "", font_role == "heading")}
+            if float(run.get("font-size", 0)) != size or expected_fonts != {run.get("font-family")}:
+                raise SystemExit(f"Unexpected text style in {source}: {description}")
+            checked_text.add(run)
+            sizes.add(float(size))
+    if checked_text != set(root.findall(".//svg:text", NS)):
+        raise SystemExit(f"Found text outside the route labels in {source}")
+    return len(labels), sorted(sizes)
+
+
+def export_browser_svg(root, source, target):
+    # Chrome's print engine honors the SVG's CSS font stack (including CJK
+    # fallback) and preserves vector paths and text in the PDF.
+    width, height = (root.get(key, "") for key in ("width", "height"))
+    if not all(re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", v) and float(v) > 0 for v in (width, height)):
+        raise ValueError(f"Expected positive numeric SVG dimensions in {source}")
+    labels = root.findall(".//svg:text", NS)
+    if not labels:
+        raise ValueError(f"Expected editable text in {source}")
+    styles = "\n".join(style.text or "" for style in root.findall(".//svg:style", NS))
+    sizes = {float(size) for size in re.findall(r"font-size:\s*([\d.]+)px\b", styles)}
+    sizes.update(float(label.get("font-size")) for label in labels if label.get("font-size"))
+    chrome = os.environ.get("CHROME_BIN") or next(
+        (path for cmd in ("chromium", "google-chrome") if (path := shutil.which(cmd))),
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    )
+    if not Path(chrome).is_file() and not shutil.which(chrome):
+        raise ValueError("Chrome/Chromium is required for route SVG export; set CHROME_BIN to its executable")
+    with tempfile.TemporaryDirectory(prefix="route-svg-") as scratch:
+        work = Path(scratch)
+        page = work / "route.html"
+        page.write_text(
+            '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+            f'<style>@page{{size:{width}px {height}px;margin:0}} html,body{{margin:0}}'
+            f'img{{display:block;width:{width}px;height:{height}px}}</style>'
+            f'<img src="{escape(source.resolve().as_uri(), quote=True)}" alt=""></html>',
+            encoding="utf-8",
+        )
+        generated = work / "figure.pdf"
+        subprocess.run([
+            chrome, "--headless", "--disable-background-networking", "--no-pdf-header-footer",
+            f"--user-data-dir={work / 'profile'}", f"--print-to-pdf={generated}", page.as_uri(),
+        ], check=True, capture_output=True, timeout=60)
+        if not generated.is_file() or not generated.read_bytes().startswith(b"%PDF-"):
+            raise ValueError(f"Chrome did not produce a PDF for {source}")
+        shutil.copyfile(generated, target)
+    return len(labels), sorted(sizes)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", action="append", choices=STEMS)
     args = parser.parse_args()
-    try:
-        import cairosvg
-    except (ImportError, OSError) as exc:
-        raise SystemExit(f"CairoSVG/Cairo is required: {exc}") from exc
-
     manifest_path = FIGURES / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
     records = []
@@ -116,28 +162,18 @@ def main() -> None:
         target = figure_dir / "figure.pdf"
         data = source.read_bytes()
         root = ET.fromstring(data)
-        if root.attrib.get("viewBox") != f"0 0 2280 {CANVAS_HEIGHT}":
-            raise SystemExit(f"Unexpected canvas in {source}")
-        labels = root.findall('.//svg:g[@data-figure-label="true"]', NS)
-        expected_labels = 49 if stem == "action-response-route" else 29
-        if len(labels) != expected_labels:
-            raise SystemExit(f"Expected {expected_labels} figure labels in {source}, got {len(labels)}")
-        check_rects(root, stem)
-        if root.get('data-font-policy') != 'SimSun / SimHei / Times New Roman / Computer Modern':
-            raise SystemExit(f"Missing shared font policy in {source}")
-        texts = root.findall('.//svg:text', NS)
-        sizes = {float(text.attrib.get("font-size", 0)) for text in texts}
-        if sizes != {42.0, 44.0, 46.0, 48.0, 50.0}:
-            raise SystemExit(f"Unexpected shared typography in {source}: {sorted(sizes)}")
-        for text in texts:
-            if text.attrib.get("font-family") not in {"SimSun", "SimHei", "Times New Roman"}:
-                raise SystemExit(f"Unexpected export font in {source}")
-        export_svg(source, target, page_size=(1710.0, CANVAS_HEIGHT * 0.75))
+        if root.get("data-font-policy"):
+            from figure_fonts import export_svg
+
+            label_count, font_sizes = validate_route(root, source)
+            export_svg(source, target, page_size=PDF_PAGE_SIZE)
+        else:
+            label_count, font_sizes = export_browser_svg(root, source, target)
         record = {
             "source": str(source.relative_to(FIGURES)),
             "output": str(target.relative_to(FIGURES)),
-            "text_blocks": len(labels),
-            "font_sizes_px": sorted(sizes),
+            "text_blocks": label_count,
+            "font_sizes_px": font_sizes,
             "source_sha256": hashlib.sha256(data).hexdigest(),
             "output_sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
         }

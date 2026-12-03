@@ -1,0 +1,138 @@
+\documentclass[tikz]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}}{%
+  \IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{}}
+\IfFontExistsTF{SimHei}{\setCJKfamilyfont{zhhei}{SimHei}}{%
+  \IfFontExistsTF{Heiti SC}{\setCJKfamilyfont{zhhei}{Heiti SC}}{}}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{253347}
+\definecolor{trackone}{HTML}{225D9D}
+\definecolor{tracktwo}{HTML}{7951A0}
+\definecolor{observed}{HTML}{B84D2B}
+\definecolor{state}{HTML}{087A6B}
+\definecolor{border}{HTML}{B1BCCA}
+\definecolor{band}{HTML}{ECF0F5}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  every node/.style={inner sep=0pt,text=ink,font=\fontsize{10.5}{12.5}\selectfont},
+  heading/.style={font=\heiti\fontsize{10.5}{12.5}\selectfont},
+  panel/.style={draw=border,line width=.45pt,rounded corners=1.5mm},
+  flow/.style={ink,line width=.65pt,-{Stealth[length=1.7mm,width=1.25mm]}},
+  track/.style={line width=.85pt,line cap=round,line join=round},
+  residual/.style={observed,line width=.72pt,densely dashed},
+]
+  \path[use as bounding box] (0,0) rectangle (156,77);
+  \foreach \left/\right/\hue/\labeltext in {
+    3.2/49.8/trackone/{（a）历史身份匹配},
+    55.2/101.8/tracktwo/{（b）候选运动检验},
+    107.2/154.5/observed/{（c）残差重评分}
+  } {
+    \fill[\hue!8] (\left,69.9) rectangle (\right,76.4);
+    \draw[\hue,line width=.75pt] (\left,76.4) -- (\right,76.4);
+    \node[heading,anchor=west] at (\left+1.2,73) {\labeltext};
+  }
+
+  % One highlighted row of the attention matrix corresponds to the current
+  % query. The two columns are the candidate identities, excluding pending.
+  \node[text=observed] at (13,65.8) {当前片段};
+  \draw[track,observed] (6.5,54.6) -- (9.6,57.2) -- (12.6,58.1);
+  \draw[track,observed,densely dashed] (12.6,58.1) -- (16.9,60.2);
+  \draw[track,observed] (16.9,60.2) -- (20,61.6);
+  \foreach \x/\y in {6.5/54.6,9.6/57.2,12.6/58.1,16.9/60.2,20/61.6}
+    \fill[observed] (\x,\y) circle[radius=.63mm];
+  \node[text=observed] at (13,49.7) {$Q=W_Q\mathbf f_i$};
+  \node at (35.7,65.8) {历史锚点};
+  \fill[trackone!12,rounded corners=.65mm] (30,58.2) rectangle (35,62.8);
+  \fill[tracktwo!12,rounded corners=.65mm] (36.4,58.2) rectangle (41.4,62.8);
+  \node[text=trackone] at (32.5,60.5) {$\mathbf h_1$};
+  \node[text=tracktwo] at (38.9,60.5) {$\mathbf h_2$};
+  \node at (35.7,55.8) {$K,\,V$};
+  \draw[flow] (35.7,53.5) -- (35.7,50.2);
+  \foreach \x/\y/\hue/\shade in
+    {30.7/46.9/trackone/20,35.9/46.9/tracktwo/55,30.7/43.1/trackone/57,
+     35.9/43.1/tracktwo/72,30.7/39.3/trackone/40,35.9/39.3/tracktwo/15}
+    \fill[\hue!\shade] (\x,\y) rectangle +(4.6,3.1);
+  \draw[ink,line width=.55pt] (30.35,42.75) rectangle (40.85,46.55);
+  \draw[flow,observed] (13,47.3) |- (29.15,44.6);
+  \node[anchor=west] at (41.8,44.6) {$a_{ik}$};
+  \draw[flow] (35.7,38.4) -- (35.7,34.5);
+  \fill[trackone!8,rounded corners=.8mm] (10,25.7) rectangle (43,34.1);
+  \node at (26.5,30) {初始软归属 $\mathbf q_i^{(0)}$};
+  \node[text=observed] at (52.5,58.2) {$\mathbf y_i$};
+  \draw[flow,observed] (49.95,55.8) -- (54.7,55.8);
+
+  % The pending fragment is used as observation y for scoring. The candidate
+  % splines come from the historical anchors and other reliable tracks.
+  \node at (78.5,66.3) {历史及其他可靠轨迹};
+  \node at (78.5,61) {样条控制点 $\mathbf C_{ik,\ell}$};
+  \foreach \y/\hue in {57.15/trackone,54.8/tracktwo} {
+    \draw[\hue!60,line width=.6pt] (67,\y) -- (90,\y);
+    \foreach \x in {67,74.7,82.3,90}
+      \filldraw[fill=\hue!12,draw=\hue,line width=.55pt]
+        (\x-.7,\y-.7) rectangle +(1.4,1.4);
+  }
+  \draw[flow] (78.5,53.65) -- (78.5,51.15);
+  \draw[border,line width=.5pt,-{Stealth[length=1.3mm]}] (58.7,31.4) -- (98,31.4);
+  \draw[border,line width=.5pt,-{Stealth[length=1.3mm]}] (58.7,31.4) -- (58.7,49.4);
+  \node at (97,34.1) {$\tau$};
+  \draw[track,trackone] (59.4,33.7) .. controls (68,35.1) and (76,39.35) .. (83.5,40.75)
+    .. controls (88,41.6) and (92,42.65) .. (96,43);
+  \draw[track,tracktwo,dash pattern=on 2mm off 1mm]
+    (59.4,36) .. controls (70,39.8) and (77,48) .. (83.5,50)
+    .. controls (88,51.4) and (92,52) .. (96,51.5);
+  \draw[border,densely dotted] (83.5,31.7) -- (83.5,51);
+  \draw[residual] (83.5,40.75) -- (83.5,50);
+  \draw[fill=white,draw=trackone,line width=.75pt] (83.5,40.75) circle[radius=.65mm];
+  \draw[fill=white,draw=tracktwo,line width=.75pt] (83.5,50) circle[radius=.65mm];
+  \fill[observed] (83.5,43.2) circle[radius=.83mm];
+  \node[anchor=west,text=observed] at (85,44.9) {$\mathbf y_i(\tau)$};
+  \node[text=trackone,anchor=west] at (89,38.9) {$\widehat{\mathbf x}_{i1}$};
+  \node[text=tracktwo,anchor=west] at (89,48.7) {$\widehat{\mathbf x}_{i2}$};
+  \node at (78.5,27.1) {在共同可见时刻汇总 $e_{ik}$};
+  \draw[flow,observed] (102,27.2) -- (104.5,27.2)
+    -- (104.5,65.4) -- (116.3,65.4);
+
+  % Bar lengths illustrate a smaller penalty for identity 1. The pending
+  % logit stays fixed during scoring; its normalized probability may rise.
+  \node at (130.8,65.4) {$\ell_{ik}^{(1)}=\ell_{ik}^{(0)}-\lambda e_{ik}$};
+  \node at (130.8,59.6) {$\textcolor{trackone}{e_{i1}}<\textcolor{tracktwo}{e_{i2}}$};
+  \node at (123.2,53.5) {$\mathbf q_i^{(0)}$};
+  \node at (144.3,53.5) {$\mathbf q_i^{(1)}$};
+  \foreach \y/\leftwidth/\rightwidth/\shade in
+    {48/5.46/8.19/trackone,42.5/6.44/2.16/tracktwo,37/2.1/3.65/border} {
+    \foreach \x in {116.2,137.3}
+      \fill[band,rounded corners=.68mm] (\x,\y-.82) rectangle +(14,1.64);
+    \fill[\shade,rounded corners=.68mm] (116.2,\y-.82) rectangle +(\leftwidth,1.64);
+    \fill[\shade,rounded corners=.68mm] (137.3,\y-.82) rectangle +(\rightwidth,1.64);
+  }
+  \node[anchor=east,text=trackone] at (115.2,48) {$1$};
+  \node[anchor=east,text=tracktwo] at (115.2,42.5) {$2$};
+  \node[anchor=east] at (115.2,37) {$0$};
+  \draw[flow] (131.1,42.5) -- (136.25,42.5);
+  \node at (130.8,30.8) {证据不足时暂缓确认};
+  \draw[flow] (43.5,30) -- (52.5,30) -- (52.5,20)
+    -- (111,20) -- (111,53.5) -- (119.7,53.5);
+
+  % The dashed return crosses the window boundary and feeds only history.
+  \draw[flow] (135,22.8) -- (135,15.7);
+  \draw[panel,draw=trackone!45,fill=trackone!5] (69,1.9) rectangle (154.5,15.2);
+  \node[anchor=west] at (72.3,8.7) {接续轨迹 $\mathbf X_i(\tau)$};
+  \draw[track,trackone] (104,4.5) .. controls (110,4) and (114,8) .. (119,8.6);
+  \draw[track,trackone,densely dashed] (119,8.6) .. controls (123,9) and (128,7.8) .. (133,8.7);
+  \draw[track,trackone] (133,8.7) .. controls (138,9.8) and (142,10.2) .. (149.4,13);
+  \foreach \x/\y in {104/4.5,112/6.25,119/8.6,133/8.7,140/10.2,149.4/13}
+    \fill[trackone] (\x,\y) circle[radius=.66mm];
+  \draw[panel,draw=state!54,fill=state!7] (3.2,1.9) rectangle (61.8,15.2);
+  \node[text=state] at (32.5,10.7) {确认的关联写入 $\mathcal S_t$};
+  \node[text=state] at (32.5,5.8) {供下一窗口读取};
+  \draw[flow,state] (68.7,8.55) -- (62.3,8.55);
+  \draw[flow,state,densely dashed] (3.1,8.55) -- (1,8.55) -- (1,69)
+    -- (35.7,69) -- (35.7,67.65);
+\end{tikzpicture}
+\end{document}

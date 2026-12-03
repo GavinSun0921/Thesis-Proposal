@@ -2,6 +2,12 @@
 
 ## 当前引用与公开数据核查
 
+2026-11-29：PS-VLA 计划投稿至 ICML 2027。
+
+2026-11-27：CoFuse4D 的研究基础按作者论文仓库 `paper` 子仓库提交 `9d923e8` 核对。题名与方法以主文件和方法章节为准，主实验、时间降采样和几何阶段消融分别采用稿件对应表格的评价口径。该工作计划投稿至 CVPR 2027。
+
+2026-11-27：DreamZero（World Action Models are Zero-shot Policies）经作者团队核实为 CoRL 2026 主会论文并作口头报告。正文、动作学习时间轴和参考文献已同步更新。截至本次核查，PMLR 目录尚未列出 CoRL 2026 论文集，书目按会议名称和届次年份著录，链接指向 CoRL 的 OpenReview 论文记录。年度论文数量仍采用截至 2026-10-29 的正式出版统计快照。[NVIDIA GEAR 发表目录](https://research.nvidia.com/labs/gear/publications/)、[作者实验室发表目录](https://ut-austin-rpl.github.io/publications/)、[OpenReview 论文记录](https://openreview.net/forum?id=Bshs9HDDiu)、[PMLR 目录](https://proceedings.mlr.press/)
+
 2026-11-01：数据源表加入 Syn4D、Deform360、IMPACT 和 REASSEMBLE，并为原有数据源补充官方规模口径；新增 4 个引用键后，正文为 95 条实际引用。Syn4D、Deform360 为 ECCV 2026 正式论文，REASSEMBLE 为 RSS 2025 正式论文；IMPACT 数据已公开至 v1.1，但论文仍在审，按 arXiv 预印本著录。IMPACT 的组件状态标注可评价状态变化，不等同于完整关系图或部件级三维轨迹。所有数据规模均按各自发布单位记录，不作单一计数的直接横向比较。
 
 2026-11-01：为压缩参考文献末页，删除未纳入当前数据源表的 BridgeData V2 背景条目及其唯一引文；DROID、REASSEMBLE、IMPACT、PhysTwin 和 Deform360 仍覆盖相关数据类型。当前正文共 94 条实际引用，POMDP 经典文献保留。
@@ -10,7 +16,7 @@
 
 ## 2026-10-30 引用与公开数据核查（历史）
 
-本轮撤销航空维修替代试件及实采、实机验证安排。`cairepublic`、`ifamscarf` 随案例退出正文，`probrobotics2005` 不再单独引用；`splinegs2025` 和 `pointodyssey2023` 在第一部分补引。第二、三部分均无编号引文，方法名保留归属。当前 96 条实际引用全部在第一部分出现，文献库由 121 条清理至 96 条；移除的是 25 条当前未引用记录，保留原有在用键名。
+本轮不再预先限定航空维修替代试件、实采或实机验证的具体形式；研究以公开数据评测为主，机器人设备可在研究进展和条件允许时用于补充验证。`cairepublic`、`ifamscarf` 随案例退出正文，`probrobotics2005` 不再单独引用；`splinegs2025` 和 `pointodyssey2023` 在第一部分补引。第二、三部分均无编号引文，方法名保留归属。当前 96 条实际引用全部在第一部分出现，文献库由 121 条清理至 96 条；移除的是 25 条当前未引用记录，保留原有在用键名。
 
 2026-10-31：“研究条件落实情况—数据与验证条件”改为以数据源表汇总各候选数据源的类型、主要观测与参考、适用验证及使用条件，表内逐行标注文献，正文不再逐一列举；复用 `dycheck2022`、`pointodyssey2023`、`nerfies2021`、`hypernerf2021`、`droid2024`、`ref06`、`phystwin2025`，分别对应 DyCheck、PointOdyssey、Nerfies-HyperNeRF、DROID、PointWorld-DROID 及 PhysTwin。七个键均已在第一部分引用，实际引用仍为 96 条，首次引用编号不变；第三部分其余段落未加编号引文。
 

@@ -337,8 +337,7 @@
               "name": "DreamZero",
               "key": "dreamzero2026",
               "cap": "视频动作联合生成",
-              "side": "down",
-              "preprint": true
+              "side": "down"
             }
           ]
         }

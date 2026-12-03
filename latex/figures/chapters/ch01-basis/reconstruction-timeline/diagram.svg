@@ -133,11 +133,12 @@
   <g filter="url(#shadow)">
     <rect x="1004.0" y="920.0" width="322" height="100" rx="8" fill="#E1EAF9" stroke="#7F9BD1" stroke-opacity=".48" stroke-width="1.7" fill-opacity="0.90" />
   </g>
-  <g font-size="22.4" fill="#151D2B" data-figure-label="true" aria-label="Dynamic 3D Gaussians" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="22.4" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1054.225000" y="963.000000">Dynamic 3D Gaussians</text>
+  <g font-size="33" fill="#151D2B" data-figure-label="true" aria-label="Dynamic 3D Gaussians" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="33.0" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1077.464406" y="949.000000">Dynamic 3D</text>
+    <text font-family="Times New Roman" font-size="33.0" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1093.465281" y="981.000000">Gaussians</text>
   </g>
   <g font-size="26" fill="#27354C" data-figure-label="true" aria-label="3DV 2024" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#27354C" xml:space="preserve" x="1110.473633" y="994.000000">3DV 2024</text>
+    <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#27354C" xml:space="preserve" x="1110.473633" y="1010.000000">3DV 2024</text>
   </g>
   <g filter="url(#shadow)">
     <rect x="1004.0" y="805.0" width="322" height="100" rx="8" fill="#E1EAF9" stroke="#7F9BD1" stroke-opacity=".48" stroke-width="1.7" fill-opacity="0.90" />
@@ -151,8 +152,8 @@
   <g filter="url(#shadow)">
     <rect x="1004.0" y="690.0" width="322" height="100" rx="8" fill="#E1EAF9" stroke="#7F9BD1" stroke-opacity=".48" stroke-width="1.7" fill-opacity="0.90" />
   </g>
-  <g font-size="27.1" fill="#151D2B" data-figure-label="true" aria-label="Deformable-GS" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="27.1" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1073.365479" y="733.000000">Deformable-GS</text>
+  <g font-size="33" fill="#151D2B" data-figure-label="true" aria-label="Deformable-GS" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="33.0" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1054.108141" y="733.000000">Deformable-GS</text>
   </g>
   <g font-size="26" fill="#27354C" data-figure-label="true" aria-label="CVPR 2024" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#27354C" xml:space="preserve" x="1101.790039" y="764.000000">CVPR 2024</text>
@@ -205,8 +206,8 @@
   <g filter="url(#shadow)">
     <rect x="1334.0" y="690.0" width="322" height="100" rx="8" fill="#E1EAF9" stroke="#7F9BD1" stroke-opacity=".48" stroke-width="1.7" fill-opacity="0.90" />
   </g>
-  <g font-size="24.8" fill="#151D2B" data-figure-label="true" aria-label="Shape of Motion" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="24.8" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1406.983008" y="733.000000">Shape of Motion</text>
+  <g font-size="33" fill="#151D2B" data-figure-label="true" aria-label="Shape of Motion" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="33.0" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1378.573164" y="733.000000">Shape of Motion</text>
   </g>
   <g font-size="26" fill="#27354C" data-figure-label="true" aria-label="ICCV 2025" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
     <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#27354C" xml:space="preserve" x="1434.690918" y="764.000000">ICCV 2025</text>
@@ -322,11 +323,12 @@
   <g filter="url(#shadow)">
     <rect x="1664.0" y="115.0" width="322" height="100" rx="8" fill="#E1EAF9" stroke="#7F9BD1" stroke-opacity=".48" stroke-width="1.7" fill-opacity="0.90" />
   </g>
-  <g font-size="22.4" fill="#151D2B" data-figure-label="true" aria-label="Consistent Instance Field" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="22.4" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1704.282813" y="158.000000">Consistent Instance Field</text>
+  <g font-size="33" fill="#151D2B" data-figure-label="true" aria-label="Consistent Instance Field" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
+    <text font-family="Times New Roman" font-size="33.0" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1750.741750" y="144.000000">Consistent</text>
+    <text font-family="Times New Roman" font-size="33.0" font-weight="600" font-style="normal" text-anchor="start" fill="#151D2B" xml:space="preserve" x="1725.540836" y="176.000000">Instance Field</text>
   </g>
   <g font-size="26" fill="#27354C" data-figure-label="true" aria-label="CVPR 2026" data-text-anchor="middle" data-font-role="body" font-family="SimSun">
-    <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#27354C" xml:space="preserve" x="1761.790039" y="189.000000">CVPR 2026</text>
+    <text font-family="Times New Roman" font-size="26.0" font-weight="400" font-style="normal" text-anchor="start" fill="#27354C" xml:space="preserve" x="1761.790039" y="205.000000">CVPR 2026</text>
   </g>
   <g filter="url(#shadow)">
     <rect x="1664.0" y="0.0" width="322" height="100" rx="8" fill="#E3F1E1" stroke="#8EBF88" stroke-opacity=".48" stroke-width="1.7" fill-opacity="0.90" />
