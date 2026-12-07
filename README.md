@@ -45,7 +45,7 @@
 
 运行 `./scripts/build.sh` 会生成 `latex/build/main.pdf`，盲审状态由 `latex/main.tex` 中的开关决定。编辑器主文件选择 `latex/main.tex`。日常编译只读取项目内保存的图源和导出件，无需联网下载素材或重新导出 SVG。
 
-`output/` 保存正式发布版：[20261207v6](output/main-20261207v6.pdf)、[20261204v5](output/main-20261204v5.pdf) 及其[盲审版](output/main-20261204v5-blind.pdf)、[20261101v4 盲审版](output/main-20261101v4-blind.pdf)、[20261101v3](output/main-20261101v3.pdf) 及其[盲审版](output/main-20261101v3-blind.pdf)，以及历史版本 [20261030v2](output/main-20261030v2.pdf) 和 [20261028v1](output/main-20261028v1.pdf)；v1、v2 分别对应同名 Git 标签。后续正式版本沿用 `main-YYYYMMDDvN.pdf` 命名；临时预览和候选构建放在本地 `tmp/`，不提交。当前阅读版以 `latex/build/main.pdf` 为准，默认编译不会覆盖正式发布版。
+`output/` 保存正式发布版：[20261207v7](output/main-20261207v7.pdf)、[20261207v6](output/main-20261207v6.pdf)、[20261204v5](output/main-20261204v5.pdf) 及其[盲审版](output/main-20261204v5-blind.pdf)、[20261101v4 盲审版](output/main-20261101v4-blind.pdf)、[20261101v3](output/main-20261101v3.pdf) 及其[盲审版](output/main-20261101v3-blind.pdf)，以及历史版本 [20261030v2](output/main-20261030v2.pdf) 和 [20261028v1](output/main-20261028v1.pdf)；v1、v2 分别对应同名 Git 标签。后续正式版本沿用 `main-YYYYMMDDvN.pdf` 命名；临时预览和候选构建放在本地 `tmp/`，不提交。当前阅读版以 `latex/build/main.pdf` 为准，默认编译不会覆盖正式发布版。
 
 ## 文件范围
 

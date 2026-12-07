@@ -1,157 +1,189 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="792" viewBox="0 0 1320 792"
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="824" viewBox="0 0 1320 824"
      role="img" aria-labelledby="title description" data-figure="ch02.research-framework">
   <title id="title">连续时间世界模型总体研究框架</title>
   <desc id="description">问题一界定观测可区分的运动，为问题二选择状态成分提供依据。问题二给出问题三要更新、问题四要外推的联合状态表征，问题三提供问题四的预测初态。各列依次列出科学问题、研究内容、检验设计和判断依据：区间内留出检验运动恢复，状态对照检验两项任务的经验充分性，再观测前后分区比较检验历史修正，无新观测的分时长预测检验可靠时域。</desc>
   <defs>
-    <linearGradient id="header-gradient">
-      <stop offset="0%" stop-color="#15599A"/>
-      <stop offset="100%" stop-color="#0C417C"/>
+    <linearGradient id="header-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#175794"/>
+      <stop offset="100%" stop-color="#0E3E72"/>
     </linearGradient>
-    <linearGradient id="panel-gradient" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F9FCFF"/>
-      <stop offset="100%" stop-color="#EAF4FD"/>
+    <linearGradient id="blue-panel" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FBFF"/>
+      <stop offset="100%" stop-color="#ECF4FC"/>
     </linearGradient>
-    <linearGradient id="update-gradient" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F2F8F4"/>
-      <stop offset="100%" stop-color="#EAF4ED"/>
+    <linearGradient id="green-panel" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6FBF8"/>
+      <stop offset="100%" stop-color="#EAF5EF"/>
     </linearGradient>
-    <linearGradient id="prediction-gradient" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF9F0"/>
+    <linearGradient id="amber-panel" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF5"/>
       <stop offset="100%" stop-color="#FAF0E1"/>
     </linearGradient>
     <marker id="arrowhead" viewBox="0 0 11 12" markerWidth="11" markerHeight="12"
             refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0L10 6L0 12Z" fill="#2E70B2"/>
+      <path d="M0 0L10 6L0 12Z" fill="#2868A8"/>
+    </marker>
+    <marker id="arrowhead-green" viewBox="0 0 11 12" markerWidth="11" markerHeight="12"
+            refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 6L0 12Z" fill="#2B7A5A"/>
+    </marker>
+    <marker id="arrowhead-amber" viewBox="0 0 11 12" markerWidth="11" markerHeight="12"
+            refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 6L0 12Z" fill="#B86B1B"/>
     </marker>
   </defs>
 
-  <g id="level-labels" text-anchor="middle" font-family="SimHei" font-size="29" fill="#124F8A">
-    <rect x="8" y="8" width="128" height="84" rx="8" fill="url(#header-gradient)"/>
-    <text x="72" y="60" fill="#FFFFFF">研究目标</text>
-    <g fill="#E8F2FC" stroke="#B7D0E8" stroke-width="2">
-      <rect x="8" y="105" width="128" height="222" rx="8"/>
-      <rect x="8" y="351" width="128" height="94" rx="8"/>
-      <rect x="8" y="469" width="128" height="102" rx="8"/>
-      <rect x="8" y="581" width="128" height="105" rx="8"/>
+  <!-- Left hierarchy labels -->
+  <g id="level-labels" text-anchor="middle" font-family="SimHei" font-size="28" fill="#144B82">
+    <rect x="8" y="8" width="128" height="94" rx="10" fill="url(#header-gradient)"/>
+    <text x="72" y="65" fill="#FFFFFF">研究目标</text>
+
+    <g fill="#EBF3FB" stroke="#B2CBE2" stroke-width="2">
+      <rect x="8" y="114" width="128" height="222" rx="10"/>
+      <rect x="8" y="360" width="128" height="92" rx="10"/>
+      <rect x="8" y="476" width="128" height="106" rx="10"/>
+      <rect x="8" y="592" width="128" height="110" rx="10"/>
     </g>
-    <text><tspan x="72" y="208">科学问题</tspan><tspan x="72" y="245">及其关系</tspan></text>
-    <text x="72" y="408">研究内容</text>
-    <text x="72" y="531">检验设计</text>
-    <text x="72" y="644">判断依据</text>
-    <rect x="8" y="712" width="128" height="72" rx="8" fill="url(#panel-gradient)" stroke="#2E70B2" stroke-width="2"/>
-    <text x="72" y="758">模型能力</text>
+    <text><tspan x="72" y="216">科学问题</tspan><tspan x="72" y="252">及其关系</tspan></text>
+    <text x="72" y="416">研究内容</text>
+    <text x="72" y="539">检验设计</text>
+    <text x="72" y="657">判断依据</text>
+
+    <rect x="8" y="728" width="128" height="88" rx="10" fill="url(#blue-panel)" stroke="#2868A8" stroke-width="2"/>
+    <text x="72" y="782">模型能力</text>
   </g>
 
+  <!-- Top research goal banner -->
   <g id="research-goal" text-anchor="middle">
-    <rect x="148" y="8" width="1164" height="84" rx="8" fill="url(#header-gradient)"/>
-    <text x="730" y="44" fill="#FFFFFF" font-family="SimHei" font-size="35">构建表征几何与运动的连续时间世界模型</text>
-    <text x="730" y="79" fill="#E8F2FC" font-family="SimSun" font-size="29">不完备观测：稀疏或不规则采样、局部不可见、测量噪声</text>
+    <rect x="148" y="8" width="1164" height="94" rx="10" fill="url(#header-gradient)"/>
+    <text x="730" y="48" fill="#FFFFFF" font-family="SimHei" font-size="34">构建表征几何与运动的连续时间世界模型</text>
+    <text x="730" y="85" fill="#E3F0FC" font-family="SimSun" font-size="26">不完备观测：稀疏或不规则采样、局部不可见、测量噪声</text>
   </g>
 
+  <!-- Dependency arrows between scientific questions -->
   <g id="question-dependencies">
-    <g fill="none" stroke="#2E70B2" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowhead)">
-      <path d="M289 92V205"/>
-      <path id="q1-to-q2" d="M321 205V183H551V205"/>
-      <path id="q2-to-q3" d="M615 205V183H845V205"/>
-      <path id="q3-to-q4" d="M909 205V183H1139V205"/>
-      <path id="q2-to-q4" d="M583 205V139H1171V205"/>
+    <g fill="none" stroke="#2868A8" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowhead)">
+      <path d="M289 102V210"/>
+      <path id="q1-to-q2" d="M321 210V188H551V210"/>
+      <path id="q2-to-q3" d="M615 210V188H845V210"/>
+      <path id="q3-to-q4" d="M909 210V188H1139V210"/>
+      <path id="q2-to-q4" d="M583 210V145H1171V210"/>
     </g>
-    <g fill="#205889" font-family="SimSun" font-size="26" text-anchor="middle">
-      <text x="436" y="173">可由观测区分的运动</text>
-      <text x="730" y="173">待修正的联合状态</text>
-      <text x="1024" y="173">更新后的预测起点</text>
-      <text x="877" y="130">外推所用的状态成分</text>
+    <g fill="#225582" font-family="SimSun" font-size="24" text-anchor="middle">
+      <text x="436" y="179">可由观测区分的运动</text>
+      <text x="730" y="179">待修正的联合状态</text>
+      <text x="1024" y="179">更新后的预测起点</text>
+      <text x="877" y="136">外推所用的状态成分</text>
     </g>
   </g>
 
+  <!-- Row 1: Scientific questions (y=210..336, h=126) -->
   <g id="scientific-questions">
-    <g fill="url(#panel-gradient)" stroke="#A8C5E3" stroke-width="2">
-      <rect x="148" y="205" width="282" height="122" rx="8"/>
-      <rect x="442" y="205" width="282" height="122" rx="8"/>
-      <rect x="736" y="205" width="282" height="122" rx="8"/>
-      <rect x="1030" y="205" width="282" height="122" rx="8"/>
+    <g stroke-width="2">
+      <rect x="148" y="210" width="282" height="126" rx="10" fill="url(#blue-panel)" stroke="#A6C3DE"/>
+      <rect x="442" y="210" width="282" height="126" rx="10" fill="url(#blue-panel)" stroke="#A6C3DE"/>
+      <rect x="736" y="210" width="282" height="126" rx="10" fill="url(#green-panel)" stroke="#9EC7B2"/>
+      <rect x="1030" y="210" width="282" height="126" rx="10" fill="url(#amber-panel)" stroke="#DFBE90"/>
     </g>
-    <g fill="#2E70B2">
-      <circle cx="174" cy="232" r="16"/>
-      <circle cx="468" cy="232" r="16"/>
-      <circle cx="762" cy="232" r="16"/>
-      <circle cx="1056" cy="232" r="16"/>
+    <g>
+      <circle cx="174" cy="239" r="15" fill="#2868A8"/>
+      <circle cx="468" cy="239" r="15" fill="#2868A8"/>
+      <circle cx="762" cy="239" r="15" fill="#2B7A5A"/>
+      <circle cx="1056" cy="239" r="15" fill="#B86B1B"/>
     </g>
-    <g fill="#FFFFFF" font-family="Times New Roman" font-size="27" text-anchor="middle">
-      <text x="174" y="241">1</text>
-      <text x="468" y="241">2</text>
-      <text x="762" y="241">3</text>
-      <text x="1056" y="241">4</text>
+    <g fill="#FFFFFF" font-family="Times New Roman" font-size="25" font-weight="bold" text-anchor="middle">
+      <text x="174" y="247">1</text>
+      <text x="468" y="247">2</text>
+      <text x="762" y="247">3</text>
+      <text x="1056" y="247">4</text>
     </g>
-    <g fill="#124F8A" font-family="SimHei" font-size="28">
-      <text x="198" y="242">帧间运动可辨识性</text>
-      <text x="492" y="242">双任务经验充分性</text>
-      <text x="786" y="242">历史修正的一致性</text>
-      <text x="1080" y="242">可靠预测时域</text>
+    <g font-family="SimHei" font-size="27">
+      <text x="197" y="248" fill="#144B82">帧间运动可辨识性</text>
+      <text x="491" y="248" fill="#144B82">双任务经验充分性</text>
+      <text x="785" y="248" fill="#1E5C43">历史修正的一致性</text>
+      <text x="1079" y="248" fill="#824B12">可靠预测时域</text>
     </g>
-    <g fill="#183B61" font-family="SimSun" font-size="28" text-anchor="middle">
-      <text><tspan x="289" y="279">哪些轨迹在采样时刻</tspan><tspan x="289" y="312">产生相同观测？</tspan></text>
-      <text><tspan x="583" y="279">哪些成分足以支持</tspan><tspan x="583" y="312">读出和短期预测？</tspan></text>
-      <text><tspan x="877" y="279">新观测应修正哪段</tspan><tspan x="877" y="312">历史、哪些区域？</tspan></text>
-      <text><tspan x="1171" y="279">外推误差如何传播？</tspan><tspan x="1171" y="312">多久后超出容差？</tspan></text>
+    <g fill="#1E344A" font-family="SimSun" font-size="24" text-anchor="middle">
+      <text><tspan x="289" y="286">哪些轨迹在采样时刻</tspan><tspan x="289" y="319">产生相同观测？</tspan></text>
+      <text><tspan x="583" y="286">哪些成分足以支持</tspan><tspan x="583" y="319">读出和短期预测？</tspan></text>
+      <text><tspan x="877" y="286">新观测应修正哪段</tspan><tspan x="877" y="319">历史、哪些区域？</tspan></text>
+      <text><tspan x="1171" y="286">外推误差如何传播？</tspan><tspan x="1171" y="319">多久后超出容差？</tspan></text>
     </g>
   </g>
 
-  <g id="column-connections" fill="none" stroke="#2E70B2" stroke-width="3" marker-end="url(#arrowhead)">
-    <path d="M289 327V351"/><path d="M583 327V351"/><path d="M877 327V351"/><path d="M1171 327V351"/>
-    <path d="M289 445V469"/><path d="M583 445V469"/><path d="M877 445V469"/><path d="M1171 445V469"/>
+  <!-- Vertical column connections -->
+  <g id="column-connections" fill="none" stroke-width="3">
+    <g stroke="#2868A8" marker-end="url(#arrowhead)">
+      <path d="M289 336V360"/><path d="M583 336V360"/>
+      <path d="M289 452V476"/><path d="M583 452V476"/>
+    </g>
+    <g stroke="#2B7A5A" marker-end="url(#arrowhead-green)">
+      <path d="M877 336V360"/><path d="M877 452V476"/>
+    </g>
+    <g stroke="#B86B1B" marker-end="url(#arrowhead-amber)">
+      <path d="M1171 336V360"/><path d="M1171 452V476"/>
+    </g>
   </g>
 
+  <!-- Row 2: Research content (y=360..452, h=92) -->
   <g id="research-content">
-    <g fill="#F3F8FC" stroke="#A8C5E3" stroke-width="2">
-      <rect x="148" y="351" width="282" height="94" rx="8"/>
-      <rect x="442" y="351" width="282" height="94" rx="8"/>
-      <rect x="736" y="351" width="282" height="94" rx="8" fill="url(#update-gradient)" stroke="#A8CBB5"/>
-      <rect x="1030" y="351" width="282" height="94" rx="8" fill="url(#prediction-gradient)" stroke="#E4C392"/>
+    <g stroke-width="2">
+      <rect x="148" y="360" width="282" height="92" rx="10" fill="#F2F7FC" stroke="#A6C3DE"/>
+      <rect x="442" y="360" width="282" height="92" rx="10" fill="#F2F7FC" stroke="#A6C3DE"/>
+      <rect x="736" y="360" width="282" height="92" rx="10" fill="#F0F8F4" stroke="#9EC7B2"/>
+      <rect x="1030" y="360" width="282" height="92" rx="10" fill="#FDF7EE" stroke="#DFBE90"/>
     </g>
-    <g fill="#183B61" font-family="SimSun" font-size="26" text-anchor="middle">
-      <text><tspan x="289" y="391">按观测约束轨迹自由度</tspan><tspan x="289" y="426">恢复未采样时刻的状态</tspan></text>
-      <text><tspan x="583" y="391">联合表征几何与运动</tspan><tspan x="583" y="426">读出三维位置与轨迹</tspan></text>
-      <text fill="#316B50"><tspan x="877" y="391">按新证据的时空范围</tspan><tspan x="877" y="426">局部修正历史状态</tspan></text>
-      <text fill="#80511C"><tspan x="1171" y="391">从最新状态出发</tspan><tspan x="1171" y="426">推演轨迹及其不确定性</tspan></text>
+    <g font-family="SimSun" font-size="24" text-anchor="middle">
+      <text fill="#1E344A"><tspan x="289" y="397">按观测约束轨迹自由度</tspan><tspan x="289" y="431">恢复未采样时刻的状态</tspan></text>
+      <text fill="#1E344A"><tspan x="583" y="397">联合表征几何与运动</tspan><tspan x="583" y="431">读出三维位置与轨迹</tspan></text>
+      <text fill="#1E4B38"><tspan x="877" y="397">按新证据的时空范围</tspan><tspan x="877" y="431">局部修正历史状态</tspan></text>
+      <text fill="#6E4114"><tspan x="1171" y="397">从最新状态出发</tspan><tspan x="1171" y="431">推演轨迹及其不确定性</tspan></text>
     </g>
   </g>
 
-  <g id="validation" text-anchor="middle" font-family="SimSun" font-size="26" fill="#183B61">
-    <g fill="#FAFCFE" stroke="#A8C5E3" stroke-width="2">
-      <rect x="148" y="469" width="282" height="217" rx="8"/>
-      <rect x="442" y="469" width="282" height="217" rx="8"/>
-      <rect x="736" y="469" width="282" height="217" rx="8"/>
-      <rect x="1030" y="469" width="282" height="217" rx="8"/>
-      <path d="M148 576H430 M442 576H724 M736 576H1018 M1030 576H1312"/>
+  <!-- Rows 3 & 4: Validation design & Evaluation criteria (y=476..702, h=226, split at y=587) -->
+  <g id="validation" text-anchor="middle" font-family="SimSun" font-size="23.5" fill="#1E344A">
+    <g stroke-width="2">
+      <rect x="148" y="476" width="282" height="226" rx="10" fill="#FCFDFE" stroke="#A6C3DE"/>
+      <rect x="442" y="476" width="282" height="226" rx="10" fill="#FCFDFE" stroke="#A6C3DE"/>
+      <rect x="736" y="476" width="282" height="226" rx="10" fill="#FBFDFC" stroke="#9EC7B2"/>
+      <rect x="1030" y="476" width="282" height="226" rx="10" fill="#FFFDF9" stroke="#DFBE90"/>
     </g>
+    <g stroke-width="1.5">
+      <path d="M148 587H430 M442 587H724" stroke="#BBD1E6"/>
+      <path d="M736 587H1018" stroke="#B6D6C5"/>
+      <path d="M1030 587H1312" stroke="#E5CCA6"/>
+    </g>
+    <!-- Upper half: y=476..587 (h=111) -->
     <g id="test-design">
-      <text><tspan x="289" y="516">改变采样间隔与遮挡</tspan><tspan x="289" y="551">留出观测区间内的时刻</tspan></text>
-      <text><tspan x="583" y="516">固定历史与读出条件</tspan><tspan x="583" y="551">消融速度与局部运动</tspan></text>
-      <text><tspan x="877" y="516">在遮挡区重新可见时</tspan><tspan x="877" y="551">比较更新前后历史估计</tspan></text>
-      <text><tspan x="1171" y="500">固定初态，无新观测</tspan><tspan x="1171" y="532">比较单步与多步推演</tspan><tspan x="1171" y="564">分时长对照后续记录</tspan></text>
+      <text><tspan x="289" y="523">改变采样间隔与遮挡</tspan><tspan x="289" y="556">留出观测区间内的时刻</tspan></text>
+      <text><tspan x="583" y="523">固定历史与读出条件</tspan><tspan x="583" y="556">消融速度与局部运动</tspan></text>
+      <text><tspan x="877" y="523">在遮挡区重新可见时</tspan><tspan x="877" y="556">比较更新前后历史估计</tspan></text>
+      <text><tspan x="1171" y="507">固定初态，无新观测</tspan><tspan x="1171" y="539">比较单步与多步推演</tspan><tspan x="1171" y="571">分时长对照后续记录</tspan></text>
     </g>
+    <!-- Lower half: y=587..702 (h=115) -->
     <g id="evaluation-criteria">
-      <text><tspan x="289" y="608">同样符合观测的轨迹</tspan><tspan x="289" y="640">在帧间的位置差异；</tspan><tspan x="289" y="672">留出时刻的恢复误差</tspan></text>
-      <text><tspan x="583" y="608">相较于直接使用历史，</tspan><tspan x="583" y="640">读出与预测误差增量</tspan><tspan x="583" y="672">是否均在容差内？</tspan></text>
-      <text><tspan x="877" y="624">受影响区的误差变化</tspan><tspan x="877" y="659">稳定区的历史估计偏移</tspan></text>
-      <text><tspan x="1171" y="624">轨迹误差超限前的时长</tspan><tspan x="1171" y="659">预测区间覆盖率与宽度</tspan></text>
+      <text><tspan x="289" y="619">同样符合观测的轨迹</tspan><tspan x="289" y="651">在帧间的位置差异；</tspan><tspan x="289" y="683">留出时刻的恢复误差</tspan></text>
+      <text><tspan x="583" y="619">相较于直接使用历史，</tspan><tspan x="583" y="651">读出与预测误差增量</tspan><tspan x="583" y="683">是否均在容差内？</tspan></text>
+      <text><tspan x="877" y="636">受影响区的误差变化</tspan><tspan x="877" y="670">稳定区的历史估计偏移</tspan></text>
+      <text><tspan x="1171" y="636">轨迹误差超限前的时长</tspan><tspan x="1171" y="670">预测区间覆盖率与宽度</tspan></text>
     </g>
   </g>
 
+  <!-- Bottom bar: Model capabilities (y=728..816, h=88) -->
   <g id="model-capabilities" text-anchor="middle">
-    <g fill="none" stroke="#2E70B2" stroke-width="3">
-      <path d="M289 686V698H1171V686 M583 686V698 M877 686V698"/>
-      <path d="M730 698V712" marker-end="url(#arrowhead)"/>
+    <g fill="none" stroke="#2868A8" stroke-width="3">
+      <path d="M289 702V714H1171V702 M583 702V714 M877 702V714"/>
+      <path d="M730 714V728" marker-end="url(#arrowhead)"/>
     </g>
-    <rect x="148" y="712" width="1164" height="72" rx="8" fill="url(#panel-gradient)" stroke="#2E70B2" stroke-width="2"/>
-    <text x="730" y="742" fill="#124F8A" font-family="SimHei" font-size="30">基于同一连续时间状态</text>
-    <path d="M449 750V774 M819 750V774" stroke="#B7CDE2" stroke-width="2"/>
-    <g fill="#183B61" font-family="SimSun" font-size="27">
-      <text x="299" y="773">观测区间内插</text>
-      <text x="634" y="773">随新观测递推更新</text>
-      <text x="1065" y="773">有限时域外推与不确定性估计</text>
+    <rect x="148" y="728" width="1164" height="88" rx="10" fill="url(#blue-panel)" stroke="#2868A8" stroke-width="2"/>
+    <text x="730" y="762" fill="#144B82" font-family="SimHei" font-size="29">基于同一连续时间状态</text>
+    <path d="M449 775V801 M819 775V801" stroke="#B2CBE2" stroke-width="1.8"/>
+    <g font-family="SimSun" font-size="25">
+      <text x="299" y="798" fill="#144B82">观测区间内插</text>
+      <text x="634" y="798" fill="#1E5C43">随新观测递推更新</text>
+      <text x="1065" y="798" fill="#824B12">有限时域外推与不确定性估计</text>
     </g>
   </g>
 </svg>

@@ -106,8 +106,8 @@
       "output": "chapters/ch02-content/research-framework/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "8a681c784bc766f9bf1fcfc908381f6d67137ddbeb2a822305c4cff4f5792a9a",
-      "output_sha256": "111e382d5d2f3ef7ccff4360de30c302668c7e50e44c3b12b37396a1ff4da556"
+      "source_sha256": "df8d75420e3b4d785d6bf8ff9522f98ea9f5799d72983e47e57185e9b2e64ab6",
+      "output_sha256": "6d9f03049177cc6c60bf83bc7c46e722e1149023550722c2ecaafdd8a0e52d39"
     },
     "ch03.overall-technical-route": {
       "chapter": "3.3",
@@ -116,8 +116,8 @@
       "output": "chapters/ch03-plan/overall-technical-route/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "7378d33fdb434d0b9f227d9d6fce3c6fa28d47bba8cf264156f7fa5c643bfa09",
-      "output_sha256": "e7b34970a7b413afcf7cfa6be1bc454b80860915253dc7cc68bca3db447a0c76"
+      "source_sha256": "d22acc4618d104de06b9d6e0d09da2e9494770bb26b9d9e223ac1ef158190e7c",
+      "output_sha256": "2d23ddb933497aecb10462faa226791346f4966b5d93a712da2b0e672659bb58"
     },
     "ch03.continuous-time-route": {
       "chapter": "3.3.1",
@@ -126,13 +126,13 @@
       "output": "chapters/ch03-plan/continuous-time-route/figure.pdf",
       "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
       "included": true,
-      "source_sha256": "71d77bcf60413ef5a0fe6cd06a7018039df981a64b36676785b76a65204ef1ef",
-      "output_sha256": "50976e01e386879189d396da6b9c73ccd578f2937b3cdddecfd90083030f0869",
-      "text_blocks": 28,
+      "source_sha256": "44700b69a4b1a593bc3a48f1e9898eb53180d9682861cff35ff848619b23770b",
+      "output_sha256": "04322bab45ffceb87c2324f16e9cae313ace0e36d0bf59c56663ec4d41655f66",
+      "text_blocks": 29,
       "font_sizes_px": [
-        25.0,
-        27.0,
-        31.0
+        22.5,
+        24.0,
+        29.0
       ]
     },
     "ch03.joint-state-route": {
@@ -142,8 +142,8 @@
       "output": "chapters/ch03-plan/joint-state-route/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "fe1586d93c3a50eb5d5c9e01c7e22cf544a6d10e6f254a456f335e2c0caa35ea",
-      "output_sha256": "9ec2307ec1a614792f6af484bc18491d783a969111efd89d08dbfe0b3200a783"
+      "source_sha256": "df8785015cf39975cdda47bc4f23655b67827c595da97de6c9256bb5bf8b7f2e",
+      "output_sha256": "144ee743ac511fb2c01d3c77a30a0a95a28ab5a90538c08de175b63726c59d7c"
     },
     "ch03.streaming-update-route": {
       "chapter": "3.3.3",
@@ -152,8 +152,8 @@
       "output": "chapters/ch03-plan/streaming-update-route/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "f413682d0cecbd7325795c2374b09441d4da604d43b92842db2107da9910a212",
-      "output_sha256": "b8249ceb1dd7b9e925fcd9fb610d34199062e2fef0ce9c22cc1e10850fd7c5ee"
+      "source_sha256": "c8af211d7650dee73178151c2e32abe16e8687a67c26a4e1d987ea133e087ac0",
+      "output_sha256": "94ae280b6ab14635b304400b5a332ee675d8d130606b5ee8cd4ce71bc3e8a342"
     },
     "ch03.finite-horizon-route": {
       "chapter": "3.3.4",
@@ -162,8 +162,8 @@
       "output": "chapters/ch03-plan/finite-horizon-route/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "6270df1e0a58e42a92e671d55eacbb70e953e10a392223b72ae414b6f778030f",
-      "output_sha256": "f97f23d2855dfa39b42a9739df4aaf8c8368487170a399eb03de6debfd66be48"
+      "source_sha256": "68f5860d341a9721154fcb458c89c9af08130ba3258aa456f0760e235d628d53",
+      "output_sha256": "7f7896675dd0b5e8bc718906c4dd198e70652e69741b4e39939c6807e8f2b912"
     },
     "ch03.object-consistency-route": {
       "chapter": "3.3.2",

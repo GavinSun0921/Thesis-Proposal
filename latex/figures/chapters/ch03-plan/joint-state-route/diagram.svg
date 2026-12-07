@@ -1,93 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="690" viewBox="0 0 1320 690"
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="680" viewBox="0 0 1320 680"
      role="img" aria-labelledby="title description" data-figure="ch03.joint-state-route">
   <title id="title">联合状态构建与双任务检验路线</title>
   <desc id="description">相同历史输入用于五种候选状态和直读历史参照；统一查询、三维读出与固定短期预测。下方示意位置相近而速度不同的诊断片段，以及两项误差增量同时满足预设容差的区域。</desc>
   <style>
-    .heading { font-size: 31px; font-family: SimHei; fill: #124F8A; }
-    .body { font-size: 27px; font-family: SimSun; fill: #183B61; }
-    .note { font-size: 25px; font-family: SimSun; fill: #365871; }
-    .heading, .body, .note { text-anchor: middle; }
+    .heading { font-size: 29px; font-family: SimHei; fill: #144B82; }
+    .body { font-size: 24px; font-family: SimSun; fill: #1E344A; }
+    .chip-title { font-size: 23px; font-family: SimHei; fill: #144B82; }
+    .chip-sub { font-size: 21px; font-family: SimSun; fill: #456078; }
+    .note { font-size: 22px; font-family: SimSun; fill: #456078; }
+    .heading, .body, .chip-title, .chip-sub, .note { text-anchor: middle; }
   </style>
   <defs>
     <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0L11 6L0 12Z" fill="#2E70B2"/>
+      <path d="M0 0L11 6L0 12Z" fill="#2868A8"/>
     </marker>
   </defs>
 
-  <rect x="8" y="8" width="1304" height="64" rx="9" fill="#EAF2FA" stroke="#A8C5E3" stroke-width="2"/>
-  <text class="heading" x="660" y="51">同段观测历史　｜　统一坐标与点集合　｜　相同预测起点</text>
-  <g fill="none" stroke="#2E70B2" stroke-width="3" marker-end="url(#arrow)">
-    <path d="M412 72V109"/><path d="M22 72V298H231"/>
-    <path d="M838 190H875"/><path d="M838 294H875"/>
+  <!-- Top unified condition banner (y=8..66, h=58) -->
+  <rect x="8" y="8" width="1304" height="58" rx="10" fill="#EBF3FB" stroke="#A6C3DE" stroke-width="2"/>
+  <text class="heading" x="660" y="47">同段观测历史　｜　统一坐标与点集合　｜　相同预测起点</text>
+  <g fill="none" stroke="#2868A8" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M438 66V98"/>
+    <path d="M22 66V294H220"/>
+    <path d="M838 175H876"/>
+    <path d="M838 294H876"/>
   </g>
 
+  <!-- Upper left: Candidate states & reference branch (y=98..320) -->
   <g id="state-ablation">
-    <rect x="38" y="109" width="800" height="151" rx="9" fill="#F4F8FC" stroke="#A8C5E3" stroke-width="2"/>
-    <text class="heading" x="438" y="150">候选状态：视觉、潜在状态与显式几何运动</text>
-    <g fill="#FFFFFF" stroke="#B9CFE1" stroke-width="2">
-      <rect x="49" y="170" width="149" height="74" rx="7"/><rect x="206" y="170" width="149" height="74" rx="7"/>
-      <rect x="363" y="170" width="149" height="74" rx="7"/><rect x="520" y="170" width="149" height="74" rx="7"/>
-      <rect x="677" y="170" width="149" height="74" rx="7"/>
+    <rect x="38" y="98" width="800" height="154" rx="10" fill="#F2F7FC" stroke="#A6C3DE" stroke-width="2"/>
+    <text class="heading" x="438" y="138">候选状态：视觉、潜在状态与显式几何运动</text>
+    <g fill="#FFFFFF" stroke="#B4CEE5" stroke-width="1.8">
+      <rect x="50" y="160" width="148" height="78" rx="7"/>
+      <rect x="208" y="160" width="148" height="78" rx="7"/>
+      <rect x="366" y="160" width="148" height="78" rx="7"/>
+      <rect x="524" y="160" width="148" height="78" rx="7"/>
+      <rect x="682" y="160" width="148" height="78" rx="7"/>
     </g>
-    <g class="body">
-      <text x="123.5" y="199">视觉特征</text><text x="280.5" y="199">潜在状态</text>
-      <text x="437.5" y="199">瞬时几何</text><text x="594.5" y="199">几何与速度</text>
-      <text x="751.5" y="199">加局部运动</text>
+    <g class="chip-title">
+      <text x="124" y="191">视觉特征</text>
+      <text x="282" y="191">潜在状态</text>
+      <text x="440" y="191">瞬时几何</text>
+      <text x="598" y="191">几何与速度</text>
+      <text x="756" y="191">加局部运动</text>
     </g>
-    <g class="note">
-      <text x="123.5" y="229">冻结特征</text><text x="280.5" y="229">时序编码</text>
-      <text x="437.5" y="229">起点快照</text><text x="594.5" y="229">节点速度</text>
-      <text x="751.5" y="229">邻域描述</text>
+    <g class="chip-sub">
+      <text x="124" y="223">冻结特征</text>
+      <text x="282" y="223">时序编码</text>
+      <text x="440" y="223">起点快照</text>
+      <text x="598" y="223">节点速度</text>
+      <text x="756" y="223">邻域描述</text>
     </g>
-    <rect x="231" y="273" width="607" height="50" rx="8" fill="#FFFFFF" stroke="#A8C5E3" stroke-width="2"/>
-    <text class="body" x="534.5" y="307">参照分支：直接读取同一段观测历史</text>
+    <rect x="220" y="268" width="618" height="52" rx="8" fill="#FFFFFF" stroke="#A6C3DE" stroke-width="2"/>
+    <text class="body" x="529" y="302">参照分支：直接读取同一段观测历史</text>
   </g>
 
+  <!-- Upper right: Unified query & evaluation (y=98..320, h=222) -->
   <g id="matched-tasks">
-    <rect x="875" y="109" width="437" height="214" rx="9" fill="#EDF4FB" stroke="#A8C5E3" stroke-width="2"/>
-    <text class="heading" x="1093.5" y="151">统一查询与评价条件</text>
-    <path d="M894 168H1293M894 232H1293" stroke="#C3D5E4" stroke-width="2"/>
-    <g class="body">
-      <text x="1093.5" y="208">区间内读出：三维位置、轨迹</text>
-      <text x="1093.5" y="272">区间外预测：固定短期时长</text>
-      <text class="note" x="1093.5" y="306">均以独立参考计算绝对误差</text>
-    </g>
+    <rect x="876" y="98" width="436" height="222" rx="10" fill="#EBF3FB" stroke="#A6C3DE" stroke-width="2"/>
+    <text class="heading" x="1094" y="138">统一查询与评价条件</text>
+    <path d="M896 155H1292M896 218H1292" stroke="#BED3E6" stroke-width="1.6"/>
+    <text class="body" x="1094" y="195">区间内读出：三维位置、轨迹</text>
+    <text class="body" x="1094" y="257">区间外预测：固定短期时长</text>
+    <text class="note" x="1094" y="296">均以独立参考计算绝对误差</text>
   </g>
 
+  <!-- Lower left: Motion diagnostic (y=348..672, h=324) -->
   <g id="motion-diagnostic">
-    <rect x="8" y="353" width="640" height="329" rx="9" fill="#FBFDFF" stroke="#A8C5E3" stroke-width="2"/>
-    <text class="heading" x="328" y="396">诊断片段：位置接近、速度不同</text>
-    <path d="M80 431V598H591" stroke="#8BA6BD" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-    <path d="M349 429V599" stroke="#8BA6BD" stroke-width="2" stroke-dasharray="6 5"/>
+    <rect x="8" y="348" width="640" height="324" rx="10" fill="#FCFDFE" stroke="#A6C3DE" stroke-width="2"/>
+    <text class="heading" x="328" y="390">诊断片段：位置接近、速度不同</text>
+    <path d="M80 422V586H592" stroke="#7D95AB" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M348 420V586" stroke="#7D95AB" stroke-width="2" stroke-dasharray="6 5"/>
     <g fill="none" stroke-width="3.5">
-      <path d="M104 469C222 448 270 455 349 508S477 567 567 570" stroke="#284F78"/>
-      <path d="M104 560C217 580 269 555 349 508S465 457 567 443" stroke="#397CA9" stroke-dasharray="9 6"/>
-      <path d="M349 508L410 547" stroke="#284F78" marker-end="url(#arrow)"/>
-      <path d="M349 508L414 470" stroke="#397CA9" marker-end="url(#arrow)"/>
+      <path d="M104 460C220 440 268 448 348 500S476 558 566 562" stroke="#1E5282"/>
+      <path d="M104 550C216 568 268 545 348 500S464 450 566 436" stroke="#3E82B5" stroke-dasharray="9 6"/>
+      <path d="M348 500L410 538" stroke="#1E5282" marker-end="url(#arrow)"/>
+      <path d="M348 500L414 463" stroke="#3E82B5" marker-end="url(#arrow)"/>
     </g>
-    <circle cx="349" cy="508" r="7" fill="#FFFFFF" stroke="#124F8A" stroke-width="2.5"/>
+    <circle cx="348" cy="500" r="7" fill="#FFFFFF" stroke="#144B82" stroke-width="2.5"/>
     <g class="note">
-      <text x="154" y="446">历史甲</text><text x="161" y="552">历史乙</text>
-      <text x="349" y="630">同一预测起点</text><text x="558" y="630">未来</text>
+      <text x="154" y="438">历史甲</text>
+      <text x="160" y="542">历史乙</text>
+      <text x="348" y="616">同一预测起点</text>
+      <text x="562" y="616">未来</text>
     </g>
-    <text class="body" x="328" y="665">检验速度能否解释起点后的轨迹分离</text>
+    <text class="body" x="328" y="652">检验速度能否解释起点后的轨迹分离</text>
   </g>
 
+  <!-- Lower right: Joint tolerance check (y=348..672, h=324) -->
   <g id="joint-tolerance">
-    <rect x="672" y="353" width="640" height="329" rx="9" fill="#FBFDFF" stroke="#A8C5E3" stroke-width="2"/>
-    <text class="heading" x="992" y="396">双任务误差增量的容差检验</text>
-    <rect x="779" y="512" width="248" height="87" fill="#D6E8F7"/>
-    <path d="M779 426V599H1256" fill="none" stroke="#7999B0" stroke-width="2" marker-end="url(#arrow)"/>
-    <path d="M779 512H1240M1027 441V598" fill="none" stroke="#7294AF" stroke-dasharray="6 6" stroke-width="2.5"/>
-    <text class="note" x="883" y="446">预测误差增量</text>
-    <text class="note" x="1123" y="499">预测容差</text>
-    <text class="note" x="901" y="484">仅读出满足</text>
-    <text class="note" x="1173" y="470">两项均超限</text>
-    <text class="note" x="1041" y="627">读出容差</text>
-    <text class="note" x="1173" y="573">仅预测满足</text>
-    <text class="note" x="901" y="563">两项均满足</text>
-    <text class="note" x="1159" y="658">读出误差增量</text>
-    <text class="note" x="854" y="658">判断区域示意</text>
+    <rect x="672" y="348" width="640" height="324" rx="10" fill="#FCFDFE" stroke="#A6C3DE" stroke-width="2"/>
+    <text class="heading" x="992" y="390">双任务误差增量的容差检验</text>
+    <rect x="768" y="508" width="250" height="78" fill="#DCEBF8"/>
+    <path d="M768 418V586H1254" fill="none" stroke="#7D95AB" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M768 508H1240M1018 430V586" fill="none" stroke="#6E92AF" stroke-dasharray="6 6" stroke-width="2.2"/>
+    <text class="note" x="780" y="434" style="text-anchor: start;">预测误差增量</text>
+    <text class="note" x="893" y="478">仅读出满足</text>
+    <text class="note" x="1134" y="460">两项均超限</text>
+    <text class="note" x="1238" y="500" style="text-anchor: end;">预测容差</text>
+    <text class="chip-title" x="893" y="555">两项均满足</text>
+    <text class="note" x="1134" y="555">仅预测满足</text>
+    <text class="note" x="1018" y="616">读出容差</text>
+    <text class="note" x="1248" y="616" style="text-anchor: end;">读出误差增量</text>
+    <text class="body" x="992" y="652">阴影区示意双任务增量同时满足容差</text>
   </g>
 </svg>

@@ -1,98 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="690" viewBox="0 0 1320 690"
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="680" viewBox="0 0 1320 680"
      role="img" aria-labelledby="title description" data-figure="ch03.streaming-update-route">
   <title id="title">递推更新与局部历史修正路线</title>
   <desc id="description">新观测与历史估计对齐后，区分遮挡解除、持续可见的运动失配及弱关联。时空网格给出局部回溯区域，轨迹图展示历史锚点、修订段和外推起点。</desc>
   <style>
-    .heading { font-size: 31px; font-family: SimHei; fill: #124F8A; }
-    .body { font-size: 27px; font-family: SimSun; fill: #183B61; }
-    .note { font-size: 25px; font-family: SimSun; fill: #365871; }
+    .heading { font-size: 29px; font-family: SimHei; fill: #1E5C43; }
+    .body { font-size: 24px; font-family: SimSun; fill: #1E344A; }
+    .note { font-size: 22.5px; font-family: SimSun; fill: #436154; }
     .heading, .body, .note { text-anchor: middle; }
   </style>
   <defs>
     <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0L11 6L0 12Z" fill="#2E70B2"/>
+      <path d="M0 0L11 6L0 12Z" fill="#2B7A5A"/>
     </marker>
   </defs>
 
+  <!-- Stage 1: Pipeline (y=8..138, h=130) -->
   <g id="pipeline">
-    <g fill="#F1F7FC" stroke="#A8C5E3" stroke-width="2">
-      <rect x="8" y="8" width="296" height="136" rx="9"/><rect x="344" y="8" width="296" height="136" rx="9"/>
-      <rect x="680" y="8" width="296" height="136" rx="9"/><rect x="1016" y="8" width="296" height="136" rx="9"/>
+    <g fill="#F0F8F4" stroke="#9EC7B2" stroke-width="2">
+      <rect x="8" y="8" width="296" height="130" rx="10"/>
+      <rect x="344" y="8" width="296" height="130" rx="10"/>
+      <rect x="680" y="8" width="296" height="130" rx="10"/>
+      <rect x="1016" y="8" width="296" height="130" rx="10"/>
+    </g>
+    <g stroke="#C0DEC9" stroke-width="1.4">
+      <path d="M26 58H286"/><path d="M362 58H622"/>
+      <path d="M698 58H958"/><path d="M1034 58H1294"/>
     </g>
     <g class="heading">
-      <text x="156" y="48">形成当前先验</text><text x="492" y="48">对齐新增观测</text>
-      <text x="828" y="48">选定修订范围</text><text x="1164" y="48">局部平滑与写回</text>
+      <text x="156" y="43">形成当前先验</text>
+      <text x="492" y="43">对齐新增观测</text>
+      <text x="828" y="43">选定修订范围</text>
+      <text x="1164" y="43">局部平滑与更新</text>
     </g>
     <g class="body">
-      <text x="156" y="91">将上一状态延伸</text><text x="156" y="126">至新观测时刻</text>
-      <text x="492" y="91">对应、可见性变化</text><text x="492" y="126">和持续残差</text>
-      <text x="828" y="91">受支持的空间节点</text><text x="828" y="126">及关联历史时段</text>
-      <text x="1164" y="91">新观测与历史锚点</text><text x="1164" y="126">修订后的最新状态</text>
+      <text x="156" y="90">将上一状态延伸</text><text x="156" y="123">至新观测时刻</text>
+      <text x="492" y="90">对应、可见性变化</text><text x="492" y="123">与持续残差判别</text>
+      <text x="828" y="90">受支持的空间节点</text><text x="828" y="123">及关联历史时段</text>
+      <text x="1164" y="90">新观测与历史锚点</text><text x="1164" y="123">同步更新最新状态</text>
     </g>
-    <g fill="none" stroke="#2E70B2" stroke-width="3.2" marker-end="url(#arrow)">
-      <path d="M304 77H344"/><path d="M640 77H680"/><path d="M976 77H1016"/>
-      <path d="M828 144V169H338V192"/><path d="M1164 144V177H1005V192"/>
+    <g fill="none" stroke="#2B7A5A" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M304 73H344"/><path d="M640 73H680"/><path d="M976 73H1016"/>
+      <path d="M828 138V161H332V182"/><path d="M1164 138V166H996V182"/>
     </g>
   </g>
 
+  <!-- Stage 2 Left: Space-time scope (y=182..546, h=364) -->
   <g id="space-time-scope">
-    <rect x="8" y="192" width="654" height="365" rx="10" fill="#FBFDFF" stroke="#A8C5E3" stroke-width="2"/>
-    <text class="heading" x="335" y="236">证据判别与时空修订范围</text>
+    <rect x="8" y="182" width="648" height="364" rx="10" fill="#FBFDFC" stroke="#9EC7B2" stroke-width="2"/>
+    <text class="heading" x="332" y="224">证据判别与时空修订范围</text>
     <g class="note">
-      <text x="335" y="271">再观测核对历史对应；持续残差检查运动失配</text>
-      <text x="106" y="333">再观测节点</text><text x="106" y="378">关联邻域</text>
-      <text x="106" y="423">稳定区域</text><text x="106" y="468">弱关联区域</text>
+      <text x="332" y="258">再观测核对历史对应；持续残差检验运动失配</text>
+      <text x="104" y="322">再观测节点</text>
+      <text x="104" y="366">关联邻域</text>
+      <text x="104" y="410">稳定区域</text>
+      <text x="104" y="454">弱关联区域</text>
     </g>
-    <g fill="#E4EDF5" stroke="#A6BAD0" stroke-width="1.3">
-      <rect x="186" y="309" width="380" height="35" rx="4"/>
-      <rect x="186" y="354" width="380" height="35" rx="4"/>
-      <rect x="186" y="399" width="380" height="35" rx="4"/>
-      <rect x="186" y="444" width="380" height="35" rx="4"/>
+    <g fill="#E7F0EB" stroke="#A6C1B3" stroke-width="1.3">
+      <rect x="184" y="298" width="380" height="34" rx="4"/>
+      <rect x="184" y="342" width="380" height="34" rx="4"/>
+      <rect x="184" y="386" width="380" height="34" rx="4"/>
+      <rect x="184" y="430" width="380" height="34" rx="4"/>
     </g>
-    <g stroke="#A6BAD0" stroke-width="1.3">
-      <path d="M250 309V479M314 309V479M378 309V479M442 309V479M506 309V479"/>
+    <g stroke="#A6C1B3" stroke-width="1.3">
+      <path d="M248 298V464M312 298V464M376 298V464M440 298V464M504 298V464"/>
     </g>
-    <g fill="#ACCDE9" stroke="#5082AF" stroke-width="1.6">
-      <rect x="314" y="309" width="192" height="35" rx="4"/>
-      <rect x="378" y="354" width="128" height="35" rx="4"/>
+    <g fill="#B9DFCA" stroke="#3D8A68" stroke-width="1.7">
+      <rect x="312" y="298" width="192" height="34" rx="4"/>
+      <rect x="376" y="342" width="128" height="34" rx="4"/>
     </g>
-    <rect x="314" y="444" width="192" height="35" rx="4" fill="#F8FBFE" stroke="#849CB1" stroke-width="2" stroke-dasharray="7 6"/>
-    <rect x="506" y="300" width="60" height="188" fill="none" stroke="#638EAF" stroke-width="2" stroke-dasharray="6 5"/>
-    <g fill="#2E70B2" stroke="#EFF6FC" stroke-width="2">
-      <circle cx="536" cy="326.5" r="9"/><circle cx="536" cy="371.5" r="7"/>
+    <rect x="312" y="430" width="192" height="34" rx="4" fill="#F8FCF9" stroke="#7E9E8E" stroke-width="2" stroke-dasharray="7 6"/>
+    <rect x="504" y="290" width="60" height="182" fill="none" stroke="#4D8A6F" stroke-width="2" stroke-dasharray="6 5"/>
+    <g fill="#2B7A5A" stroke="#EFF8F3" stroke-width="2">
+      <circle cx="534" cy="315" r="8.5"/><circle cx="534" cy="359" r="6.5"/>
     </g>
-    <path d="M185 495H613" stroke="#7893A7" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M184 484H612" stroke="#779687" stroke-width="2" marker-end="url(#arrow)"/>
     <g class="note">
-      <text x="228" y="529">已有历史</text><text x="408" y="529">蓝底：回溯修订</text><text x="563" y="529">新观测</text>
+      <text x="230" y="520">已有历史</text>
+      <rect x="328" y="502" width="24" height="18" rx="3" fill="#B9DFCA" stroke="#3D8A68" stroke-width="1.5"/>
+      <text x="406" y="520">回溯修订</text>
+      <text x="544" y="520">新观测</text>
     </g>
   </g>
 
+  <!-- Stage 2 Right: Local history smoothing (y=182..546, h=364) -->
   <g id="history-smoothing">
-    <rect x="686" y="192" width="626" height="365" rx="10" fill="#FBFDFF" stroke="#A8C5E3" stroke-width="2"/>
-    <text class="heading" x="999" y="236">局部平滑：保持历史锚点与接续</text>
-    <text class="note" x="999" y="271">以回溯范围内的一条轨迹为例</text>
-    <rect x="888" y="286" width="315" height="197" fill="#E8F2FC"/>
-    <path d="M750 291V483H1251" fill="none" stroke="#7893A7" stroke-width="2" marker-end="url(#arrow)"/>
-    <path d="M888 284V483M1203 284V483" stroke="#7893A7" stroke-width="2" stroke-dasharray="6 5"/>
-    <path d="M774 446C827 443 850 430 888 421" stroke="#345D82" stroke-width="3.5" fill="none"/>
-    <path d="M888 421C957 407 1081 355 1203 326" stroke="#6D879E" stroke-width="3.2" stroke-dasharray="8 6" fill="none"/>
-    <path d="M888 421C962 402 1071 408 1203 389" stroke="#21669D" stroke-width="4" fill="none"/>
-    <circle cx="888" cy="421" r="8" fill="#FFFFFF" stroke="#21669D" stroke-width="3"/>
-    <circle cx="1203" cy="389" r="8" fill="#21669D" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="680" y="182" width="632" height="364" rx="10" fill="#FBFDFC" stroke="#9EC7B2" stroke-width="2"/>
+    <text class="heading" x="996" y="224">局部平滑：保持历史锚点与接续</text>
+    <text class="note" x="996" y="258">以回溯范围内的一条轨迹为例</text>
+    <rect x="886" y="276" width="314" height="190" rx="4" fill="#E8F4ED"/>
+    <path d="M748 282V466H1254" fill="none" stroke="#779687" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M886 276V466M1200 276V466" stroke="#779687" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M772 432C825 429 848 417 886 408" stroke="#3D6B57" stroke-width="3.5" fill="none"/>
+    <path d="M886 408C955 395 1079 346 1200 318" stroke="#7A9488" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+    <path d="M886 408C960 390 1068 396 1200 378" stroke="#1E6B4C" stroke-width="3.8" fill="none"/>
+    <circle cx="886" cy="408" r="7.5" fill="#FFFFFF" stroke="#1E6B4C" stroke-width="2.8"/>
+    <circle cx="1200" cy="378" r="7.5" fill="#1E6B4C" stroke="#FFFFFF" stroke-width="2"/>
     <g class="note">
-      <text x="1096" y="333">更新前</text><text x="1016" y="445">修订后</text>
-      <text x="885" y="518">历史锚点</text><text x="1191" y="518">最新状态</text>
-      <text x="999" y="546">弱关联保留不确定性；曲线为机制示意</text>
+      <text x="1096" y="324">更新前</text>
+      <text x="1028" y="428">修订后</text>
+      <text x="886" y="498">历史锚点</text>
+      <text x="1196" y="498">最新状态</text>
+      <text x="996" y="530">弱关联保留不确定性；曲线为机制示意</text>
     </g>
   </g>
 
+  <!-- Stage 3: Validation summary bar (y=574..672, h=98) -->
   <g id="validation">
-    <rect x="8" y="582" width="1304" height="100" rx="9" fill="#EAF2FA" stroke="#A8C5E3" stroke-width="2"/>
-    <path d="M677 599V665" stroke="#A8C5E3" stroke-width="2"/>
-    <text class="heading" x="342" y="621">对照更新范围</text>
-    <text class="body" x="342" y="660">仅更新当前／全窗重估／局部修订</text>
-    <text class="heading" x="994" y="621">分区评价历史一致性</text>
-    <text class="body" x="994" y="660">受影响区误差改善、稳定区偏移</text>
+    <rect x="8" y="574" width="1304" height="98" rx="10" fill="#E7F4ED" stroke="#9EC7B2" stroke-width="2"/>
+    <path d="M660 590V656" stroke="#9EC7B2" stroke-width="1.8"/>
+    <text class="heading" x="334" y="613">对照更新范围</text>
+    <text class="body" x="334" y="652">仅更新当前／全窗重估／局部修订</text>
+    <text class="heading" x="986" y="613">分区评价历史一致性</text>
+    <text class="body" x="986" y="652">受影响区误差改善、稳定区偏移</text>
   </g>
 </svg>
