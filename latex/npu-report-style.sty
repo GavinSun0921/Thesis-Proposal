@@ -146,7 +146,7 @@
  % 消除第一页表格之前的顶端基线占位，使竖线与页框顶边相接。
  \vspace*{-\dimexpr\npusep+\topskip+\parskip+2\arrayrulewidth\relax}\npuMakeHead}
 \newcommand{\npubreak}{%
- \par\noindent\makebox[\linewidth][l]{\hspace*{-\npusep}\rule{\npuwidth}{\arrayrulewidth}}\par}
+ \par\noindent\makebox[\linewidth][l]{\hspace*{-\npusep}\rule{\npuwidth}{\arrayrulewidth}}\par\nobreak}
 \NewDocumentCommand{\npuBlock}{s m m}{%
  \Needspace{65pt}\IfBooleanF{#1}{\npubreak}\section{#2}%
  {\noindent\kaishu #3\par}\nobreak}

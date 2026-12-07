@@ -2,6 +2,21 @@
 
 ## 当前引用与公开数据核查
 
+2026-12-07：1.2.3 补引 [Neural ODE](https://proceedings.neurips.cc/paper_files/paper/2018/hash/69386f6bb1dfed68692a24c8686939b9-Abstract.html) 与 [Latent ODE](https://proceedings.neurips.cc/paper_files/paper/2019/hash/42a6845a557bef704ad8ac9cb4461d43-Abstract.html) 说明连续演化与不规则采样，[Rauch–Tung–Striebel 平滑](https://doi.org/10.2514/3.3166) 说明后续观测对历史估计的作用，[分割共形回归](https://doi.org/10.1080/01621459.2017.1307116) 与 [共形分位数回归](https://proceedings.neurips.cc/paper_files/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html) 说明独立校准与越界评分。第三部分采用借鉴共形评分的序列等权经验校准，不将同一视频内的点与帧视为可交换的独立校准样本。
+
+2026-12-07：MOVi-B 的 `MoviBConfig.num_frames=24`，官方 [生成脚本](https://github.com/google-research/kubric/blob/main/challenges/movi/movi_ab_worker.py) 设为 12 帧/秒。3.4 的留出预实验使用公开 `gs://kubric-public/tfds/movi_b/128x128/1.0.0/` 验证集 `movi_b-validation.tfrecord-00000-of-00016` 至 `00003-of-00016` 各分片的前三条记录。以 0 起算的第 11 帧为起点，选取第 9–11 帧 `instances/visibility` 均大于零的物体（12 段，共 67 个）。在 `instances/positions` 上比较保持起点位置、按最后两点线性外推和按最后三点二次外推；未来位置仅用于评价。各时距先平均同一序列内物体的三维欧氏误差，再对序列等权平均。样本仅用于预实验，正式校准和测试需使用未参与该预实验的独立序列。
+
+| 外推帧数 | 静止 | 常速度 | 常加速度 |
+| ---: | ---: | ---: | ---: |
+| 1 | 0.224676 | 0.053152 | 0.069505 |
+| 3 | 0.645668 | 0.223755 | 0.388941 |
+| 6 | 1.204983 | 0.512045 | 1.290698 |
+| 12 | 2.036821 | 1.177435 | 4.753908 |
+
+2026-12-07：核对问题四的运动来源和轨迹参考。[PointOdyssey 正式论文](https://openaccess.thecvf.com/content/ICCV2023/html/Zheng_PointOdyssey_A_Large-Scale_Synthetic_Dataset_for_Long-Term_Point_Tracking_ICCV_2023_paper.html)说明主要以动作捕捉驱动角色，[Syn4D 论文第 3.3 节](https://arxiv.org/html/2605.05207v2)说明场景使用预制动画资产和 Bedlam2 人体运动。新增 [Kubric 正式论文](https://openaccess.thecvf.com/content/CVPR2022/html/Greff_Kubric_A_Scalable_Dataset_Generator_CVPR_2022_paper.html)、[MOVi-B 作者代码与字段说明](https://github.com/google-research/kubric/blob/main/challenges/movi/movi_b.py)。抽读公开 `movi_b/128x128/1.0.0` 验证集首分片的第一条记录，确认 8 个实例各有 24 帧三维位置和速度（每项 `8×24×3`），并有旋转四元数和 `events/collisions/frame`、`events/collisions/instances` 字段。这些是刚体仿真参考；原始碰撞记录可含同帧多条接触，按物体及帧整理后用于评价分组。
+
+2026-12-07：前两部分围绕连续时间几何与运动世界模型重新组织。工业界案例依据 [Google DeepMind 的 Genie 4 发布说明](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/)、[NVIDIA Cosmos 官方文档](https://docs.nvidia.com/cosmos/2.0.0/introduction.html)和 [Meta V-JEPA 2 作者报告](https://ai.meta.com/research/publications/v-jepa-2-self-supervised-video-models-enable-understanding-prediction-and-planning/)。研究现状补充核对 [RetimeGS 的低帧率限制](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Wang_RetimeGS_Continuous-Time_Reconstruction_CVPR_2026_supplemental.pdf)、[CUT3R 的递推三维估计](https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025_paper.pdf)、[ParticleGS 的连续运动外推](https://openaccess.thecvf.com/content/CVPR2026/papers/Quan_ParticleGS_Learning_Neural_Gaussian_Particle_Dynamics_from_Videos_for_Prior-free_CVPR_2026_paper.pdf)及 [PointWorld 附录 A.1 的静态起点假设](https://arxiv.org/html/2601.03782)。根据 [CVF 正式论文集](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Learning_Explicit_Continuous_Motion_Representation_for_Dynamic_Gaussian_Splatting_from_CVPR_2026_paper.html)恢复引用键 se3bspline2026。
+
 2026-11-29：PS-VLA 计划投稿至 ICML 2027。
 
 2026-11-27：CoFuse4D 的研究基础按作者论文仓库 `paper` 子仓库提交 `9d923e8` 核对。题名与方法以主文件和方法章节为准，主实验、时间降采样和几何阶段消融分别采用稿件对应表格的评价口径。该工作计划投稿至 CVPR 2027。

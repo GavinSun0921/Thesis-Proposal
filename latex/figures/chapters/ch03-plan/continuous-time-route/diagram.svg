@@ -1,152 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1200" height="633.333333" viewBox="0 0 1200 633.333333" role="img" aria-labelledby="figure-title figure-desc">
-  <title id="figure-title">不确定性感知的连续时间场景表征技术路线</title>
-  <desc id="figure-desc">多源观测提取 → 时空证据融合 → 连续运动推断 → 几何与运动恢复。在维护时段内连续查询几何 G、外观 C 与运动 M（含位置、速度及不确定性）。</desc>
-  <rect width="1200" height="633.333333" fill="#FFFFFF"/>
-  <g font-family="'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', SimHei, sans-serif" fill="#24374A">
-  <g id="header">
-    <rect x="12" y="15" width="108" height="41" rx="7" fill="#235780"/>
-    <text x="66" y="44" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">研究一</text>
-    <text x="140" y="49" font-size="37" font-weight="700" fill="#173B5D">不确定性感知的连续时间场景表征</text>
-    <path d="M12 67H1188" stroke="#CBDCEB" stroke-width="1.6"/>
-  </g>
-  <g id="flow-arrows" fill="none" stroke="#2B6098" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M290 199h17m-7-6 7 6-7 6 M591 199h17m-7-6 7 6-7 6 M892 199h17m-7-6 7 6-7 6"/>
-  </g>
-  <g id="stage-1" transform="translate(12 81)">
-    <title>多源观测提取</title>
-    <rect width="273" height="305" rx="12" fill="#FFFFFF" stroke="#B9CCDC" stroke-width="1.6"/>
-    <rect x="12" y="12" width="249" height="42" rx="7" fill="#ECF3FA"/>
-    <rect x="17" y="17" width="32" height="32" rx="6" fill="#235780"/>
-    <text x="33" y="41" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-    <text x="57" y="42" font-size="26" font-weight="700" fill="#173B5D">多源观测提取</text>
-    <g id="schematic-1" fill="#254966" stroke-linecap="round" stroke-linejoin="round" transform="translate(16.5 63)">
-      <rect x="13" y="13" width="52" height="41" rx="5" fill="#EFF5FB" stroke="#2B6098" stroke-width="2.5"/>
-      <rect x="82" y="13" width="52" height="41" rx="5" fill="#EFF5FB" stroke="#2B6098" stroke-width="2.5"/>
-      <rect x="174" y="13" width="52" height="41" rx="5" fill="#EFF5FB" stroke="#2B6098" stroke-width="2.5"/>
-      <path d="M18 45 31 32 41 39 50 29 60 43V49H18Z M87 46 98 35 108 40 120 27 129 42V49H87Z M179 45 191 35 202 37 216 26 221 39V49H179Z" fill="#DCEAF7"/>
-      <path d="M39 36V81M108 30V68M200 35V74" fill="none" stroke="#86AECF" stroke-width="2.5" stroke-dasharray="4 5"/>
-      <circle cx="39" cy="36" r="4" fill="#275A8A"/>
-      <circle cx="108" cy="30" r="4" fill="#275A8A"/>
-      <circle cx="200" cy="35" r="4" fill="#275A8A"/>
-      <path d="M147 34H161" stroke="#86AECF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6"/>
-      <path d="M18 94C33 85 64 87 84 76S103 66 108 68C140 68 146 93 171 86S196 71 220 67" fill="none" stroke="#2B6098" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="39" cy="86" r="5" fill="#247968" stroke="#FFFFFF" stroke-width="2.5"/>
-      <circle cx="108" cy="68" r="5" fill="#247968" stroke="#FFFFFF" stroke-width="2.5"/>
-      <circle cx="158" cy="87" r="5" fill="#F5E1C9" stroke="#A55818" stroke-width="2.5"/>
-      <circle cx="200" cy="73" r="5" fill="#247968" stroke="#FFFFFF" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="690" viewBox="0 0 1320 690"
+     role="img" aria-labelledby="title description" data-figure="ch03.continuous-time-route">
+  <title id="title">面向运动可辨识性的连续时间状态恢复路线</title>
+  <desc id="description">有效观测进入时空约束和样条估计。左侧示意如何按观测支持配置局部基函数，右侧示意在同一观测容限内搜索不同轨迹并读取其帧间跨度。两种结果分别用观测歧义与恢复误差检验。</desc>
+  <style>
+    .heading { font-size: 31px; font-family: SimHei; fill: #124F8A; }
+    .body { font-size: 27px; font-family: SimSun; fill: #183B61; }
+    .note { font-size: 25px; font-family: SimSun; fill: #365871; }
+    .heading, .body, .note { text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L11 6L0 12Z" fill="#2E70B2"/>
+    </marker>
+    <circle id="sample" r="7" fill="#24679E"/>
+    <circle id="missing" r="7" fill="#FFFFFF" stroke="#7893A7" stroke-width="2.5"/>
+  </defs>
+
+  <g id="pipeline">
+    <g fill="#F1F7FC" stroke="#A8C5E3" stroke-width="2">
+      <rect x="8" y="8" width="296" height="136" rx="9"/><rect x="344" y="8" width="296" height="136" rx="9"/>
+      <rect x="680" y="8" width="296" height="136" rx="9"/><rect x="1016" y="8" width="296" height="136" rx="9"/>
     </g>
-    <path d="M17 184H256" stroke="#D9E4EE" stroke-width="1.6"/>
-    <text x="17" y="217" font-size="25" font-weight="700">稀疏视频与点轨迹</text>
-    <text x="17" y="249" font-size="25">深度与相机参数</text>
-    <text x="17" y="281" font-size="25">置信度与可见性</text>
-  </g>
-  <g id="stage-2" transform="translate(313 81)">
-    <title>时空证据融合</title>
-    <rect width="273" height="305" rx="12" fill="#FFFFFF" stroke="#B9CCDC" stroke-width="1.6"/>
-    <rect x="12" y="12" width="249" height="42" rx="7" fill="#ECF3FA"/>
-    <rect x="17" y="17" width="32" height="32" rx="6" fill="#235780"/>
-    <text x="33" y="41" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-    <text x="57" y="42" font-size="26" font-weight="700" fill="#173B5D">时空证据融合</text>
-    <g id="schematic-2" fill="#254966" stroke-linecap="round" stroke-linejoin="round" transform="translate(16.5 63)">
-      <rect x="8" y="18" width="79" height="30" rx="5" fill="#EFF5FB" stroke="#2B6098" stroke-width="2.5"/>
-      <text font-size="19" x="47.5" y="40" text-anchor="middle" fill="#275A8A">节点 Q</text>
-      <rect x="8" y="64" width="79" height="30" rx="5" fill="#D9EFE7" stroke="#247968" stroke-width="2.5"/>
-      <text font-size="19" x="47.5" y="86" text-anchor="middle" fill="#247968">观测 K/V</text>
-      <path d="M88 33H91L96 48M88 79H91L96 64" fill="none" stroke="#2B6098" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="97" y="32" width="48" height="48" rx="7" fill="#DCEAF7" stroke="#2B6098" stroke-width="2.5"/>
-      <path d="M107 42h7v7h-7z M117 52h7v7h-7z M127 62h7v7h-7z" fill="#2B6098"/>
-      <path d="M117 42h7v7h-7z M127 42h7v7h-7z M107 52h7v7h-7z M127 52h7v7h-7z M107 62h7v7h-7z M117 62h7v7h-7z" fill="#86AECF"/>
-      <path d="M146 56H164M158 50 164 56 158 62" fill="none" stroke="#2B6098" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M172 77C186 77 188 35 201 35S215 77 228 77Z" fill="#DCEAF7"/>
-      <path d="M172 77C186 77 188 35 201 35S215 77 228 77M171 77H229" fill="none" stroke="#2B6098" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M201 42V76" stroke="#86AECF" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <g class="heading">
+      <text x="156" y="48">整理有效观测</text><text x="492" y="48">建立加权观测约束</text>
+      <text x="828" y="48">配置局部时间基</text><text x="1164" y="48">拟合并读出状态</text>
     </g>
-    <path d="M17 184H256" stroke="#D9E4EE" stroke-width="1.6"/>
-    <text x="17" y="217" font-size="25" font-weight="700">运动节点查询观测</text>
-    <text x="17" y="249" font-size="25">交叉注意力融合</text>
-    <text x="17" y="281" font-size="25">初始化运动后验</text>
-  </g>
-  <g id="stage-3" transform="translate(614 81)">
-    <title>连续运动推断</title>
-    <rect width="273" height="305" rx="12" fill="#FFFFFF" stroke="#B9CCDC" stroke-width="1.6"/>
-    <rect x="12" y="12" width="249" height="42" rx="7" fill="#ECF3FA"/>
-    <rect x="17" y="17" width="32" height="32" rx="6" fill="#235780"/>
-    <text x="33" y="41" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-    <text x="57" y="42" font-size="26" font-weight="700" fill="#173B5D">连续运动推断</text>
-    <g id="schematic-3" fill="#254966" stroke-linecap="round" stroke-linejoin="round" transform="translate(16.5 63)">
-      <path d="M15 14V99H229" fill="none" stroke="#86AECF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M25 80C47 42 67 49 83 54C106 58 119 20 145 18C173 15 181 44 199 42C210 41 219 34 227 30V45C215 56 209 59 197 59C177 59 166 42 148 52C120 81 106 79 84 72C60 63 43 58 25 91Z" fill="#DCEAF7"/>
-      <path d="M25 85C47 50 65 54 83 63C107 69 121 39 146 35C168 30 182 53 198 50C211 49 219 41 227 37" fill="none" stroke="#2B6098" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="36" cy="70" r="4.5" fill="#275A8A" stroke="#FFFFFF" stroke-width="2.5"/>
-      <circle cx="60" cy="56" r="4.5" fill="#275A8A" stroke="#FFFFFF" stroke-width="2.5"/>
-      <circle cx="85" cy="65" r="4.5" fill="#275A8A" stroke="#FFFFFF" stroke-width="2.5"/>
-      <circle cx="190" cy="48" r="4.5" fill="#275A8A" stroke="#FFFFFF" stroke-width="2.5"/>
-      <circle cx="216" cy="45" r="4.5" fill="#275A8A" stroke="#FFFFFF" stroke-width="2.5"/>
-      <path d="M73 33V50" stroke="#A55818" stroke-width="2.5" stroke-dasharray="3 4"/>
-      <circle cx="73" cy="27" r="4.5" fill="#F5E1C9" stroke="#A55818" stroke-width="2.5"/>
+    <g class="body">
+      <text x="156" y="91">图像、实际时间戳</text><text x="156" y="126">点对应、深度与可见性</text>
+      <text x="492" y="91">只使用有效测量</text><text x="492" y="126">重投影与深度分项加权</text>
+      <text x="828" y="91">检查采样覆盖</text><text x="828" y="126">筛查受约束的系数</text>
+      <text x="1164" y="91">估计帧间几何、轨迹</text><text x="1164" y="126">速度与估计不确定性</text>
     </g>
-    <path d="M17 184H256" stroke="#D9E4EE" stroke-width="1.6"/>
-    <text x="17" y="217" font-size="25" font-weight="700">稀疏变分高斯过程</text>
-    <text x="17" y="249" font-size="25">历史先验＋稳健似然</text>
-    <text x="17" y="281" font-size="25">估计轨迹及不确定性</text>
-  </g>
-  <g id="stage-4" transform="translate(915 81)">
-    <title>几何与运动恢复</title>
-    <rect width="273" height="305" rx="12" fill="#FFFFFF" stroke="#B9CCDC" stroke-width="1.6"/>
-    <rect x="12" y="12" width="249" height="42" rx="7" fill="#ECF3FA"/>
-    <rect x="17" y="17" width="32" height="32" rx="6" fill="#235780"/>
-    <text x="33" y="41" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
-    <text x="57" y="42" font-size="26" font-weight="700" fill="#173B5D">几何与运动恢复</text>
-    <g id="schematic-4" fill="#254966" stroke-linecap="round" stroke-linejoin="round" transform="translate(16.5 63)">
-      <ellipse cx="40" cy="42" rx="24" ry="12" transform="rotate(-31 40 42)" fill="#DCEAF7" stroke="#86AECF" stroke-width="2.5"/>
-      <ellipse cx="72" cy="30" rx="20" ry="10" transform="rotate(-16 72 30)" fill="#D9EFE7" stroke="#247968" stroke-width="2.5"/>
-      <ellipse cx="68" cy="63" rx="22" ry="11" transform="rotate(-14 68 63)" fill="#DCEAF7" stroke="#2B6098" stroke-width="2.5"/>
-      <circle cx="40" cy="42" r="3.5" fill="#275A8A"/>
-      <circle cx="72" cy="30" r="3.5" fill="#247968"/>
-      <circle cx="68" cy="63" r="3.5" fill="#275A8A"/>
-      <path d="M103 56C117 39 132 36 146 41M139 34 146 41 136 44" fill="none" stroke="#2B6098" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <ellipse cx="174" cy="40" rx="23" ry="11" transform="rotate(-14 174 40)" fill="#DCEAF7" stroke="#86AECF" stroke-width="2.5"/>
-      <ellipse cx="205" cy="25" rx="22" ry="10" transform="rotate(-22 205 25)" fill="#D9EFE7" stroke="#247968" stroke-width="2.5"/>
-      <ellipse cx="195" cy="58" rx="24" ry="11" transform="rotate(-27 195 58)" fill="#DCEAF7" stroke="#2B6098" stroke-width="2.5"/>
-      <circle cx="174" cy="40" r="3.5" fill="#275A8A"/>
-      <circle cx="205" cy="25" r="3.5" fill="#247968"/>
-      <circle cx="195" cy="58" r="3.5" fill="#275A8A"/>
-      <path d="M21 93H218M212 87 218 93 212 99" fill="none" stroke="#86AECF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="54" cy="93" r="4" fill="#2B6098"/>
-      <circle cx="121" cy="93" r="4" fill="#EFF5FB" stroke="#2B6098" stroke-width="2.5"/>
-      <circle cx="189" cy="93" r="4" fill="#2B6098"/>
-      <text font-size="20" x="224" y="100" fill="#275A8A">t</text>
+    <g fill="none" stroke="#2E70B2" stroke-width="3.2" marker-end="url(#arrow)">
+      <path d="M304 77H344"/><path d="M640 77H680"/><path d="M976 77H1016"/>
+      <path d="M492 144V168H328V193"/><path d="M828 144V168H992V193"/>
     </g>
-    <path d="M17 184H256" stroke="#D9E4EE" stroke-width="1.6"/>
-    <text x="17" y="217" font-size="25" font-weight="700">共享连续运动映射</text>
-    <text x="17" y="249" font-size="25">驱动三维高斯形变</text>
-    <text x="17" y="281" font-size="25">联合估计几何与外观</text>
   </g>
-  <g id="result" transform="translate(12 400)">
-    <rect width="1176" height="47" rx="8" fill="#E7F1FA" stroke="#ACCAE2" stroke-width="1.6"/>
-    <path d="M130 9V38" stroke="#ACCAE2" stroke-width="1.6"/>
-    <text x="20" y="31.5" font-size="24" font-weight="700" fill="#173B5D">输出</text>
-    <text x="149" y="31.5" font-size="24" font-weight="500" fill="#173B5D">在维护时段内连续查询几何 G、外观 C 与运动 M（含位置、速度及不确定性）</text>
+
+  <g id="basis-configuration">
+    <rect x="8" y="193" width="640" height="345" rx="10" fill="#FBFDFF" stroke="#A8C5E3" stroke-width="2"/>
+    <text class="heading" x="328" y="238">样条配置：观测覆盖与系数敏感性</text>
+    <rect x="357" y="260" width="133" height="200" fill="#EEF3F7"/>
+    <path d="M166 300H598M166 383H598M166 453H598" stroke="#8BA6BD" stroke-width="1.8"/>
+    <g class="note">
+      <text x="88" y="308">采样时刻</text><text x="88" y="391">固定配置</text><text x="88" y="461">按支持配置</text>
+      <text x="424" y="287">观测稀疏</text>
+    </g>
+    <g>
+      <use href="#sample" x="175" y="300"/><use href="#sample" x="213" y="300"/><use href="#sample" x="239" y="300"/>
+      <use href="#sample" x="283" y="300"/><use href="#sample" x="340" y="300"/>
+      <use href="#missing" x="410" y="300"/><use href="#sample" x="501" y="300"/>
+      <use href="#sample" x="552" y="300"/><use href="#sample" x="593" y="300"/>
+    </g>
+    <g fill="none" stroke-width="2.7">
+      <path d="M171 383Q213 297 255 383Q297 297 339 383Q381 297 423 383Q465 297 507 383Q549 297 591 383" stroke="#7992A8"/>
+      <path d="M171 453Q200 386 229 453Q261 386 293 453Q329 386 365 453Q429 386 493 453Q542 386 591 453" stroke="#2E70B2"/>
+    </g>
+    <text class="note" x="328" y="507">实心：可见采样　｜　空心：不可用</text>
   </g>
-  <g id="training" transform="translate(12 455)">
-    <rect width="1176" height="43" rx="8" fill="#F1F8F5" stroke="#BED7CB" stroke-width="1.6"/>
-    <path d="M130 9V34" stroke="#BED7CB" stroke-width="1.6"/>
-    <text x="20" y="29.5" font-size="24" font-weight="700" fill="#205D51">训练监督</text>
-    <text x="149" y="29.5" font-size="24">轨迹重投影、深度一致性、可微渲染与 KL 正则</text>
+
+  <g id="compatible-trajectories">
+    <rect x="672" y="193" width="640" height="345" rx="10" fill="#FBFDFF" stroke="#A8C5E3" stroke-width="2"/>
+    <text class="heading" x="992" y="238">可辨识性检验：同一测量容限下的候选轨迹</text>
+    <rect x="882" y="267" width="227" height="188" fill="#EDF3F8"/>
+    <path d="M752 273V455H1259" stroke="#7893A7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <text class="note" x="807" y="287">位置分量</text>
+    <text class="note" x="994" y="484">留出时刻</text>
+    <text class="note" x="1244" y="484">时间</text>
+    <g fill="none" stroke-width="3.5">
+      <path d="M783 414C872 412 915 311 994 310S1110 370 1222 355" stroke="#1E659F"/>
+      <path d="M783 414C865 411 919 398 994 395S1123 377 1222 355" stroke="#6D91AD"/>
+      <path d="M994 298V456" stroke="#829CAB" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M1013 310H1026V395H1013" stroke="#284F78" stroke-width="2.5"/>
+    </g>
+    <g fill="#BDD5E8" stroke="#648BAC" stroke-width="2">
+      <path d="M783 402V426M773 402H793M773 426H793M1222 343V367M1212 343H1232M1212 367H1232"/>
+    </g>
+    <use href="#sample" x="783" y="414"/><use href="#sample" x="1222" y="355"/>
+    <g fill="#FFFFFF" stroke="#24679E" stroke-width="2.5">
+      <circle cx="994" cy="310" r="6"/><circle cx="994" cy="395" r="6"/>
+    </g>
+    <text class="note" x="1135" y="320">位置跨度</text>
+    <text class="note" x="991" y="518">曲线为机制示意；有限搜索给出歧义下界</text>
   </g>
-  <g id="update" transform="translate(12 506)">
-    <rect width="1176" height="43" rx="8" fill="#F1F8F5" stroke="#BED7CB" stroke-width="1.6"/>
-    <path d="M130 9V34" stroke="#BED7CB" stroke-width="1.6"/>
-    <text x="20" y="29.5" font-size="24" font-weight="700" fill="#205D51">跨窗更新</text>
-    <text x="149" y="29.5" font-size="24">继承上一窗口的运动后验与几何状态，以新增观测更新</text>
-  </g>
-  <g id="evaluation" transform="translate(12 557)">
-    <rect width="1176" height="68" rx="8" fill="#F5F8FB" stroke="#C4D5E4" stroke-width="1.6"/>
-    <path d="M130 9V59" stroke="#C4D5E4" stroke-width="1.6"/>
-    <text x="20" y="42" font-size="24" font-weight="700" fill="#234D72">独立实验</text>
-    <text x="149" y="28" font-size="24">DyCheck · PointOdyssey · Syn4D</text>
-    <text x="149" y="57" font-size="24">改变采样、遮挡与噪声；评估运动和重建精度、预测区间覆盖率</text>
-  </g>
+
+  <g id="controls">
+    <rect x="8" y="566" width="1304" height="116" rx="9" fill="#EAF2FA" stroke="#A8C5E3" stroke-width="2"/>
+    <path d="M657 583V665" stroke="#A8C5E3" stroke-width="2"/>
+    <text class="heading" x="328" y="610">时标对照：帧索引与实际时间戳</text>
+    <text class="heading" x="984" y="610">独立留出时刻的评价</text>
+    <text class="body" x="328" y="652">样条对照：固定／按运动／按观测支持</text>
+    <text class="body" x="984" y="652">三维恢复误差与估计区间覆盖率</text>
   </g>
 </svg>

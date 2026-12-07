@@ -1,38 +1,55 @@
 % !TeX root = ../main.tex
 \subsection{选题依据及研究意义}
 
-世界模型（World Model）是根据环境观测与交互经验建立的、用于表征环境状态及预测其演化规律的模型\cite{worldmodels2018,ref02}。其核心能力包括两个方面：一是环境表征，即从观测与交互经验中建立对环境状态的内部描述；二是未来预测，即根据当前状态、历史信息及外部动作等条件推演环境的后续变化。
-现实环境持续变化，而智能体通常只能获得离散且不完整的观测信息，因此世界模型需要结合历史观测维护内部状态，并随新观测持续修正。如图~\ref{fig:world-model-loop} 所示，世界模型通过环境观测更新场景表征，在给定动作等条件下预测未来状态，为智能体的规划与决策提供依据；实际执行反馈与新增观测则用于进一步修正模型状态，形成感知、预测与行动相互联系的闭环。
-世界模型可以采用潜在变量、视觉特征或显式三维结构等不同表征形式，其空间表达能力、状态维护方式及对未来预测的支持能力各有侧重。\textbf{如何建立能够持续描述环境变化并支持未来演化预测的世界表征，是世界模型构建中的重要研究问题。}
+真实物理场景在时间上持续演化，而成像传感器只能在有限的采样时刻和局部视角下记录其中的片段信息。要判断相邻观测之间发生了何种运动过程，并进一步预判场景后续的演化趋势，智能体需要依据离散且不完整的观测持续估计环境状态及其变化规律。世界模型（World Model）正是围绕这一需求发展起来的计算框架：它将历史观测与交互经验组织为可更新的内部环境状态，并据此开展未来演化推演\cite{worldmodels2018,ref01,dreamer2020,ref02}。图~\ref{fig:world-model-overview} 从内部表征、未来预测与典型应用三个维度概括了世界模型的发展脉络。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\linewidth]{figures/chapters/ch01-basis/world-model-loop/figure.pdf}
-  \caption{世界模型与智能体的感知—预测—行动闭环示意}
-  \label{fig:world-model-loop}
+  \caption[世界模型的主要功能、代表性进展与应用场景]{世界模型的主要功能、代表性进展与应用场景（据文献\cite{dingworldsurveyv4}图~2重绘）}
+  \label{fig:world-model-overview}
 \end{figure}
 
-世界模型已成为国际人工智能领域的重要前沿研究方向，也是推动人工智能从信息感知与内容生成走向物理世界理解和动态预测的重要技术。国家自然科学基金委员会于2026年发布“空间智能与世界模型”专项项目申请指南，推动相关基础理论与关键技术研究\cite{nsfcworldmodel2026}；美国国家科学基金会（NSF）通过 CAREER 项目支持世界模型与机器推理等方向的研究\cite{nsfworldmodel2025}。
-工业界也在积极探索世界模型的技术潜力。Google DeepMind 的 Genie 系列探索可交互动态环境的生成与模拟\cite{deepmindgenie2025,deepmindgenie4_2026}；NVIDIA 的 Cosmos 世界基础模型平台面向机器人和自动驾驶等物理智能应用，支持环境生成与仿真研究\cite{nvidiacosmos2025}；Meta 的 V-JEPA 2 则探索基于视觉表征的环境理解、未来预测与规划\cite{vjepa2_2025}。这些研究布局与技术进展体现了世界模型在交互式环境生成、物理世界建模及预测辅助决策等方向的发展潜力。
+国家自然科学基金委员会于 2026 年发布“空间智能与世界模型”专项项目申请指南，美国国家科学基金会（NSF）也通过 CAREER 项目支持世界模型与机器推理研究\cite{nsfcworldmodel2026,nsfworldmodel2025}。Genie、Cosmos 和 V-JEPA 2 分别从可交互环境生成、物理世界仿真和视觉表征预测展开探索\cite{deepmindgenie2025,deepmindgenie4_2026,nvidiacosmos2025,vjepa2_2025}。当世界状态从潜在特征扩展到三维点流、动态几何与物理状态量时\cite{ref01,gns2020,phystwin2025,gwm2025,ref06,ref10}，预测结果便可直接与真实运动比较。本课题拟聚焦其中的核心问题：\textbf{在观测稀疏、采样不规则或目标局部不可见的条件下，已有图像能够辨识哪些三维运动，又如何据此构建可连续查询、随新观测修正并向未来推演的场景状态？}
 
-航天器在轨维护说明了动作预测对场景表征的要求。美国国家航空航天局（NASA）在机器人在轨加注任务（Robotic Refueling Mission，RRM）中，通过地面遥操作控制国际空间站上的 Dextre 机器人，演示了保护覆层的切割与翻起、线缆剪切、盖帽拆卸及阀门操作\cite{nasarrrm2026}。以图~\ref{fig:spacecraft-manipulation} 中的覆层操作为例，设一处固定胶带已被切开，覆层暂时仍在原位。此时，仅凭覆层的形状很难判断哪些部位仍受固定点约束。如果模型沿用已经解除的约束，就可能低估机械臂抬升时相应部位的位移。
+在航天器在轨维护中，作业人员和工具会遮挡需要持续跟踪的区域。图~\ref{fig:spacecraft-manipulation} 上排记录了哈勃空间望远镜维修时的一次遮挡：黄框内的隔热覆层边缘从可见变为被遮挡，随后重新出现。两次可见图像约束了覆层边缘在采样时刻的投影，但不能据此确定遮挡期间的三维运动路径。下排以这一场景示意帧间内插、几何与运动读出、再观测更新和有限时域外推。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\linewidth]{figures/chapters/ch01-basis/spacecraft-maintenance/figure.pdf}
-  \caption{复杂动态环境中的世界模型建模需求示例（以在轨维护为例）}
+  \caption[哈勃维修现场的覆层观测与连续时间建模示意]{哈勃维修现场的覆层观测与连续时间建模示意。局部照片依次取自 NASA 的 \href{https://images.nasa.gov/details/s125e009591}{S125-E-009591}、\href{https://images.nasa.gov/details/s125e009595}{S125-E-009595} 和 \href{https://images.nasa.gov/details/s125e009859}{S125-E-009859}。}
   \label{fig:spacecraft-manipulation}
 \end{figure}
 
-有限观测给三维场景表征的估计带来三方面困难。首先，相邻两帧只记录采样时刻的场景表征，多条帧间轨迹都可能符合观测，快速运动和遮挡会加剧这种歧义\cite{retimegs2026}。其次，当两个对象短时共动，或同一部件在遮挡后重新出现时，仅凭局部运动相似性难以确定跨帧归属\cite{consistentinstance2026}。再次，装配解除或材料连续性改变后，部分跨部件约束已经失效，其余约束与此前积累的运动信息仍有价值\cite{gaustar2025}。这三类判断共同决定动作预测的起点。给定相同动作，初始速度估错可能改变预测位移，部件归属或连接关系判错还可能使模型把动作影响传到错误的部件。哪些表征信息影响预测、影响有多大，需要结合实际交互序列检验\cite{ref06,phystwin2025}。
+遮挡期间，多条三维轨迹可能产生近乎相同的可见投影；增加轨迹自由度虽可降低拟合残差，却难以补足缺失的观测。即使目标重新可见，仅保留此刻位置仍难以区分运动方向或速度不同的状态；新的对应关系虽可为历史轨迹提供约束，但约束范围未必覆盖邻近全部区域；观测停止后，初态位置、速度误差与演化模型偏差又会共同主导未来预测精度。上述四个方面的难点分别对应运动可辨识性、状态构成、历史修正范围与可靠预测时域。
 
-\textbf{在导师承担的国家自然科学基金青A项目和联合基金重点项目支持下，本课题面向复杂动态环境中有限观测下的环境表征与未来预测需求，开展连续动态世界模型构建方法研究。}
-课题拟研究动态场景中连续运动、对象时空归属及结构约束关系的协同表征，建立能够随新观测持续更新的连续动态场景表征，并进一步研究基于该表征的动作条件演化预测方法，形成环境表征、状态维护与未来预测相结合的世界模型构建框架。
-本课题以动态场景表征与演化预测为主要研究对象，旨在为智能体提供具有明确三维空间结构与连续运动信息的环境表征，以及给定动作条件下的未来状态预测，为具身智能、地面与空中自主智能体、空天无人系统及航空航天装备智能维护等下游应用提供方法基础。
+\ifnpuanonymous 本课题在国家级科研项目支持下开展\else 本课题在导师承担的国家自然科学基金青年科学基金项目（A类）和联合基金重点项目支持下开展\fi，拟构建一种不完备观测下表征几何与运动的连续时间世界模型，以同一连续时间状态贯通观测区间内插、流式递推更新与有限时域外推。该研究有助于推动动态三维表征与世界模型预测理论的融合，并可为在轨巡检与复杂动态感知中间歇可见目标的状态估计、短时演化预判及观测时机决策提供方法支撑。
 
+\Needspace{11\baselineskip}
 \subsection{国内外研究现状及发展态势}
 
-\subsubsection{四维重建中的连续动态表征}
+\subsubsection{世界模型的状态表征与演化预测}
+
+世界模型研究的核心在于如何从历史观测中提炼出既能反映当前环境状态、又足以支持未来演化的内部表征。图~\ref{fig:literature-evolution-worldmodel} 按所表征的状态形式与预测目标梳理了2018—2026年的代表性工作；图中2019—2025年的年度论文数量曲线基于指定的 OpenAlex 检索式统计（涵盖期刊论文、预印本与综述）\cite{savostyanov2026}，2026年端点为原统计图给出的趋势估计值。从状态表达的演进来看，现有研究大致沿四条技术路线展开。
+
+潜在状态与动力学路线最早确立了世界模型的基本范式，其核心思路是将高维观测压缩为紧致的隐变量表示，并在潜在空间中学习状态转移模型。World Models、PlaNet、Dreamer 和 MuZero 分别探索了循环记忆建模、潜在空间规划、基于想象的策略学习以及面向规划的价值等价状态\cite{worldmodels2018,ref01,dreamer2020,muzero2020}。在此基础上，PETS、TD-MPC2、DreamerV3 和 Task-Sufficient World Models 进一步研究了概率动力学建模、连续控制、跨任务尺度归一化以及任务充分状态的提取\cite{pets2018,tdmpc2_2024,ref02,tasksufficientwm2026}。这一系列工作表明，内部状态能否充分保留未来预测所需的信息，直接决定世界模型的决策与推演表现；然而，紧凑的隐变量空间通常缺乏可直接解释和独立检验的三维几何与物理运动含义。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/chapters/ch01-basis/world-model-evolution/figure.pdf}
+  \caption{世界模型的代表性工作与研究发展趋势}
+  \label{fig:literature-evolution-worldmodel}
+\end{figure}
+
+为增强表征的感知泛化能力，视觉表征预测路线转而在图像特征、目标槽或结构化视觉记忆空间中刻画未来变化。I-JEPA 通过联合嵌入预测架构学习语义一致的视觉表征，SAVi 和 SlotFormer 则以对象级表征及其时序演化建模动态场景\cite{ijepa2023,savi2022,slotformer2023}。近年来，DINO-WM、V-JEPA 2、FR3D 和 Flow Equivariant World Models 进一步将预训练视觉基础特征、三维特征场或等变结构化记忆引入未来预测与规划任务\cite{ref03,vjepa2_2025,ref07,ref08}。借助大规模视觉预训练，此类方法获得了较强的识别与泛化能力，但视觉特征空间中的演化规律与真实三维几何及连续运动之间的对应关系仍不够直接，通常需要借助额外的解码读出与定量误差分析才能验证其物理保真度。
+
+与上述特征级推演不同，生成式世界模拟路线直接以未来图像、视频或可交互视觉环境作为预测输出。Genie 系列（Genie 至 Genie 4）、GameNGen、Cosmos 和 Infinite-World 展现了利用大规模视频生成与扩散模型实现环境交互模拟的最新进展\cite{genie2024,gamengen2024,deepmindgenie2_2024,nvidiacosmos2025,deepmindgenie2025,deepmindgenie4_2026,infiniteworld2026}；在自动驾驶等特定场景中，DriveDreamer、DriveDreamer-2 和 Epona 则实现了多视角驾驶视频生成与轨迹条件预测\cite{drivedreamer2024,drivedreamer2_2025,epona2025}。生成式模型能够逼真还原场景外观并呈现宏观运动趋势，但像素层面的视觉逼真难以直接保证三维几何精度与长程状态一致，其空间与运动误差仍需在三维层面加以检验。
+
+针对隐变量与图像生成方法在空间精度上的不足，三维结构与物理世界模型路线尝试将显式三维载体直接纳入世界状态。GNS 利用粒子图网络刻画复杂连续介质与刚体动力学，OccWorld 和 GenieDrive 在三维或四维占据网格空间中推演场景演化，而 PhysTwin、GWM 和 PointWorld 则分别围绕可变形物体、三维高斯原语和三维点流开展动态预测\cite{gns2020,occworld2024,geniedrive2026,phystwin2025,gwm2025,ref06}。此外，PERSIST 和 VectorWorld 进一步探索了持久三维状态与结构化流式世界建模\cite{ref10,vectorworld2026}。这一路线证明了显式空间状态在联合描述几何与运动方面的潜力，但在评价其预测能力时，仍有必要明确三个前提：初始状态究竟依据哪些历史观测建立、推演过程中是否允许持续接入新观测，以及预测结果在多长时域内保持可靠。
+
+\subsubsection{几何与运动的连续时间表征}
+
+构建显式三维世界状态离不开动态场景的连续时间建模基础。图~\ref{fig:literature-evolution-reconstruction} 汇总了2021—2026年四维动态场景重建领域的代表性工作，其中2026年数量端点沿用原统计趋势估计。早期的 DynamicFusion 从深度序列中实时融合并跟踪非刚性表面\cite{dynamicfusion2015}；随后，D-NeRF、Nerfies、NSFF 和 HyperNeRF 引入隐式神经辐射场，通过时变形变场或神经场景流建立连续时间的跨帧关联\cite{dnerf2021,nerfies2021,nsff2021,hypernerf2021}。连续时间函数赋予了模型在任意时刻进行帧间查询的能力，但其查询精度高度受限于采样覆盖程度及所假设的运动平滑先验。
 
 \begin{figure}[H]
   \centering
@@ -41,77 +58,40 @@
   \label{fig:literature-evolution-reconstruction}
 \end{figure}
 
-四维动态场景重建旨在从图像或视频中恢复三维几何、外观及其随时间的变化，为世界模型的动态环境表征提供基础。相关研究已由动态几何与外观恢复，逐步拓展至连续运动建模、对象时空关联与动态结构维护\cite{cndynamic2024,cnnerf2025,cndynamicgs2026}。图~\ref{fig:literature-evolution-reconstruction} 按隐式场、显式图元和点级几何汇总了2021—2026年的代表性工作。
+随着显式三维高斯溅射（3DGS）在高效表征与可微渲染方面展现优势\cite{gs2023}，一批工作将显式图元扩展至动态场景。Dynamic 3D Gaussians、4D-GS、Deformable 3D Gaussians 和 SC-GS 分别从持久三维跟踪、四维时空切片与形变场以及稀疏控制点驱动等方面刻画动态演化\cite{dynamicgs2024,gs4d2024,deformablegs2024,scgs2024}。为更精细地表达连续轨迹，SplineGS 依据运动复杂度自适应分配样条控制点，SE3BSplineGS 采用 $\mathrm{SE}(3)$ B 样条联合参数化高斯图元的位置与朝向\cite{splinegs2025,se3bspline2026}。RetimeGS 则面向连续时间重建与视频重定时任务，并在补充材料中指出极低帧率会显著削弱光流先验的可靠性\cite{retimegs2026}。这些进展引出了一个关键问题：当观测采样间隔拉大或空间可见证据减少时，时间参数化应当配置多少自由度，以及哪些自由度仍能获得观测的有效约束。
 
-\textbf{隐式场表征}以连续函数描述几何与外观，并通过规范空间映射或形变建立时序联系。DynamicFusion 实现了非刚性动态表面融合与跟踪\cite{dynamicfusion2015}；D-NeRF、Nerfies、NSFF 和 HyperNeRF 则利用神经辐射场表达动态形变及拓扑变化\cite{nerf2020,dnerf2021,nerfies2021,nsff2021,hypernerf2021}。其运动恢复仍受观测覆盖、时序对应和形变假设约束，连续表达本身不能确定未观测时刻的真实运动。
+近年来，点级几何基础模型进一步推动了从单目或稀疏视频恢复三维结构与跨时刻对应。DUSt3R、VGGT、MonST3R、CUT3R 和 D4RT 将点图预测、深度估计、相机运动与连续时间查询结合起来\cite{dust3r2024,vggt2025,monst3r2025,cut3r2025,d4rt2026}；MoSca、Shape of Motion 和 MovingParts 则通过持久点轨迹、低维运动基或部件级分解来组织跨时刻几何\cite{ref05,shapeofmotion2025,movingparts2024}；Consistent Instance Field、GauSTAR 和 USplat4D 分别从对象实例一致性、局部表面增量更新和不确定性感知传播等角度扩展了动态表征能力\cite{consistentinstance2026,gaustar2025,usplat4d2026}。
 
-\textbf{显式图元表征}以点、面元或高斯组织场景。3DGS 奠定了高效显式表示与可微渲染基础\cite{gs2023}；Dynamic 3D Gaussians、4D-GS、Deformable 3D Gaussians 和 SC-GS 探索持久跟踪、时变形变及稀疏运动控制\cite{dynamicgs2024,gs4d2024,deformablegs2024,scgs2024}，RetimeGS、SplineGS 和 ParticleGS 进一步研究连续时间重建、样条运动及物理外推\cite{retimegs2026,splinegs2025,particlegs2026}。
+总体而言，四维动态表征研究已广泛覆盖隐式场、显式图元、样条控制和点级几何等多种形态，DyCheck、TAP-Vid、TAPVid-3D、PointOdyssey 和 Syn4D 等基准亦为动态几何、长期点跟踪与连续时刻插值提供了公开的定量评价依据\cite{dycheck2022,tapvid2022,tapvid3d2024,pointodyssey2023,syn4d2026}。然而，现有工作多侧重观测区间内的外观渲染与稠密拟合，\textbf{连续时间参数化形式本身并不能保证未观测时段状态的可靠恢复}：当观测稀疏或存在遮挡时，仍需进一步辨析真实观测约束与正则先验各自的贡献。
 
-显式重建也开始处理空间组织、结构变化与观测不确定性：MoSca、Shape of Motion 和 MovingParts 利用运动组织跨时刻几何及部件关系\cite{ref05,shapeofmotion2025,movingparts2024}；Consistent Instance Field 维护对象身份与可见性\cite{consistentinstance2026}；GauSTAR 和 USplat4D 分别研究拓扑变化下的局部重建及不确定性引导的运动传播\cite{gaustar2025,usplat4d2026}。几何拓扑、对象身份、装配约束和材料连续性并非同一信息，仍需结合观测加以区分。
+\subsubsection{不完备观测下的状态更新与外推}
 
-\textbf{点级几何表征}借助视觉基础模型直接预测三维几何与跨时刻对应。DUSt3R 和 VGGT 联合预测点图、深度及相机参数\cite{dust3r2024,vggt2025}；MonST3R、CUT3R 和 D4RT 将学习式几何扩展至动态视频、连续感知及时空查询\cite{monst3r2025,cut3r2025,d4rt2026}。这类方法提供了几何与运动先验，但预测结果如何形成可持续修正的时空一致表征，仍待研究。
+当观测按时间流式到达时，如何在不破坏既有稳定估计的前提下吸收新增证据，是持续更新三维状态的关键。CUT3R 通过递推更新内部记忆在统一坐标系中估计新增帧的三维几何\cite{cut3r2025}，PERSIST 在交互式视频模拟中维护跨步的三维状态\cite{ref10}，USplat4D 则借助不确定性引导单目四维重建中的运动传播\cite{usplat4d2026}。在经典估计理论中，Rauch–Tung–Striebel 平滑提供了利用后续观测回溯修正历史状态的范式\cite{rauch1965}；但将其引入遮挡后的动态场景重估时，仍需结合跨帧点对应与局部运动关联，合理界定参与修正的空间节点与历史时段。
 
-总体而言，隐式场、显式图元和点级几何分别侧重连续表达、显式场景组织及学习式几何恢复；DyCheck、TAP-Vid、TAPVid-3D 和 PointOdyssey 提供了动态重建与点跟踪的评价依据\cite{dycheck2022,tapvid2022,tapvid3d2024,pointodyssey2023}；Syn4D 进一步提供多视角合成视频及稠密几何、跟踪真值\cite{syn4d2026}。
-然而，连续时间表达并不意味着能够准确恢复未观测时刻的运动，跨时刻几何对应也不必然保证对象身份及结构约束的一致性。\textbf{如何在有限观测下恢复连续运动、维持对象身份、更新结构关系，并将这些信息组织为可持续维护的动态场景表征，仍是值得进一步研究的问题。}
+面向不规则采样与观测区间外的演化推演，神经常微分方程（Neural ODE）以状态导数刻画连续动力学，Latent ODE 进一步支持按相邻观测的实际时间间隔推进潜在状态\cite{neuralode2018,latentode2019}。在显式三维外推方面，ParticleGS 尝试从视频估计初始物理状态并连续推演三维运动\cite{particlegs2026}，PhysTwin 重建可变形物体并模拟其对控制输入的响应\cite{phystwin2025}，PointWorld 则以三维点云和给定动作为条件预测未来点流，并将起点已处于运动状态的情形留待后续探索\cite{ref06}。在评测支撑上，PointOdyssey 与 Syn4D 提供了动作捕捉或动画驱动的稠密三维轨迹，而 Kubric 的 MOVi-B 进一步提供了刚体仿真中的逐帧三维位置、姿态、速度与碰撞记录\cite{kubric2022}，为检验接触前后外推误差的演化提供了条件。整体来看，当预测起点由不完备视觉观测估计得到时，现有方法仍缺乏对初态位置速度误差与演化模型偏差的系统解耦。
 
-\subsubsection{世界模型中的场景表征与演化预测}
+在预测不确定性量化方面，分割共形预测依托独立校准集上的误差分数对预测区间进行校正，共形分位数回归则以参考值超出初始区间的程度作为评分依据\cite{lei2018conformal,romano2019cqr}。然而，动态视频序列内部同一目标的不同空间点与相邻时刻之间存在显著相关性，难以直接满足传统共形方法的独立同分布假设；因此，面向连续时间外推的区间校准需在序列级独立划分下进一步检验各预测时距的经验覆盖率与区间宽度权衡。
 
-世界模型通过环境表征描述当前状态，并学习环境的演化规律，以支持未来状态预测。不同研究路线的主要区别在于内部状态的组织形式及其所预测的环境信息。近年来，世界模型的预测对象已从潜在状态、视觉特征及未来图像，拓展至显式三维几何与运动。图~\ref{fig:literature-evolution-worldmodel} 汇总了2018—2026年的代表性工作及论文数量趋势（含2026年预测）；OpenAlex 检索结果用于观察领域发展\cite{savostyanov2026}。
+\Needspace{8\baselineskip}
+\subsubsection{现有研究局限与本课题切入点}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{figures/chapters/ch01-basis/world-model-evolution/figure.pdf}
-  \caption{世界模型的代表性工作与研究发展趋势}
-  \label{fig:literature-evolution-worldmodel}
-\end{figure}
+由上述研究可见，从不完备观测构建可持续更新和推演的三维状态，仍有四项问题需要解决：
 
-\textbf{潜在状态与动力学模型}将历史观测和动作编码为紧凑状态并学习其转移。World Models、PlaNet、Dreamer 和 MuZero 探索循环记忆、潜在空间规划、想象学习及规划相关状态\cite{worldmodels2018,ref01,dreamer2020,muzero2020}；PETS、TD-MPC2、DreamerV3 和 Task-Sufficient World Models 延伸至不确定性建模、连续控制、多任务学习及任务充分表征\cite{pets2018,tdmpc2_2024,ref02,tasksufficientwm2026}。这类状态利于预测和规划，但不必然具备明确的三维几何、对象关联或物理结构含义。
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,labelsep=0.3em,
+    itemsep=0.3ex,topsep=0.3ex,parsep=0pt]
+  \item \textbf{帧间恢复。}连续参数化允许任意时刻查询，但缺少针对实际采样、可见范围和测量噪声的检验，难以确定新增轨迹自由度由观测约束还是由先验补足。
+  \item \textbf{状态构成。}学习式潜在状态、瞬时几何与显式运动表征较少在相同历史输入下同时比较三维读出和短期预测，因而难以判断两项任务共同需要哪些运动信息。
+  \item \textbf{历史修正。}前向更新保留历史估计，全窗重估则允许所有历史状态变化。两者均未直接回答再观测证据应回溯到哪些节点和时段，以及修正会使稳定区偏移多少。
+  \item \textbf{有限外推。}仅报告少数预测时刻的点误差，难以分辨起点估计与演化模型各自的影响，也无法判断误差与预测区间在哪段时域内同时达标。
+\end{enumerate}
 
-\textbf{视觉表征预测模型}在视觉特征或对象级状态中预测未来：I-JEPA 学习语义表征，SAVi 与 SlotFormer 建模对象及其演化\cite{ijepa2023,savi2022,slotformer2023}；DINO-WM 和 V-JEPA 2 将预训练视觉特征用于动作条件预测与规划\cite{ref03,vjepa2_2025}；FR3D、Flow Equivariant World Models 及多视角掩蔽世界模型进一步探索三维潜在状态、运动记忆和多视角信息\cite{ref07,ref08,mvmwm2023}。其表征变化与真实几何、运动及物理关系的一致性仍需验证。
-
-\textbf{生成式世界模拟模型}以未来图像、视频或交互环境为预测对象。Genie、GameNGen 和 Genie 2 探索从视频学习交互及生成环境\cite{genie2024,gamengen2024,deepmindgenie2_2024}；DriveDreamer、DriveDreamer-2 和 Epona 面向驾驶场景生成与预测\cite{drivedreamer2024,drivedreamer2_2025,epona2025}；Cosmos、Genie 3、Genie 4 和 Infinite-World 进一步推进物理场景、实时交互及长序列生成\cite{nvidiacosmos2025,deepmindgenie2025,deepmindgenie4_2026,infiniteworld2026}。生成质量仍不能替代对三维运动、物理约束和长期状态一致性的检验。
-
-\textbf{三维结构与物理世界模型}以显式空间状态学习动态演化。GNS 建模粒子物理，OccWorld 和 GenieDrive 使用三维或四维占据预测驾驶场景\cite{gns2020,occworld2024,geniedrive2026}；PhysTwin、GWM 和 PointWorld 分别研究可变形物理对象、高斯动态表示及点流动作预测\cite{phystwin2025,gwm2025,ref06}；PERSIST 与 VectorWorld 探索持久三维状态和结构化流式建模\cite{ref10,vectorworld2026}。
-
-总体来看，世界模型的表征与预测对象已从紧凑潜在状态和视觉特征拓展至生成式场景模拟及显式三维结构。显式三维表征能够为环境预测提供具有明确空间含义的状态信息，但仅依赖预测起点的瞬时几何，未必能够充分描述场景已有的运动趋势及部件间的结构约束。
-\textbf{如何利用连续运动历史、对象时空归属与当前有效结构关系，构建支持未来演化预测的动态场景表征，并明确不同表征信息对预测结果的作用，仍是世界模型研究中的重要问题。}
-
-
-
-\subsubsection{世界模型对具身操作的支撑}
-
-具身操作是世界模型的重要应用方向之一。智能体在与物理环境交互时，不仅需要理解当前场景状态，还需要判断给定动作可能引起的环境变化。相关研究已由直接动作生成拓展至世界模型辅助决策及世界—动作联合建模，体现了环境表征与未来预测对具身操作的重要支撑作用\cite{cnvla2026}。图~\ref{fig:literature-evolution-action} 汇总了2020—2026年的代表性工作及其发展脉络。
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figures/chapters/ch01-basis/action-learning-timeline/figure.pdf}
-  \caption{具身操作中世界模型相关研究的发展脉络（† 表示预印本）}
-  \label{fig:literature-evolution-action}
-\end{figure}
-
-\textbf{直接策略与动作生成方法}学习从视觉、语言及机器人状态到动作的映射。RT-2 和 OpenVLA 将视觉语言模型用于机器人动作生成\cite{rt22023,openvla2025}；Diffusion Policy 和 $\pi_0$ 探索连续动作建模，RoboFlamingo、PerAct、RVT-2 和 BridgeVLA 则结合时序、体素、多视角或三维表征增强空间感知与操作能力\cite{diffusionpolicy2025,pi02025,roboflamingo2024,peract2023,rvt22024,ref12}。此类方法主要关注从观测到动作的映射，通常不以动作引起的场景演化为显式预测目标。
-
-\textbf{世界模型辅助决策方法}利用环境状态及其未来演化预测，为动作选择与规划提供依据。Dreamer 在潜在空间学习想象轨迹\cite{dreamer2020}，DINO-WM 预测动作条件下的视觉表征变化\cite{ref03}，PointWorld 则以三维点流描述给定动作下的场景运动\cite{ref06}。这类方法表明，世界模型可以通过提供预测信息支持下游决策，而预测能力取决于内部表征对响应相关信息的保留程度。
-
-\textbf{世界—动作联合建模方法}将环境演化预测与机器人动作生成纳入统一模型。WorldVLA 自回归生成未来图像与机器人动作\cite{worldvla2025}，DreamZero（CoRL 2026 口头报告）联合预测未来视频与动作\cite{dreamzero2026}。相关方法进一步体现了场景预测与动作决策之间的联系，但未来图像或视频的生成质量不能直接反映三维几何、连续运动及结构关系预测的准确性。
-
-真实交互数据为世界模型的动作后果预测提供了训练与验证基础。DROID 和 REASSEMBLE 提供真实机器人操作或接触密集型拆装记录；IMPACT 提供工业装配的五视角同步采集及组件状态标注；PhysTwin 和 Deform360 则覆盖可变形对象交互与多视角触觉观测\cite{droid2024,reassemble2025,impact2026,phystwin2025,deform3602026}。RLBench、LIBERO、CALVIN、RoboCasa、RoboTwin 和 SIMPLER 支持多任务及仿真评价\cite{rlbench2020,libero2023,calvin2022,robocasa2024,robotwin2025,simpler2025}。不同数据源提供的观测信息、动作记录及评价参考存在差异，需要根据世界模型的预测目标选择相应的验证条件。
-
-总体而言，世界模型能够通过环境表征与动作后果预测，为具身操作提供环境认知与决策依据。然而，现有方法对场景连续运动历史、对象时空归属及有效结构约束的利用仍有进一步研究空间，基于这些信息的三维场景演化预测能力也有待验证。\textbf{如何为具身操作提供可靠、可验证的三维动作后果预测，是连续动态世界模型面向实际交互的重要研究问题。}
-
-
-
-\subsubsection{总结}
-
-综上，四维重建为动态环境的几何、外观及连续运动表征提供了方法基础；世界模型进一步将环境表征与未来演化预测相结合；具身操作等实际交互任务则对环境表征的持续一致性及预测的可靠性提出了新的要求。上述研究共同指向有限观测下连续动态场景表征的构建、维护及其对动作条件演化预测的支持问题。
-
-上述进展留下两个相互关联的问题。其一，多条轨迹可以通过相同的采样位置，短时共同运动的部件也可能彼此独立。需要明确哪些观测足以区分这些解释，以及何时仍应保留不确定性。其二，即使两种表征在已观测帧上给出相近的重建，它们对部件初始速度、跨帧归属或有效约束的判断也可能不同。给定同一动作，这些差异会使哪些部件的预测轨迹发生偏离，偏差又如何随时间变化？据此，本课题研究不完备观测下\textbf{连续运动与场景结构的可区分条件}，并分析这些表征信息\textbf{对动作响应预测的作用及其误差传递机理}。
+针对上述局限，本课题拟以共享运动节点为纽带统一表征三维几何与连续轨迹：首先依据观测对轨迹系数的独立约束自适应配置时间自由度，再结合三维读出与短期预测的对比检验确定共享状态所应保留的运动成分；在此基础上，利用流式新观测沿可信对应执行局部历史修正，并以更新后的状态作为外推起点，通过对比更新前后的预测误差与可靠预测时域，系统验证“连续恢复—联合表征—流式修正—有限外推”闭环的有效性。
 
 \subsection{已有工作积累及研究基础}
 
-\noindent\textbf{（1）基于稠密二维对应融合的连续时间四维重建}
+\noindent\textbf{基于稠密二维对应融合的连续时间四维重建}
 
-前期工作 \textit{CoFuse4D: Dense 2D Correspondence Fusion for Continuous-Time 4D Reconstruction} 利用单目视频中的稠密二维点轨迹和度量深度，恢复可在观测区间内连续查询的三维运动与场景几何。跟踪误差、遮挡和深度偏差会造成观测冲突。如图~\ref{fig:cofuse4d-method} 所示，CoFuse4D 以稀疏控制图承载连续运动，将其余轨迹的可靠观测提升为三维参考点，并依据局部几何和实例标签绑定邻近节点。在控制图及节点的时间参数化固定时，新增轨迹可提供更多约束，运动变量规模保持稳定。
+前期工作 \textit{CoFuse4D: Dense 2D Correspondence Fusion for Continuous-Time 4D Reconstruction}（已投稿 CVPR 2027）利用单目视频中的二维点轨迹与度量深度，恢复观测区间内可连续查询的三维运动与场景几何。如图~\ref{fig:cofuse4d-method} 所示，该方法将可靠轨迹提升为三维参考点，再按几何邻近性与实例标签绑定至共享运动节点。控制图拓扑和节点时间参数化固定后，新增轨迹可为既有节点提供约束，无需增加运动参数。
 
 \begin{figure}[H]
   \centering
@@ -120,11 +100,9 @@
   \label{fig:cofuse4d-method}
 \end{figure}
 
-方法依据轨迹可见性和定位置信度调节二维重投影与度量深度残差的尺度，并采用重尾 Student-$t$ 似然降低异常观测的影响。节点位置由校正锚点的插值和稀疏高斯过程残差共同确定，残差在锚点处为零，在观测间隙内修正运动。
+在优化建模上，该方法依据轨迹可见性与定位置信度动态调节二维重投影残差与度量深度残差的尺度，并采用重尾 Student-$t$ 似然抑制外点与异常观测的干扰。控制节点轨迹由校正锚点插值与稀疏高斯过程残差共同刻画，其中高斯过程残差在观测锚点处为零，主要负责在观测间隙内补偿平滑运动。最终，由同一连续运动场驱动动态三维高斯图元，联合几何约束以及 RGB 图像、深度与渲染对应监督，协同优化场景运动与三维几何。
 
-同一连续运动场驱动动态三维高斯，并以几何约束和 RGB、深度、渲染对应监督联合优化运动与场景。
-
-\noindent\textbf{定量结果。}表~\ref{tab:cofuse4d-dycheck} 汇总了 DyCheck 七个标准单目序列上的全帧实验结果。CoFuse4D 的关键点迁移准确率为 85.43\%，比 MoSca 高 11.36 个百分点，比独立点跟踪模型 CoTracker3 高 5.13 个百分点。其新视角合成指标优于表中的其他重建方法，深度误差接近作为输入先验的 DA3。CoFuse4D 仅在评价深度时使用 LiDAR 作为参考。
+\noindent\textbf{定量结果。}表~\ref{tab:cofuse4d-dycheck} 汇总了 DyCheck 七个标准单目序列上的全帧重建对比结果。可以看出，CoFuse4D 的关键点迁移准确率（PCK-T）达到 85.43\%，较动态重建方法 MoSca 高出 11.36 个百分点，较独立点跟踪模型 CoTracker3 亦高出 5.13 个百分点；同时，其新视角合成指标（mPSNR、mSSIM、mLPIPS）均优于表中所列其他重建方法；在未引入 LiDAR 深度监督的条件下，其深度误差（AbsRel）接近作为输入先验的 DA3。
 
 \begin{table}[H]
   \centering
@@ -159,7 +137,7 @@
   \end{minipage}
 \end{table}
 
-训练帧分别以步长 2 和 4 降采样，两种设置在同一留出时刻集合上评价。表~\ref{tab:cofuse4d-temporal} 显示，采样间隔增大后，两种方法的对应准确率均下降，CoFuse4D 相对 MoSca 的领先幅度由 15.38 增至 17.34 个百分点。在几何阶段消融中，去除时序高斯过程使步长 2 和 4 的 PCK@0.05 分别下降 1.09 和 2.73 个百分点。
+帧间恢复实验将训练帧分别按步长 2 和 4 降采样，在同一组留出时刻评价（表~\ref{tab:cofuse4d-temporal}）。随采样间隔增大，CoFuse4D 相对 MoSca 的关键点迁移准确率差距由 15.38 扩大至 17.34 个百分点；几何阶段去除时序高斯过程使两种步长下的 PCK@0.05 分别下降 1.09 和 2.73 个百分点。该对照为检验观测支持与轨迹自由度的关系提供了基线。
 
 \begin{table}[H]
   \centering
@@ -184,7 +162,7 @@
   \end{minipage}
 \end{table}
 
-\noindent\textbf{可视化结果。}图~\ref{fig:cofuse4d-novel-view} 比较了 wheel 序列的留出新视角。CoFuse4D 在手臂与方向盘交界处保留了更完整的袖口轮廓和衣料纹理。图~\ref{fig:cofuse4d-temporal-reconstruction} 给出 paper-windmill 序列的抽帧示例。采样步长为 4 时，相机 0 的第 248、252 帧为相邻保留帧，各方法在留出的第 251 帧重建相机 2 的目标视角。CoFuse4D 保留了更清晰的叶片轮廓，该视角的 LPIPS 为 0.201。
+\noindent\textbf{可视化结果。}图~\ref{fig:cofuse4d-novel-view} 展示了 wheel 序列的留出新视角对比，可见 CoFuse4D 在手臂与方向盘交界处保留了更完整的袖口轮廓与衣料纹理；图~\ref{fig:cofuse4d-temporal-reconstruction} 给出 paper-windmill 序列采样步长为 4 时的重建示例，以相机 0 第 248、252 帧为相邻保留帧重建留出第 251 帧的相机 2 视角时，CoFuse4D 恢复出更清晰的叶片轮廓（共可见区域 LPIPS 为 0.201）。
 
 \begin{figure}[H]
   \centering
@@ -199,20 +177,3 @@
   \caption{DyCheck paper-windmill 序列的留出时刻新视角重建。（a）保留的训练帧及训练相机的参考轨迹，空心紫点表示留出时刻。（b）该时刻的目标视角参考与三种方法的重建结果。白框标记共同放大的区域，LPIPS 在目标图像的共可见区域计算。}
   \label{fig:cofuse4d-temporal-reconstruction}
 \end{figure}
-
-抽帧实验表明，CoFuse4D 在两种采样步长下的关键点迁移准确率均高于 MoSca。几何阶段的消融进一步表明，时序高斯过程在步长4时带来的收益大于步长2。上述结果为研究有限观测下的连续运动恢复提供了实验基础，也为进一步分析观测可靠性、时间采样分布与连续运动表达能力之间的关系提供了依据。
-CoFuse4D 依赖预训练模型给出的轨迹、深度和实例标签，对输入中始终不可见的区域仍可能恢复不全，对象身份的持续维护及结构约束变化后的表征更新也有待进一步研究。该工作为本课题的连续动态场景表征构建提供了方法与实验基础。该工作已投稿至 CVPR 2027。
-
-\noindent\textbf{（2）面向机器人操作的动作条件预测状态学习}
-
-前期工作 PS-VLA 的论文题目为 \textit{PS-VLA: Learning Action-Conditioned Predictive States for Robotic Manipulation}。该工作在 BridgeVLA 的视觉-语言-动作框架\cite{ref12}上，研究机器人在连续执行中如何维护可预测、可修正的任务状态。BridgeVLA 主要依据当前多视角观测直接生成动作；当视觉观测存在较大不确定性或动作未产生预期效果时，仅依赖当前观测难以为后续决策保留一致的历史。PS-VLA 因此引入持续潜在状态：先根据上一时刻的后验、上一动作及实际执行反馈预测当前先验，再利用当前视觉 token 进行观测更新，得到后验状态。方法框架如图~\ref{fig:psvla-method} 所示。
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figures/chapters/ch01-basis/psvla-method/figure.pdf}
-  \caption{PS-VLA 的方法框架}
-  \label{fig:psvla-method}
-\end{figure}
-
-这一设计的核心是根据历史状态、动作及执行反馈预测当前状态，再利用新增观测进行修正，使内部状态能够在连续交互过程中得到维护。后验状态进一步通过动态 LoRA 的门控进入平移热图、旋转、夹爪和碰撞等动作头，使状态估计与动作适配共享同一更新链条。
-虽然 PS-VLA 主要面向机器人操作中的潜在任务状态建模，尚未显式描述动态场景的三维几何与连续运动，但其动作条件状态转移、历史信息维护及观测修正机制，为本课题研究连续动态世界模型的状态更新与动作后果预测提供了方法基础。该工作计划投稿至 ICML 2027。

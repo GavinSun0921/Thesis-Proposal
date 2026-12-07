@@ -4,26 +4,26 @@
   "figures": {
     "ch01.world-model-loop": {
       "chapter": "1.1",
-      "caption": "世界模型与智能体的感知—预测—行动闭环示意",
+      "caption": "世界模型的主要功能、代表性进展与应用场景",
       "source": "chapters/ch01-basis/world-model-loop/diagram.svg",
       "output": "chapters/ch01-basis/world-model-loop/figure.pdf",
-      "format": "editable SVG with embedded image resources; math outlined in Computer Modern",
+      "format": "editable vector SVG with Chinese descriptions and original pictograms; PDF embeds SimHei, SimSun and Times New Roman",
       "included": true,
-      "source_sha256": "cbe0aa175a356a65239bce804bab38b06109e488e3787458309061089b1c442b",
-      "output_sha256": "e3c8110faa705a62621eb26003a89cfbd68d5b4dbd490de87d76073c2efb17d6"
+      "source_sha256": "59636d9759c2c2493de62b0644f383e5adb4fe3314c9c53b3f67a92c719d8b59",
+      "output_sha256": "4869f5169eb3830b639c9c9b0ededdfedd651974ee005082c1398ad60e206d91"
     },
     "ch01.spacecraft-maintenance": {
       "chapter": "1.1",
-      "caption": "面向在轨维护任务的世界模型动态环境建模需求",
+      "caption": "哈勃维修现场的覆层观测与连续时间建模示意",
       "source": "chapters/ch01-basis/spacecraft-maintenance/figure.pptx",
       "output": "chapters/ch01-basis/spacecraft-maintenance/figure.pdf",
-      "format": "editable PowerPoint with 11 text objects and one embedded image; PDF text uses embedded SimHei",
+      "format": "PowerPoint with three embedded NASA original photographs, editable crops and labels, and four vector diagrams; PDF with photos and embedded SimHei and Times New Roman",
       "included": true,
-      "source_sha256": "4cbef43535ff4c864b92d7f161cd8d36b8db7786ca4b4025cece25fe30ce1439",
-      "output_sha256": "567230c07fa3f76441660cb96d062528e0ccd72df40e2c532602e7412a8c88d9"
+      "source_sha256": "338dba5b7bfbb10e6d26fdd037d96fdc4bac1195e01be523f97e0a18723e82d0",
+      "output_sha256": "5b8c4112805aba09db8d139e73e73fce65af21833689bb3c9cfb3a462ca1d3c5"
     },
     "ch01.reconstruction-timeline": {
-      "chapter": "1.2.1",
+      "chapter": "1.2.2",
       "caption": "四维动态场景重建的代表性工作与发展脉络",
       "source": "chapters/ch01-basis/reconstruction-timeline/diagram.svg",
       "output": "chapters/ch01-basis/reconstruction-timeline/figure.pdf",
@@ -33,7 +33,7 @@
       "output_sha256": "3c74acf4d41d4cc208df5d2ffa809db5a2ad1f01b64549ee015005145d7a3ad4"
     },
     "ch01.world-model-evolution": {
-      "chapter": "1.2.2",
+      "chapter": "1.2.1",
       "caption": "世界模型的代表性工作与研究发展趋势",
       "source": "chapters/ch01-basis/world-model-evolution/diagram.svg",
       "output": "chapters/ch01-basis/world-model-evolution/figure.pdf",
@@ -48,12 +48,12 @@
       "source": "chapters/ch01-basis/action-learning-timeline/diagram.svg",
       "output": "chapters/ch01-basis/action-learning-timeline/figure.pdf",
       "format": "editable SVG exported to vector PDF with explicit fonts",
-      "included": true,
+      "included": false,
       "source_sha256": "8d3be258439fc913d3b253ee22da2e2404c8ecea56177047f3efec1dcb460ac3",
       "output_sha256": "66330cf32652e8d97d8fd363a300ff30966244b83dc5011eede2438f184f3551"
     },
     "ch01.cofuse4d-method": {
-      "chapter": "1.3.1",
+      "chapter": "1.3",
       "caption": "CoFuse4D 的方法框架",
       "source": null,
       "output": "chapters/ch01-basis/cofuse4d-method/figure.pdf",
@@ -62,7 +62,7 @@
       "output_sha256": "bb810211793bca9c0ca4034add9e2e008587a4edcda788753ac243b1aa51201b"
     },
     "ch01.cofuse4d-novel-view": {
-      "chapter": "1.3.1",
+      "chapter": "1.3",
       "caption": "DyCheck wheel 序列的新视角合成",
       "source": null,
       "output": "chapters/ch01-basis/cofuse4d-novel-view/figure.pdf",
@@ -71,7 +71,7 @@
       "output_sha256": "b741ff648468273c0a58331c2893395af270e7b2f4c1b96f456752a679e6b907"
     },
     "ch01.cofuse4d-temporal-reconstruction": {
-      "chapter": "1.3.1",
+      "chapter": "1.3",
       "caption": "DyCheck paper-windmill 序列的留出时刻新视角重建",
       "source": "chapters/ch01-basis/cofuse4d-temporal-reconstruction/diagram.tex",
       "assets": "chapters/ch01-basis/cofuse4d-temporal-reconstruction/assets",
@@ -95,49 +95,75 @@
       "source": "chapters/ch01-basis/psvla-method/diagram.tex",
       "output": "chapters/ch01-basis/psvla-method/figure.pdf",
       "format": "standalone TikZ PDF; SimSun/SimHei/Times New Roman and Computer Modern math configured",
-      "included": true,
+      "included": false,
       "source_sha256": "4a73846d86e1a208169000e83c1c4a6ce5548d057068f501fc4b8d7fde04e405",
       "output_sha256": "e87fb7cf3a535958485e72f044b3ada77553ff335d643c7009df212640735c93"
     },
     "ch02.research-framework": {
       "chapter": "2.2",
-      "caption": "连续动态世界模型研究框架",
+      "caption": "连续时间世界模型总体研究框架",
       "source": "chapters/ch02-content/research-framework/diagram.svg",
       "output": "chapters/ch02-content/research-framework/figure.pdf",
-      "format": "editable SVG exported to vector PDF with explicit fonts and Computer Modern math",
+      "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "8f25c6f9fc9c1d13dcf41ada332f13612bfe0e2d0a6841231e544d0bd6dabab4",
-      "output_sha256": "d69d1a5e605ba760cab8fb233f7b3c32e886e564ed9c44174649c20c5f8c5c89"
+      "source_sha256": "8a681c784bc766f9bf1fcfc908381f6d67137ddbeb2a822305c4cff4f5792a9a",
+      "output_sha256": "111e382d5d2f3ef7ccff4360de30c302668c7e50e44c3b12b37396a1ff4da556"
     },
     "ch03.overall-technical-route": {
       "chapter": "3.3",
-      "caption": "连续动态场景表征与动作条件预测技术路线",
+      "caption": "不完备观测下连续时间世界模型的总体技术路线",
       "source": "chapters/ch03-plan/overall-technical-route/diagram.svg",
       "output": "chapters/ch03-plan/overall-technical-route/figure.pdf",
-      "format": "editable SVG exported to vector PDF with explicit fonts and Computer Modern math",
+      "format": "editable SVG exported to vector PDF with explicit fonts",
       "included": true,
-      "source_sha256": "51c6b11d4b2b8c8cc950b8f24e807d3e2756276d712d3bc2bde6cb1688614a41",
-      "output_sha256": "32b692d43db207deebf8f1c72c808ca7334d8e5c19efa7e8e152fb2f912bc941"
+      "source_sha256": "7378d33fdb434d0b9f227d9d6fce3c6fa28d47bba8cf264156f7fa5c643bfa09",
+      "output_sha256": "e7b34970a7b413afcf7cfa6be1bc454b80860915253dc7cc68bca3db447a0c76"
     },
     "ch03.continuous-time-route": {
       "chapter": "3.3.1",
-      "caption": "不确定性感知的连续时间场景表征技术路线",
+      "caption": "面向运动可辨识性的连续时间状态恢复路线",
       "source": "chapters/ch03-plan/continuous-time-route/diagram.svg",
       "output": "chapters/ch03-plan/continuous-time-route/figure.pdf",
       "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
       "included": true,
-      "source_sha256": "e363d655f61bbfbf0c1fd4b142ae4bdb08f514239d39c0fbe868492f1329ace1",
-      "output_sha256": "a27d3140c496acf1482f3c95fa95a91c4dfcbef2eb23202be57ef853d2c968ce",
-      "text_blocks": 34,
+      "source_sha256": "71d77bcf60413ef5a0fe6cd06a7018039df981a64b36676785b76a65204ef1ef",
+      "output_sha256": "50976e01e386879189d396da6b9c73ccd578f2937b3cdddecfd90083030f0869",
+      "text_blocks": 28,
       "font_sizes_px": [
-        19.0,
-        20.0,
-        23.0,
-        24.0,
         25.0,
-        26.0,
-        37.0
+        27.0,
+        31.0
       ]
+    },
+    "ch03.joint-state-route": {
+      "chapter": "3.3.2",
+      "caption": "联合状态构建与双任务检验路线",
+      "source": "chapters/ch03-plan/joint-state-route/diagram.svg",
+      "output": "chapters/ch03-plan/joint-state-route/figure.pdf",
+      "format": "editable SVG exported to vector PDF with explicit fonts",
+      "included": true,
+      "source_sha256": "fe1586d93c3a50eb5d5c9e01c7e22cf544a6d10e6f254a456f335e2c0caa35ea",
+      "output_sha256": "9ec2307ec1a614792f6af484bc18491d783a969111efd89d08dbfe0b3200a783"
+    },
+    "ch03.streaming-update-route": {
+      "chapter": "3.3.3",
+      "caption": "递推更新与局部历史修正路线",
+      "source": "chapters/ch03-plan/streaming-update-route/diagram.svg",
+      "output": "chapters/ch03-plan/streaming-update-route/figure.pdf",
+      "format": "editable SVG exported to vector PDF with explicit fonts",
+      "included": true,
+      "source_sha256": "f413682d0cecbd7325795c2374b09441d4da604d43b92842db2107da9910a212",
+      "output_sha256": "b8249ceb1dd7b9e925fcd9fb610d34199062e2fef0ce9c22cc1e10850fd7c5ee"
+    },
+    "ch03.finite-horizon-route": {
+      "chapter": "3.3.4",
+      "caption": "无新增观测条件下的连续时间外推与时域评估路线",
+      "source": "chapters/ch03-plan/finite-horizon-route/diagram.svg",
+      "output": "chapters/ch03-plan/finite-horizon-route/figure.pdf",
+      "format": "editable SVG exported to vector PDF with explicit fonts",
+      "included": true,
+      "source_sha256": "6270df1e0a58e42a92e671d55eacbb70e953e10a392223b72ae414b6f778030f",
+      "output_sha256": "f97f23d2855dfa39b42a9739df4aaf8c8368487170a399eb03de6debfd66be48"
     },
     "ch03.object-consistency-route": {
       "chapter": "3.3.2",
@@ -145,7 +171,7 @@
       "source": "chapters/ch03-plan/object-consistency-route/diagram.svg",
       "output": "chapters/ch03-plan/object-consistency-route/figure.pdf",
       "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
-      "included": true,
+      "included": false,
       "source_sha256": "2831d5b885881220477d0e30564a9152ff5c145cc5346d4f73d615aed278100e",
       "output_sha256": "8ac8382fd53729aefa6de088972265e1938aa8c64d4fc92dc863f4987499df9e",
       "text_blocks": 39,
@@ -174,7 +200,7 @@
       "source": "chapters/ch03-plan/topology-change-route/diagram.svg",
       "output": "chapters/ch03-plan/topology-change-route/figure.pdf",
       "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
-      "included": true,
+      "included": false,
       "source_sha256": "f1dbcf5d53fdeedc870244821dc542cbd889f0e11d7e492b093b6ac05f1b980d",
       "output_sha256": "b2a94335abc6c8d739fa6245ea9debcc86d3e851e600a4596f3321ee62cdcf44",
       "text_blocks": 42,
@@ -193,7 +219,7 @@
       "source": "chapters/ch03-plan/action-response-route/diagram.svg",
       "output": "chapters/ch03-plan/action-response-route/figure.pdf",
       "format": "editable SVG with CSS typography; vector PDF exported by scripts/export_route_diagrams.py using Chrome/Chromium",
-      "included": true,
+      "included": false,
       "source_sha256": "361763c3e00d961a4a24f467ebadf79af399ef198c92c8e3d329e527561ec939",
       "output_sha256": "7876dba7c31e5273c219ab51d5b3ff0239d545bf1d0377f949706e901ec2aaea",
       "text_blocks": 40,

@@ -1,417 +1,400 @@
 % !TeX root = ../main.tex
 % 保留学校模板的三个栏目、研究计划表和末页备注栏。
-% 3.1 为共同表征定义、时空结构理论及动作条件演化理论。
-% 3.2 为总体技术路线及四项分项技术路线；3.3 为公开数据、分项验证及科学问题分析。
-% 第二栏 3.4--3.6 为可行性、研究条件及问题应对；第三栏填写模板计划表及预期成果。
-% 2026-10-30：以基础研究为定位；公开数据与标准学术评价支撑验证，机制示意不构成应用实验承诺。
-% 第一个栏目及填写要求在主文件中给出。
 
 \subsection{主要理论}
 
-\subsubsection{三维场景表示与高斯泼溅}
+\subsubsection{不完备观测与运动可辨识性}
 
-三维场景表示旨在通过一定的数据结构或数学模型描述真实环境的空间几何与外观属性，是三维重建、场景理解及新视角合成的基础。常见的三维表示包括点云、三角网格、隐式神经场和显式几何图元等。点云通过离散空间采样描述物体形状，三角网格利用顶点与面片表达连续表面，隐式场通过连续函数表示空间密度或表面距离，显式图元则利用具有位置、尺度及外观属性的基本单元构建场景。不同表示形式在几何表达能力、存储开销及渲染效率方面具有不同特点。
+设第 $i$ 次观测的采集时刻为 $t_i$，$\Omega_i$ 为该时刻的有效空间可见区域，$\mathcal H_i$ 表示将三维场景状态映射到二维图像坐标、跨帧点对应或深度等观测量测的观测算子。在给定的相机成像模型、统一坐标系与候选运动函数类 $\Gamma$ 下，候选轨迹 $\gamma\in\Gamma$ 在采样时刻产生的预测观测记为 $\mathcal H_i(\gamma(t_i);\Omega_i)$。设同一归一化度量下的测量噪声容限由有效观测可靠性共同确定：若两条候选轨迹在共同有效观测量上的预测距离超过各自噪声容限之和，则二者对应的容许观测集合互不相交，从而可由当前观测加以区分；反之，若两条存在显著差异的轨迹均落入同一观测容限内，则比较它们在未采样时刻的三维位置分离度，即可定量刻画现有观测在帧间仍留下的运动歧义。由此可见，运动可辨识性取决于空间可见范围、时间采样间隔、噪声容限及候选函数类的共同约束；单一估计的拟合残差或局部后验方差仅反映选定解附近的局部精度，仍需结合观测相容轨迹集合的全局分离度加以分析。
 
-三维高斯泼溅（3D Gaussian Splatting，3DGS）是一种基于显式高斯图元的三维场景表示与可微渲染方法\cite{gs2023}。该方法使用一组三维各向异性高斯描述场景，每个高斯图元包含中心位置、协方差、不透明度及颜色等属性。其中，三维高斯的空间分布可表示为
+\subsubsection{连续时间运动与三维读出}
 
+本课题拟在共享世界坐标系中以三维点、局部运动节点及表面图元统一表征场景几何，并借助连续时间运动映射 $\Phi$ 建立参考位置 $\mathbf x_0$ 与任意连续查询时刻 $t$ 之间的关联。对于分段可微的连续轨迹，节点或参考点的空间位置与瞬时速度由同一运动映射及其时间导数共同确定：
 \begin{equation}
-  G_i(\mathbf{x})=\exp\left(
--\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu}_i)^\top
-\boldsymbol{\Sigma}_i^{-1}
-(\mathbf{x}-\boldsymbol{\mu}_i)
-\right),
-  \label{eq:route-gaussian-distribution}
-\end{equation}
-其中，$\mathbf{x}\in\mathbb{R}^3$ 为空间位置，$\boldsymbol{\mu}_i\in\mathbb{R}^3$ 为第 $i$ 个高斯的中心，$\boldsymbol{\Sigma}_i\in\mathbb{R}^{3\times3}$ 为其协方差矩阵。协方差通常通过旋转矩阵与尺度参数构造，以保证其对称正定性，并描述高斯图元在不同空间方向上的形状和范围。
-
-在渲染过程中，三维高斯经过相机投影形成图像平面上的二维高斯分布，并根据深度顺序进行颜色与透明度合成。对于给定像素，其颜色可以表示为
-\begin{equation}
-  \mathbf{C}=\sum_{i=1}^{N}
-  \mathbf{c}_i\alpha_i
-  \prod_{j=1}^{i-1}(1-\alpha_j),
-  \label{eq:route-gaussian-color}
-\end{equation}
-
-其中，$N$ 为参与该像素合成的高斯数量，$\mathbf{c}_i$ 为对应高斯的颜色，$\alpha_i$ 为由不透明度及投影高斯分布共同确定的像素贡献权重。通过可微渲染，可以利用图像重建误差对高斯图元的几何及外观参数进行优化。三维高斯表示兼具显式空间参数与高效渲染能力，为三维场景的可视化、重建及后续动态扩展提供了基础。
-
-
-\subsubsection{动态场景表示与连续时间运动}
-
-与静态场景不同，动态场景中的物体位置、几何形状及外观可能随时间发生变化，因此需要在三维空间表示中进一步引入时间维度。动态场景表示通常需要描述场景在不同时刻的状态及其相互联系。常见方式包括直接建立时变几何表示，以及通过运动或形变映射描述场景单元随时间的变化。后者通过建立参考状态与不同时刻之间的空间映射，使几何信息能够在时间维度上建立联系\cite{dnerf2021,nerfies2021,nsff2021,dynamicgs2024,gs4d2024}。
-
-运动可以采用离散时间或连续时间形式进行描述。离散时间表示记录一系列采样时刻的空间位置与运动信息，连续时间表示则利用以时间为自变量的函数描述运动过程。对于参考位置为 $\mathbf{x}_0$ 的场景点，设其运动映射 $\Phi(\mathbf{x}_0,t)$ 关于时间 $t$ 可微，则该点在时刻 $t$ 的位置及瞬时速度可写为
-\begin{equation}
-  \mathbf{x}(t)=\Phi(\mathbf{x}_0,t),
-  \qquad
-  \mathbf{v}(t)=\frac{\partial\Phi(\mathbf{x}_0,t)}{\partial t},
+  \mathbf x(t)=\Phi(\mathbf x_0,t),\qquad
+  \mathbf v(t)=\frac{\partial\Phi(\mathbf x_0,t)}{\partial t}.
   \label{eq:plan-motion-mapping}
 \end{equation}
-其中，$\Phi$ 表示随时间变化的空间映射，$\mathbf{v}(t)$ 为位置对时间的一阶导数。连续时间表示允许在函数定义域内查询非采样时刻的运动信息，常见参数化形式包括多项式、样条函数及神经网络等。其实际恢复精度仍取决于观测条件、函数表达能力及所采用的运动假设。
+在此表征下，三维位置、局部表面几何与持续点对应共同支撑观测区间内的几何与轨迹读出，而瞬时速度及邻域相对运动则为跨时刻的状态演化提供动力学线索。在具体实现载体上，三维高斯图元可作为支持可微渲染的几何基元，其外观参数用于图像观测拟合，而连续运动拟采用局部样条或可微时间核加以参数化。理论建模的核心在于揭示观测支持度与时间参数自由度之间的匹配规律，以及不同运动状态成分对三维读出精度与短期预测能力的实际贡献。
 
-根据场景的运动性质，可以进一步区分刚体运动与非刚性形变。刚体运动保持物体内部任意两点之间的距离不变，通常由旋转和平移描述，其空间变换属于特殊欧氏群 $\mathrm{SE}(3)$。对于参考位置 $\mathbf{x}_0$，刚体运动可表示为
-\begin{equation}
-  \mathbf{x}(t)=\mathbf{R}(t)\mathbf{x}_0+\mathbf{p}(t),
-  \qquad
-  \mathbf{R}(t)\in\mathrm{SO}(3),
-  \label{eq:plan-rigid-motion}
-\end{equation}
-其中，$\mathbf{R}(t)$ 和 $\mathbf{p}(t)$ 分别表示旋转矩阵与平移向量。刚体变换满足任意两点之间的距离保持关系：
-\begin{equation}
-  \|\mathbf{x}_i(t)-\mathbf{x}_j(t)\|_2
-  =
-  \|\mathbf{x}_{i,0}-\mathbf{x}_{j,0}\|_2.
-  \label{eq:plan-rigid-distance-preservation}
-\end{equation}
-非刚性形变则允许物体内部的相对位置发生变化，需要更一般的空间映射进行描述。在实际动态场景中，不同区域可能具有不同的运动形式，局部运动也可能仅在特定时间区间内满足相应的连续性或刚性假设。
+\subsubsection{状态演化、观测更新与历史平滑}
 
-
-
-
-\subsubsection{空间结构与拓扑关系}
-
-三维场景不仅包含几何元素及其运动信息，还具有由对象、部件及其相互关系构成的空间组织结构。从不同抽象层次出发，场景可以表示为基本几何单元的集合，也可以进一步组织为具有独立身份的对象及其内部部件。对象级表示侧重区分不同实体，部件级表示则描述对象内部具有一定几何或运动联系的组成部分。层次化空间组织能够在不同粒度上描述场景结构及其关系。
-
-空间关系可以根据几何、运动或结构约束属性进行定义，例如空间邻近、包含、接触、共同运动、材料连续性及部件装配关系等。图结构是描述元素及其关系的一种常见数学形式，可表示为
-\begin{equation}
-  \mathcal{H}=(\mathcal{V},\mathcal{E}),
-  \qquad
-  \mathcal{E}=\bigcup_{r\in\mathcal{R}}\mathcal{E}^{(r)},
-  \label{eq:plan-spatial-relation-graph}
-\end{equation}
-其中，$\mathcal{V}$ 为节点集合，$\mathcal{E}$ 为关系集合，$\mathcal{R}$ 表示关系类型集合，$\mathcal{E}^{(r)}$ 表示第 $r$ 类关系对应的边集合。节点可以对应空间点、几何单元、部件或对象，不同类型的边则用于描述几何邻近、运动关联或结构约束等关系。几何邻近、运动相似与结构约束属于不同性质的关系：空间相邻、接触或共同运动本身均不足以证明两个区域之间存在持续的结构约束。
-
-拓扑结构主要描述空间对象的连通性等性质，以及这些性质在连续形变下的保持关系。切割、撕裂等过程可能破坏材料连续性并产生新的物理边界；部件装配关系则可以在不产生新表面的情况下改变或解除，例如旋合部件从受限连接转为分离。因而，结构约束关系的变化不必然等同于材料拓扑变化。关系图中的边变化也不自动表示真实结构改变：基于距离或运动相似性建立的关联可能随场景表征更新，而遮挡解除导致已有表面首次进入视野只是可见性变化。动态场景需要分别表示几何变化、观测可见性、材料连通性与部件间约束关系，并为关系及其运动约束记录类型和有效范围。
-
-
-
-\subsubsection{状态空间模型与动态演化}
-
-状态空间模型（State-Space Model）是描述动态系统内部状态及其演化规律的经典数学框架。该模型通常通过状态转移关系描述系统随时间的变化，并通过观测关系建立内部状态与外部测量之间的联系。在离散时间条件下，一般状态空间模型可以写为
-\begin{equation}
-\begin{aligned}
-  \mathbf{s}_{k+1} &= F(\mathbf{s}_k,\mathbf{a}_k,\boldsymbol{\epsilon}_k),\\
-  \mathbf{o}_k &= H(\mathbf{s}_k,\boldsymbol{\eta}_k),
-\end{aligned}
-\label{eq:plan-state-space}
-\end{equation}
-其中，$\mathbf{s}_k$ 为时刻 $k$ 的系统状态，$\mathbf{a}_k$ 为外部动作或控制输入，$\mathbf{o}_k$ 为观测结果，$\boldsymbol{\epsilon}_k$ 和 $\boldsymbol{\eta}_k$ 分别表示过程噪声与观测噪声。状态转移函数 $F$ 描述当前状态与动作共同决定的后续演化，观测函数 $H$ 描述系统状态产生可观测信息的过程。对于连续时间系统，也可以利用微分方程描述状态变化率及其与外部输入的关系。
-
-在部分可观测条件下，系统的真实内部状态通常无法直接获取，需要根据已有观测与动作历史进行估计。部分可观测马尔可夫决策过程（Partially Observable Markov Decision Process，POMDP）为此提供了经典理论框架\cite{pomdp1998}。在状态满足马尔可夫假设时，贝叶斯滤波通过状态预测和观测更新两个步骤递推估计状态分布，其基本关系为
-\begin{equation}
-\begin{aligned}
-  \bar b_{k+1}(\mathbf{s})
-  &= \int p(\mathbf{s}\mid\mathbf{s}',\mathbf{a}_k)\,
-  b_k(\mathbf{s}')\,d\mathbf{s}',\\
-  b_{k+1}(\mathbf{s})
-  &\propto p(\mathbf{o}_{k+1}\mid\mathbf{s})\,
-  \bar b_{k+1}(\mathbf{s}),
-\end{aligned}
-\label{eq:plan-bayes-filter}
-\end{equation}
-其中，$b_k$ 表示根据已有信息形成的状态信念分布，$\bar b_{k+1}$ 表示动作条件下的预测分布，$b_{k+1}$ 表示结合新观测更新后的状态分布。上述过程体现了动态系统中状态演化与观测修正的基本关系。
-
-世界模型将环境表征与环境演化预测相结合，通过学习演化规律，对给定条件下的未来表征或观测进行预测。学习式世界模型可以在显式物理变量、视觉特征或潜在表征空间中建立动态关系，并根据任务需要支持环境预测、过程推演及决策\cite{worldmodels2018,ref01,dreamer2020,ref02}。不同模型的表征形式与预测目标可能不同，但均涉及如何利用已有信息描述当前环境，以及如何根据表征和外部条件刻画后续变化的基本问题。
-
+在流式观测场景下，状态估计可表述为“预测—更新—局部平滑”的递推过程：先将上一时刻状态推进至新观测时刻形成先验，再利用新观测与先验预测之间的新息修正当前估计；进一步借鉴 Rauch–Tung–Striebel 平滑利用后续证据回溯历史的思想，当新增观测与此前弱观测或被遮挡区域确立可信关联时，仅对受证据支持的局部轨迹段执行平滑修订。在观测截止后的有限时域外推阶段，拟借鉴 Neural ODE 的连续动力学建模范式，以状态导数刻画场景的连续演化，并通过分时距误差分解与区间校准刻画初态误差与模型偏差的传播规律。
 
 \subsection{研究方法}
 
-本课题采用理论分析、模型构建与实验验证相结合的研究方法，围绕有限观测下动态场景表征的可区分性及其对动作响应预测的作用展开研究。
-
-在理论分析方面，给定运动模型与候选结构类型，对两种解释在共同可见时刻的预测投影与深度差计算加权距离。若距离超过同一度量下两种解释的噪声半径之和，则两者在该噪声界内可区分。拟改变采样间隔、遮挡比例和相对运动幅度，估计达到上述判据所需的观测条件，并用留出观测检验判别的稳定性。
-
-在模型构建方面，结合视觉基础模型、时空特征学习与显式三维表征，研究观测证据融合、连续运动建模、对象时空关联及动态结构约束更新方法；进一步融合连续动态场景表征与交互历史，学习动作条件下的场景演化规律，形成环境表征、状态维护与未来预测相结合的世界模型构建框架。
-
-在实验验证方面，依托公开数据及必要的受控交互实验，通过性能对比、机制消融、观测条件控制及表征误差扰动，检验所提方法的有效性，分析动态场景表征的可区分条件、预测价值及误差传递规律。
+本课题拟以 CoFuse4D 的控制图与连续运动恢复流程为基础，先分析不完备观测对轨迹自由度的约束规律，再通过受控消融确定兼顾三维读出与短期预测的联合状态构成。后续的局部历史平滑与连续外推将共用同一状态接口，先在一致初态下分项检验，再串联比对历史修正前后的外推精度与可靠时域。研究过程中拟将解析算例、受控扰动实验与公开动态基准评测相结合，以分离不同误差来源并检验所提机制在多样观测与运动条件下的有效性。
 
 \subsection{技术路线}
 \label{sec:plan-route}
 
-本课题拟采用学习式表征与显式时空约束相结合的技术路线，以连续动态场景表征作为四项研究的共同接口。前三项研究分别从几何与运动恢复、对象时空组织和结构约束更新三个层次构建与维护世界状态；第四项研究融合世界状态与交互历史，学习给定动作下的场景演化规律。总体技术路线如图~\ref{fig:technical-route-overview} 所示。
+总体技术路线如图~\ref{fig:technical-route-overview} 所示。模型从带实际时间戳的图像序列中提取跨帧对应、有效深度、空间可见性与可靠性权重，据此恢复连续运动轨迹，并将三维几何、运动及估计不确定性写入共同状态。该状态用于区间内插；新观测到达时，用其更新当前估计和受影响的历史轨迹；观测截止后，以最新状态为起点作有限时域外推。
 
-% 图11概括观测驱动的世界表征更新、动作条件预测及其反馈闭环。
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figures/chapters/ch03-plan/overall-technical-route/figure.pdf}
-  \caption{连续动态场景表征与动作条件预测技术路线}
+  \caption{不完备观测下连续时间世界模型的总体技术路线}
   \label{fig:technical-route-overview}
 \end{figure}
 
-设 $t_k$ 为第 $k$ 次观测更新的时刻，采用下式描述截至 $t_k$ 的观测所支持的连续动态场景表征：
+形式上，记 $\mathcal D_k$ 为时刻 $t_k$ 到达的新增观测，记 $S_k(t)$ 为仅利用截至 $t_k$ 的已有观测 $\mathcal D_{\le k}$ 所构建的连续时间状态估计：
 \begin{equation}
-  \mathcal R_k(t)=
-  \bigl(\mathcal G_k(t),\mathcal C_k(t),\mathcal M_k(t),
-  \mathcal Z_k(t),\mathcal E_k(t)\bigr),
-  \qquad t\in\mathcal T_k,\quad \mathcal T_k\subseteq(-\infty,t_k],
+  S_k(t)=\bigl(\mathcal G_k(t),\,\mathcal M_k(t),\,\mathcal B_k(t)\bigr),
+  \qquad t\in\mathcal T_k,\quad
+  \mathcal T_k\subseteq(-\infty,t_k].
   \label{eq:plan-scene-representation}
 \end{equation}
-其中，$\mathcal G_k$ 和 $\mathcal C_k$ 分别表示三维几何与外观，$\mathcal M_k$ 表示连续运动及其估计不确定性，$\mathcal Z_k$ 表示对象与部件归属，$\mathcal E_k$ 表示结构关系类型、约束有效性及其作用范围。$\mathcal T_k$ 为当前维护的历史时间范围。时间查询变量 $t$ 与观测更新索引 $k$ 分别描述运动的连续时间表达和表征的持续维护过程。给定新增观测 $\mathcal D_k$ 及可用的已执行动作和反馈 $\mathbf h_k^{\mathrm{obs}}$，通过前三项研究协同更新世界状态：
-\begin{equation}
-  \mathcal R_k=\mathcal U(\mathcal R_{k-1},\mathcal D_k,\mathbf h_k^{\mathrm{obs}}).
-  \label{eq:plan-world-state-update}
-\end{equation}
+其中，$\mathcal G_k$ 表示三维几何状态，$\mathcal M_k$ 表示位置变化、速度及必要的局部相对运动信息，$\mathcal B_k$ 表示与几何及运动估计相伴的不确定性摘要，$\mathcal T_k$ 为当前维护的历史时间区间；下标 $k$ 标记可用观测的更新批次，连续变量 $t$ 为任意查询时刻。当新观测 $\mathcal D_k$ 到达后，更新算子 $\mathsf U$ 依据既有状态与新增证据生成更新后的状态 $S_k=\mathsf U(S_{k-1},\mathcal D_k)$，并仅允许获得新增证据支持的历史时段与空间节点参与回溯修订。
 
-在预测起点 $t_0=t_k$，进一步结合截至该时刻的观测与交互历史，编码响应相关潜在状态 $\mathbf r_{t_0}$，构建预测性世界表征
-\begin{equation}
-  \mathcal R^{+}(t_0)=
-  \bigl(\mathcal R_k(t_0),\mathbf r_{t_0}\bigr).
-  \label{eq:plan-predictive-representation}
-\end{equation}
-给定未来动作序列 $a_{[t_0,t_0+T]}$，预测模型输出预测时域内的几何与运动：
-\begin{equation}
-  \bigl(\widehat{\mathcal G}(t_0+\tau),
-        \widehat{\mathcal M}(t_0+\tau)\bigr)
-  =\mathcal P_\theta(\mathcal R^{+}(t_0),a_{[t_0,t_0+T]},\tau),
-  \quad 0\leq\tau\leq T.
-  \label{eq:plan-world-prediction}
-\end{equation}
-新增真实观测用于状态更新，训练阶段的后续观测用于监督预测与表征学习，独立测试序列仅用于评价。四项研究可依托统一接口分别开展验证，再逐步进行协同建模与联合检验。
+以最新观测时刻 $t_k$ 为起点时，外推结果记为 $\mathsf P_\theta(S_k(t_k),\tau)$，其中 $\tau>0$ 为预测时距。为确保各环节评测的严格因果性与公平性，本课题拟统一遵循如下实验协议：所有数据集均按序列独立划分训练、校准与测试集；区间内插可利用查询时刻两侧的已有观测，而留出帧及预测起点之后的未来帧均排除在状态优化、特征提取、点跟踪与深度估计等一切输入与预处理环节之外，仅用于离线校准与最终精度评价；采样、遮挡与噪声扰动仅施加于输入侧，各项误差统一在具备可靠参考的帧与空间区域内统计。表~\ref{tab:question-validation} 汇总了四个科学问题的受控变量、固定条件与判断依据。
 
-\subsubsection{不确定性感知的连续时间场景表征}
+\begin{table}[H]
+  \centering
+  \caption{四个科学问题的验证设计与判断依据}
+  \label{tab:question-validation}
+  {\small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}p{39mm}>{\raggedright\arraybackslash}X@{}}
+    \hline
+    \textbf{科学问题} & \textbf{受控变量与对照} & \textbf{固定条件} & \textbf{判断依据} \\
+    \hline
+    （1）帧间运动可辨识性 &
+    对比帧索引与实际时间戳、不同自由度配置；改变采样、遮挡与噪声 &
+    同一序列与留出时刻、相机模型、候选函数类；近等参数预算 &
+    观测相容轨迹的帧间位置跨度、留出时刻恢复误差，以及估计区间与实际误差的对应性 \\
+    \hline
+    （2）两项任务的经验充分性 &
+    对比视觉特征、学习式潜在状态与各几何组；以直读历史为参照 &
+    同一观测历史、查询时刻、短期预测时距及可比读出与训练条件 &
+    三维读出与短期预测的额外误差是否同时落入预设容差；各成分消融后的性能退化 \\
+    \hline
+    （3）历史修正的一致性 &
+    遮挡时长与再观测范围；对比仅更新当前、全窗重估与局部修正 &
+    同一更新前状态、观测到达顺序、评价时段与独立区域划分 &
+    受影响区误差改善、稳定区历史偏移，以及修正收益与开销随回溯时长的变化 \\
+    \hline
+    （4）可靠预测时域 &
+    扰动初态；对照固定步长预测器与连续推演；比较直接与分段推演 &
+    同一预测起点与状态表征，无新增观测；逐项隔离其余变量 &
+    按运动机制分组报告轨迹误差、区间覆盖率与宽度及单多步路径差异 \\
+    \hline
+  \end{tabularx}}
+\end{table}
+
+\Needspace{18\baselineskip}
+\subsubsection{不完备观测下的连续时间状态恢复}
 \label{sec:plan-time}
 
-本项研究拟在已有连续时间四维重建基础上，采用“多源观测提取—节点条件的时空证据融合—概率连续运动推断—几何与运动联合恢复”的技术路线，研究有限观测条件下运动估计及其不确定性的统一表征方法。拟采用学习式观测编码网络与稀疏变分高斯过程相结合的模型结构，如图~\ref{fig:plan-route-time} 所示。
+针对科学问题一，图~\ref{fig:plan-route-time} 展示了从有效观测提取到连续轨迹恢复的技术流程，并列出了在同一测量容限下检验帧间运动歧义的支路。该路线拟以共享运动节点承载局部三维运动，并通过按观测支持自适应配置的局部样条恢复未采样时刻的场景状态。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{figures/chapters/ch03-plan/continuous-time-route/figure.pdf}
-  \caption{不确定性感知的连续时间场景表征技术路线}
+  \caption{面向运动可辨识性的连续时间状态恢复路线}
   \label{fig:plan-route-time}
 \end{figure}
 
-\noindent\textbf{（1）多源观测证据编码与融合}
+\noindent\textbf{（1）建立有效观测约束。}
+在统一的相机坐标系与时间基准下，拟首先从允许使用的输入图像流中提取跨帧二维点对应、有效深度估计及相应置信度。拟合过程中，由空间可见性判定测量项是否进入观测约束，并依据置信度或在参考数据上标定的噪声尺度对有效观测进行分项加权，使二维像素重投影误差与三维深度误差在可比尺度下协同作用而不致相互失衡；对于处于遮挡区间的点，则屏蔽该时段的直接观测项。
 
-利用视觉基础模型从有限视频帧中提取相机参数、深度、跨时刻二维对应、置信度及可见性信息。以连续运动支撑节点为局部表征单元，通过多层感知机编码观测位置、时间及可靠性等特征，并以节点为查询、局部观测特征为键和值，利用交叉注意力聚合不规则采样的时空证据。结合观测投影关系建立二维对应与深度的分项观测模型，区分观测可用性和测量不确定性，避免由单一深度反投影结果决定三维运动。观测编码网络拟输出运动后验的初始化参数，并结合观测质量建立稳健的测量似然。
-
-\noindent\textbf{（2）不确定性感知的连续运动场}
-
-以稀疏运动支撑节点承载局部运动，设节点 $j$ 的位置为
-\begin{equation}
-  \mathbf p_j(t)=\mathbf b_j(t)+\mathbf f_j(t),\qquad
-  \mathbf f_j\sim\mathcal{GP}(0,k_j),
-  \label{eq:route-motion-gp}
-\end{equation}
-其中，$\mathbf b_j$ 为初始化或由历史状态提供的基础运动，$k_j$ 为连续时间协方差函数。采用稀疏诱导变量 $\mathbf u_j$ 表示运动残差，并估计其近似后验
-\begin{equation}
-  q_\phi(\mathbf u_j\mid\mathcal D_k,\mathcal R_{k-1})
-  =\mathcal N(\boldsymbol\mu_j,\boldsymbol\Sigma_j).
-  \label{eq:route-motion-posterior}
-\end{equation}
-其中，后验均值与正定协方差由观测融合网络初始化，并依据观测约束进行变分修正；先验由历史状态或初始化运动假设提供。同一观测不重复作为独立先验证据与似然证据。结合具备可微性质的时间核，获得连续位置、速度及其估计不确定性；节点旋转可在局部旋转参数空间进行类似建模。
-
-为分析观测条件对运动恢复的限制，拟结合有效时间覆盖和观测算子对局部运动参数的敏感性，研究采样间隙、测量可靠性及空间观测条件对运动后验分布的影响，并以与观测噪声范围相容的候选运动之间的差异刻画可区分程度。初期采用按节点分解的稀疏高斯后验近似，进一步检验节点间相关性建模对估计质量的作用；单峰后验方差不等同于全部可能运动解释的分布。
-
-\noindent\textbf{（3）几何与运动联合恢复及状态更新}
-
-采用三维高斯表示动态几何与外观，通过局部连续运动映射驱动图元形变。结合稳健的轨迹重投影似然、度量深度似然和可微渲染监督，构建联合优化目标：
+具体建模时，拟先为可靠的长程轨迹构建参考三维点，并将其与邻近共享运动节点关联。设第 $i$ 帧从公共世界坐标系至相机坐标系的变换为 $T_i$，相机投影算子为 $\pi_i$，点 $m$ 在该帧中的二维观测坐标与有效深度分别为 $\mathbf u_{im}$ 和 $d_{im}$。记点 $m$ 的连续三维轨迹为 $\mathbf x_m(t;\mathbf c)$，由其关联运动节点的位移按归一化空间权重插值生成；如此，同一物理点在不同相机视角下共享同一条连续三维轨迹，仅在构造投影残差时转换至对应相机坐标系。相应的归一化残差与联合优化目标可写为：
 \begin{equation}
   \begin{aligned}
-  \mathcal L_{\mathrm{time}}
-  ={}&-\mathbb E_q\bigl[\log p_\theta(\mathcal D_k
-       \mid\mathbf u,\Theta_G,\Theta_C)\bigr]\\
-     &+\lambda_{\mathrm{KL}}D_{\mathrm{KL}}\bigl(q(\mathbf u)
-       \Vert p(\mathbf u\mid\mathcal R_{k-1})\bigr)
-       +\lambda_{\mathrm{reg}}\mathcal L_{\mathrm{reg}} .
+    \mathbf r^{\rm img}_{im}
+      &=\bigl[\pi_i(T_i\mathbf x_m(t_i;\mathbf c))-\mathbf u_{im}\bigr]/\sigma^{\rm img}_{im},\\
+    r^{\rm dep}_{im}
+      &=\bigl[(T_i\mathbf x_m(t_i;\mathbf c))_z-d_{im}\bigr]/\sigma^{\rm dep}_{im},\\
+    L(\mathbf c)
+      &=\sum_{(i,m)\in\Omega_{\rm img}} w^{\rm img}_{im}\rho(\|\mathbf r^{\rm img}_{im}\|_2)
+        +\sum_{(i,m)\in\Omega_{\rm dep}}w^{\rm dep}_{im}\rho(|r^{\rm dep}_{im}|)
+        +\lambda\sum_j\int_{\mathcal T_k}\|\ddot{\mathbf p}_j(t)\|_2^2\,\mathrm dt .
   \end{aligned}
-  \label{eq:route-motion-probabilistic-objective}
+  \label{eq:plan-recovery-objective}
 \end{equation}
-其中，观测似然由可用的二维对应、深度及图像监督构成；对存在相关性的多源测量，将分项似然作为近似观测模型而非严格独立的联合概率。$\Theta_G,\Theta_C$ 为几何与外观参数，$\mathcal L_{\mathrm{reg}}$ 为局部几何与运动的适当约束。采用场景级联合优化与观测融合网络学习相结合的方式，分别利用合成序列的参考轨迹和真实序列的观测约束训练模型。新增观测到达后，继承上一窗口的运动后验及几何状态，采用新观测与历史信息摘要更新表征，并避免重复计入已吸收的观测信息。
+式中，$\Omega_{\rm img}$ 和 $\Omega_{\rm dep}$ 分别表示通过可见性检查的有效二维对应与深度观测索引集，$\sigma$ 为归一化尺度因子，$w$ 为可靠性权重，$\rho$ 采用抑制外点的稳健损失函数。当局部区域缺失深度观测时，视线方向的深度不确定性将交由跨视角几何证据与轨迹平滑项共同约束；针对同源图像提取的点匹配与深度先验之间可能存在的相关性，后续将通过分项加权与深度权重消融实验检验估计结果的稳健性。
 
-最终输出可连续查询的几何 $\mathcal G_k(t)$、外观 $\mathcal C_k(t)$ 及包含位置、速度与估计不确定性的运动表征 $\mathcal M_k(t)$，供后续对象归属及结构关系推断使用。
+\noindent\textbf{（2）按观测支持配置时间自由度。}
+拟采用局部时间样条参数化共享运动节点的位置轨迹 $\mathbf p_j(t)$。记 $r_{\rm obs}(\mathbf c)$ 为由有效观测的归一化残差组成的向量，$\mathbf c$ 为样条轨迹系数。模型拟从跨越较长时段的低自由度样条起步，以实际时间戳定义基函数 $B_{j\ell}(t)$，再根据加权残差对新增系数的敏感性判断是否细化。节点位置与速度共享同一组样条系数 $\mathbf c_{j\ell}$：
+\begin{equation}
+  \mathbf p_j(t)=\sum_\ell B_{j\ell}(t)\mathbf c_{j\ell},
+  \qquad
+  \mathbf v_j(t)=\sum_\ell B'_{j\ell}(t)\mathbf c_{j\ell}.
+  \label{eq:plan-adaptive-spline}
+\end{equation}
+对于拟合残差较大且具备一定时间覆盖与多视角支持的区间，先通过样条节点插入将原轨迹精确映射至细化后的基空间，再按统一物理尺度计算加权残差对已有自由度和新增自由度的雅可比矩阵 $J_o$ 与 $J_n$。扣除已有自由度可解释的部分后，新增自由度获得的独立观测响应为：
+\begin{equation}
+  J_\perp=(I-J_oJ_o^\dagger)J_n .
+  \label{eq:plan-spline-support}
+\end{equation}
+实现上通过截断奇异值分解计算正交投影，并在独立验证序列上标定支持阈值，仅沿响应超过阈值的方向增配时间自由度；同时将可调的相机与几何参数纳入已有自由度，避免将参数间的相互替代误计为有效运动约束。鉴于线性化判据主要刻画当前解附近的局部观测响应，针对大位移或强非线性区间，将结合下文的相容轨迹搜索进一步复核。
 
-\noindent\textbf{（4）实验与科学问题检验}
+\noindent\textbf{（3）搜索相容轨迹，量化帧间歧义。}
+固定候选运动函数类与噪声容限 $\eta$，定义观测相容的轨迹参数集合 $\mathcal C_\eta=\{\mathbf c:\|W^{1/2}r_{\rm obs}(\mathbf c)\|\leq\eta\}$，其中权重矩阵 $W$ 由有效观测的可靠性确定。对查询时刻 $t_q$ 的节点位置 $\mathbf x(t_q;\mathbf c)$，以沿单位方向 $\mathbf d$ 的可行位置跨度度量帧间歧义：
+\begin{equation}
+  A_{\mathbf d}(t_q)=
+  \sup_{\mathbf c\in\mathcal C_\eta}\mathbf d^\top\mathbf x(t_q;\mathbf c)
+  -\inf_{\mathbf c\in\mathcal C_\eta}\mathbf d^\top\mathbf x(t_q;\mathbf c).
+  \label{eq:plan-observation-ambiguity}
+\end{equation}
+求解时拟沿坐标轴与主运动方向开展多初值约束优化，分别从已拟合轨迹、弱约束方向正负扰动及满足速度上界的替代轨迹出发，并仅依据原可见观测对候选解执行重投影核验。有限次搜索所得跨度给出了帧间歧义的保守下界；对于存在整体尺度不定性的场景，则采用统一尺度对齐协议或聚焦尺度可比指标开展评估。
 
-拟在 DyCheck\cite{dycheck2022} 上比较完整观测、均匀抽帧与局部连续缺帧条件下的重建及点跟踪精度；结合 PointOdyssey\cite{pointodyssey2023}、Syn4D\cite{syn4d2026} 等具备参考轨迹的数据，评价三维运动误差及不确定性校准质量。在固定输入先验和控制节点预算的条件下，对比确定性连续运动优化、固定 GP 先验及学习式后验推断，进一步控制时间采样、遮挡与测量噪声，分析运动估计误差、候选解释的可区分程度和预测区间覆盖率。采用独立的序列与留出时刻进行评价，检验持续更新条件下的运动恢复稳定性。
+与此同时，拟利用局部线性化计算拟合轨迹附近的位置与速度估计不确定性。记 $C_{\mathbf c}$ 为加权拟合在适当正则化下获得的局部系数协方差近似，令 $G_x=\partial\mathbf x_m/\partial\mathbf c$、$G_v=\partial\dot{\mathbf x}_m/\partial\mathbf c$ 为查询时刻 $t_q$ 的雅可比矩阵，则位置与速度的局部协方差近似分别为 $G_x C_{\mathbf c}G_x^\top$ 与 $G_v C_{\mathbf c}G_v^\top$。在弱观测区间，拟将上述线性化区间与受控观测扰动下的重复拟合经验区间进行对照，以检验局部协方差是否存在低估风险。二者在物理意义上互补：方向跨度刻画不同可行轨迹解释之间的分离程度，局部协方差则反映选定估计附近的参数不确定性，后续将在评价中协同报告。
 
-\subsubsection{连续运动引导的对象时空一致性建模}
-\label{sec:plan-space}
+\noindent\textbf{（4）验证与输出。}
+验证拟分两阶段开展：首先在相同样条阶数、控制点数、观测输入与优化流程下，对照等间隔帧索引与实际时间戳两种拟合方式，在等帧数的均匀、非均匀及成簇采样条件下比较同一留出时刻的位置、速度误差及估计区间覆盖率；随后在实际时间坐标下，以相近参数预算对比固定节点、按运动复杂度配置与按观测支持配置三种样条策略。
 
-本项研究拟以概率连续运动场为基础，采用“轨迹特征编码—对象与部件记忆关联—运动一致性检验—归属引导的表征更新”的技术路线，研究连续运动与对象时空归属的双向约束机制。拟采用轨迹时序编码器、层次化对象记忆及交叉注意力网络，如图~\ref{fig:plan-route-object} 所示。
+数据评测拟以 PointOdyssey 与 Syn4D 为主，通过系统改变采样间隔、可见范围与噪声水平，联合报告相容轨迹跨度、留出轨迹误差与估计区间覆盖率，以同时刻画点估计精度与观测约束的唯一性，并在 DyCheck 序列上补充真实视频验证。最终恢复的几何图元、连续轨迹、速度及不确定性将作为研究内容二的共享输入。
 
+\Needspace{18\baselineskip}
+\subsubsection{几何与运动的联合表征及其可读出性}
+\label{sec:plan-joint-state}
+
+针对科学问题二，图~\ref{fig:plan-route-joint-state} 展示了将候选状态成分消融与直接读取历史观测的参照分支置于同一观测条件下的检验路线。其核心目的在于：在历史输入完全一致的前提下，定量考察连续时间状态究竟需要保留哪些几何与运动成分，方能同时满足观测区间内的三维读出与区间外的固定短期预测。
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{figures/chapters/ch03-plan/object-consistency-route/figure.pdf}
-  \caption{连续运动引导的对象时空一致性建模技术路线}
-  \label{fig:plan-route-object}
+  \includegraphics[width=\linewidth]{figures/chapters/ch03-plan/joint-state-route/figure.pdf}
+  \caption{联合状态构建与双任务检验路线}
+  \label{fig:plan-route-joint-state}
 \end{figure}
 
-\noindent\textbf{（1）运动感知的层次化对象表征}
+\noindent\textbf{（1）定义共同载体与候选状态。}
+拟在统一的世界坐标系、参考节点集和最新观测时刻 $t_k$ 下构建五组候选表征。视觉对照 $z_k^{\rm vis}$ 从同段历史中提取冻结的视觉特征，仅训练任务读出头；学习式潜在状态对照 $z_k^{\rm lat}$ 在相同历史输入上联合训练时序编码器及三维读出头、短期预测头，按时间聚合历史观测并限定状态容量，且两组均不显式输入恢复的三维速度或局部相对运动。在此基础上，设置三组递进式显式几何状态作为核心消融对照。记节点 $j$ 在 $t_k$ 时刻的几何属性为 $\mathbf g_j$、瞬时速度为 $\mathbf v_j$、局部相对运动描述符为 $\boldsymbol\ell_j$，则三组状态分别为：
+\begin{equation}
+  z_k^{\rm geo}=\{\mathbf g_j\}_j,\qquad
+  z_k^{\rm vel}=\{(\mathbf g_j,\mathbf v_j)\}_j,\qquad
+  z_k^{\rm loc}=\{(\mathbf g_j,\mathbf v_j,\boldsymbol\ell_j)\}_j .
+  \label{eq:plan-state-variants}
+\end{equation}
+其中，瞬时几何组 $z_k^{\rm geo}$ 的读出端仅接收 $t_k$ 时刻的几何快照，而不访问历史轨迹缓存；学习式潜在状态则可从历史观测中隐式学习运动线索。对于局部相对运动 $\boldsymbol\ell_j$，拟在节点 $j$ 的可信参考邻域 $\mathcal N_j$ 上对相对位置与相对速度进行加权聚合：
+\begin{equation}
+  \boldsymbol\ell_j=
+    \sum_{i\in\mathcal N_j}a_{ij}\,
+    \phi\bigl(\mathbf p_i(t_k)-\mathbf p_j(t_k),\,\mathbf v_i(t_k)-\mathbf v_j(t_k)\bigr),
+  \label{eq:plan-local-motion-descriptor}
+\end{equation}
+式中归一化非负权重 $a_{ij}$ 由空间距离与运动关联置信度共同确定；映射 $\phi$ 先采用固定的局部运动统计量作为可解释基线，再对比可学习编码带来的增益，并对孤立节点显式区分邻域缺失与零相对运动。三组显式几何状态共享同一批节点、基础几何估计及可用性标记，从而将实验差异聚焦于速度与局部运动成分的引入。
 
-将局部连续轨迹的位置、速度、不确定性、外观及可见性编码为轨迹 Tokens，通过带时间编码的 Transformer 提取跨时刻运动特征。建立对象级与部件级记忆 Tokens，分别维护持久身份和局部运动信息。当前轨迹特征通过交叉注意力读取候选历史部件特征，并由归属预测头输出部件软归属分布，进一步依据部件与对象的关联获得对象级归属。保留归属待定选项，避免弱观测区域被强制划入已有身份。对象身份一致不直接等同于刚体共动，运动信息的共享进一步受到局部部件及运动相容性的限制。
+\noindent\textbf{（2）对齐历史参照与双任务读出。}
+拟在同一查询接口下并行检验区间内三维读出与区间外短期预测。令 $q$ 为参考节点标识，$\Delta t=t-t_k$ 为查询时间偏移；读出函数 $D_{\rm read}(z_k,q,\Delta t)$ 与预测函数 $D_{\rm pred}(z_k,q,\tau)$ 分别输出三维位置或轨迹片段，预测时距取 $\tau\in(0,\tau_*]$。历史参照分支采用相同查询接口，直接读取截至 $t_k$ 的允许观测 $\mathcal D_{\le k}$，以此给出当前观测条件下的经验参照误差。
 
-\noindent\textbf{（2）概率运动检验与归属修正}
+各分支将保持一致的参考点集与遮挡可用性掩码：对具备三维真值的序列，区间读出评价留出时刻的三维位置误差，固定短期预测评价统一目标时刻的逐点位移误差与区间终点误差，并在具备参考速度的基准上补充速度监督。状态消融优先在同类解码器结构下通过替换输入通道完成，同时补充相近状态维度与参数预算下的对照实验，以剥离物理运动信息与模型容量规模的影响。
 
-对候选部件 $j$，利用其历史状态与其他可靠轨迹预测待检验片段在共同有效时刻的位置及协方差 $\widehat{\mathbf x}_{ij}(t),\widehat{\mathbf V}_{ij}(t)$。待检验观测不参与该候选运动的拟合；参考位置或局部对应由独立的锚定观测建立。以预测分布对留出观测的解释能力作为归属修正依据。以高斯近似为例，定义运动检验分数
+\noindent\textbf{（3）检验两项任务的经验充分性。}
+在独立测试序列上，拟分别计算候选状态 $z_k$ 的三维读出误差 $E_{\rm read}(z_k)$ 与固定短期预测误差 $E_{\rm pred}(z_k;\tau_*)$，并与直接读取同段历史的参照误差 $E_{\rm read}^{\rm hist}$、$E_{\rm pred}^{\rm hist}$ 进行配对比较。经验充分性的相对误差准则要求两项增量均不超过预设容差 $\varepsilon_{\rm read}$ 与 $\varepsilon_{\rm pred}$：
+\begin{equation}
+  E_{\rm read}(z_k)-E_{\rm read}^{\rm hist}\leq\varepsilon_{\rm read},
+  \qquad
+  E_{\rm pred}(z_k;\tau_*)-E_{\rm pred}^{\rm hist}\leq\varepsilon_{\rm pred}.
+  \label{eq:plan-state-sufficiency}
+\end{equation}
+评价时将同步报告绝对误差与相对参照的误差增量，以确保所选表征在相对增量达标的同时满足任务绝对精度要求；各项误差差值在单条序列内配对计算，再经序列级汇总与重采样估计置信区间。
+
+\noindent\textbf{（4）验证与输出。}
+拟先在具备稠密三维轨迹参考的序列上全面比较五组候选状态，再重点构造两类诊断子集：一是当前锚点位置相近但速度方向不同的片段，用以检验瞬时速度的区分作用；二是整体平移相近但局部形变不同的片段，用以检验局部相对运动在相近容量下的增益。依据验证集上的双任务充分性准则确定显式状态的分量构成、节点索引与可用性标记，并在后续流式更新与外推研究中保持统一接口。
+
+\Needspace{18\baselineskip}
+\subsubsection{流式观测下的递推更新与历史一致性}
+\label{sec:plan-streaming}
+
+针对科学问题三，图~\ref{fig:plan-route-streaming} 展示了新观测流式到达后的处理流程：模型首先形成当前时刻先验并与新增观测对齐，继而据此判别受影响的空间节点与历史时段，最后通过局部平滑将修订后的历史状态更新至共同表征。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/chapters/ch03-plan/streaming-update-route/figure.pdf}
+  \caption{递推更新与局部历史修正路线}
+  \label{fig:plan-route-streaming}
+\end{figure}
+
+\noindent\textbf{（1）对齐新证据与上一状态。}
+在每个更新时刻 $t_k$，拟首先将上一状态 $S_{k-1}$ 推进至 $t_k$ 生成当前先验，并同步维护各节点的预测位置、可见性状态、最近一次可靠观测时刻及不确定性摘要；随后结合共享坐标系、跨时刻双向对应一致性与邻域运动相容性，将新增观测 $\mathcal D_k$ 与既有节点对齐，计算可见性转换、匹配置信度、重投影残差与可用深度残差。在此基础上区分两类残差触发机制：对脱离遮挡后重新显露的节点，重点核验其与历史轨迹及邻域运动的一致性；对持续可见但在连续多帧中出现系统性偏差的区域，则判别运动先验是否发生失配。若关联置信度不足或仅出现孤立单帧跳变，则暂缓回溯，以避免外点或误匹配污染历史轨迹。
+
+\Needspace{7\baselineskip}
+设 $\mathbf y_{jk}$ 为节点 $j$ 在 $t_k$ 时刻获得的新增有效观测量，$h_k(\mathbf x^-_{jk})$ 为对应观测通道下的先验预测，$R_{jk}$ 为测量误差协方差尺度矩阵，$C^-_{jk}$ 为先验位置协方差近似。据此构造观测新息 $\boldsymbol\nu_{jk}$ 与归一化马氏偏差 $d_{jk}^2$：
 \begin{equation}
   \begin{aligned}
-  d_{ij}(t)&=\mathbf y_i(t)-\widehat{\mathbf x}_{ij}(t),\\
-  C_{ij}(t)&=\widehat{\mathbf V}_{ij}(t)+\mathbf V_i^{\mathrm{obs}}(t),\\
-  e_{ij}&=\frac{1}{|\Omega_i|}\sum_{t\in\Omega_i}
-      \left[d_{ij}^{\top}(t)C_{ij}^{-1}(t)d_{ij}(t)
-      +\log\det C_{ij}(t)\right],
+    \boldsymbol\nu_{jk} &= \mathbf y_{jk}-h_k(\mathbf x^-_{jk}), \qquad
+    M_{jk}=H_{jk} C^-_{jk}H_{jk}^\top+R_{jk},\\
+    d_{jk}^{\,2} &= \boldsymbol\nu_{jk}^\top M_{jk}^{-1}\boldsymbol\nu_{jk},
+    \qquad H_{jk}=\left.\frac{\partial h_k}{\partial\mathbf x}\right|_{\mathbf x^-_{jk}} .
   \end{aligned}
-  \label{eq:route-object-probabilistic-motion-score}
+  \label{eq:plan-update-innovation}
 \end{equation}
-其中，$\Omega_i$ 为可比较的有效观测时刻，$\mathbf V_i^{\mathrm{obs}}$ 为测量协方差，$C_{ij}$ 为在误差近似独立条件下的残差协方差。采用可学习的重评分模块融合初始归属得分与运动检验结果，对候选身份进行修正。当有效证据不足时，不使用空集合或弱观测残差进行强制判别，并保留待定归属。
+当缺失深度观测时，上式退化为有效二维图像分量上的计算；若图像与深度误差的相关性未知，则采取分通道独立检验并在验证集上统一标定判别门限。为区分真实动力学失配与跨帧误匹配，判别流程先依托可见性转换与双向对应一致性核验身份归属，再结合连续多帧新息的一致性决定是否触发历史修正：刚脱离遮挡但尚未确立可靠历史关联的区域仅更新当前状态，持续可见区域则在连续帧出现一致残差偏离时启动运动修正。
 
-\noindent\textbf{（3）归属引导的运动更新与对象记忆维护}
-
-利用修正后的部件软归属 $q_{ij}$ 构建局部运动共享约束，将相容轨迹用于更新部件局部运动场。不同部件即使属于同一对象，也不强制使用相同的运动模型。设 $\ell_{ij}^{\mathrm{loc}}$ 为轨迹 $i$ 与候选部件 $j$ 的局部运动一致性误差，则可构建
+\noindent\textbf{（2）决定回溯的空间范围与时间范围。}
+确立可信关联后，拟从获得直接新证据的节点出发，沿空间相邻且运动相容的图边有限跳扩展，并核验扩展节点是否具备新增观测约束，从而确定受影响节点集 $\mathcal J_k$。时间回溯区间 $I_{jk}$ 相应覆盖再观测前的缺失段，或自残差持续偏离时刻起覆盖失配段；进而由样条基函数的支撑区间 $\mathcal K_{j\ell}$ 界定可参与更新的系数活动集：
 \begin{equation}
-  \mathcal L_{\mathrm{loc}}=
-  \sum_{i,j}q_{ij}g_{ij}\ell_{ij}^{\mathrm{loc}},
-  \label{eq:route-object-local-sharing}
+  \mathcal A_k=
+  \bigl\{(j,\ell): j\in\mathcal J_k,\;
+        \mathcal K_{j\ell}\cap I_{jk}\ne\varnothing\bigr\}.
+  \label{eq:plan-update-active-set}
 \end{equation}
-其中，$g_{ij}$ 由局部几何、运动相容性及观测可靠性决定。经运动更新后，进一步利用新的运动证据修正归属，形成运动估计与空间归属的交互更新。利用门控记忆更新网络融合历史 Tokens 与新确认的轨迹和几何信息，维护对象身份、局部运动以及首次显露的已有表面；不确定关联保留局部状态，待后续证据确认。
+为防止样条基函数支撑重叠导致修正向稳定区渗漏，拟优先冻结支撑跨越可靠历史锚点且缺乏新增证据的系数，并在修订窗口边界施加位置与速度接续约束；当再观测间隔超出维护的历史窗口上限时，仅更新当前状态而不作跨窗回溯。通过将机制判定的活动集与受影响参考区域对照，可进一步评估时空范围判定的查全与过修情况。
 
+\noindent\textbf{（3）执行局部平滑并向外推交接。}
+在确定的时空活动集 $\mathcal A_k$ 内，拟通过联合优化新增观测残差、历史锚点保持项与窗口接续约束项完成局部平滑修订。在冻结非活动集合参数 $\mathbf c_{\mathcal A_k^c}=\mathbf c^-_{\mathcal A_k^c}$ 的前提下，待更新的轨迹参数 $\mathbf c_k$ 满足：
+\begin{equation}
+  \mathbf c_k=\arg\min_{\mathbf c:\ \mathbf c_{\mathcal A_k^c}=\mathbf c^-_{\mathcal A_k^c}}
+  \bigl[L_{\rm new}(\mathbf c)+\lambda L_{\rm hist}(\mathbf c,\mathbf c^-)
+        +\mu L_{\rm seam}(\mathbf c,\mathbf c^-)\bigr],
+  \label{eq:plan-local-smoothing}
+\end{equation}
+其中 $\mathbf c^-$ 为新观测到达前的先验参数估计，三项分别对应新增观测拟合、历史先验保持及窗口边界连续性约束，且已吸收的历史观测不再重复计权。具体而言，$L_{\rm new}$ 沿用式~\eqref{eq:plan-recovery-objective} 的稳健残差形式，仅在当次新增有效测量上求和；记 $\mathcal B_k^{\rm edge}$ 为活动修订范围与冻结历史交接的节点时刻边界集合，历史保持项与边界接续项分别构造为：
+\begin{equation}
+  \begin{aligned}
+    L_{\rm hist} &=
+      \|Q_k^{1/2}(\mathbf c_{\mathcal A_k}-\mathbf c^-_{\mathcal A_k})\|_2^2,\\
+    L_{\rm seam} &=\sum_{(j,t_b)\in\mathcal B_k^{\rm edge}}
+      \left(\|\mathbf p_j(t_b)-\mathbf p_j^-(t_b)\|_2^2
+      +\beta\|\mathbf v_j(t_b)-\mathbf v_j^-(t_b)\|_2^2\right).
+  \end{aligned}
+  \label{eq:plan-update-penalties}
+\end{equation}
+式中，分块权重矩阵 $Q_k$ 由历史观测可靠性确定，使已有强历史约束的方向保持稳定、遮挡期高不确定性的方向获得充分修订；尺度系数 $\beta$ 用于统一速度与位置误差的量纲。优化拟从 $\mathbf c^-$ 出发采用迭代重加权局部最小二乘求解，并在收敛后复核新观测残差与边界连续性：若修订仅改善单帧拟合却导致已验证历史锚点误差明显升高，则自适应收窄窗口或暂缓历史更新。最终同步更新几何、轨迹及不确定性，保留版本与时间索引以便开展一致性检验，并将更新后的最新状态 $S_k(t_k)$ 交接至外推模块。
 
-模型以有标注的身份关联、留出轨迹恢复及局部运动一致性为训练监督，依据数据可用标注计算对应损失；部件级监督不足时，使用对象级标注与受控数据开展分层训练与验证。输出包含对象与部件归属 $\mathcal Z_k(t)$、修正后的运动及几何、持久对象记忆及归属不确定性。
+\noindent\textbf{（4）验证与输出。}
+拟在同一观测序列与相同更新前状态上，对比仅更新当前时刻（不回溯）、全窗重估与所提局部平滑修正三种策略。评价时依据独立轨迹与可见性真值，对所有对比方法采用统一固定的受影响集合 $\mathcal I$ 与稳定对照集合 $\mathcal S$，分别计算受影响区的误差改善 $G_{\rm impact}$ 与稳定区的历史估计偏移 $D_{\rm stable}$：
+\begin{equation}
+  \begin{aligned}
+    G_{\rm impact}&=\frac{1}{|\mathcal I|}\sum_{(j,t)\in\mathcal I}
+      \bigl(\|\mathbf x^-_{jt}-\mathbf x^\ast_{jt}\|_2-\|\mathbf x^+_{jt}-\mathbf x^\ast_{jt}\|_2\bigr),\\
+    D_{\rm stable}&=\frac{1}{|\mathcal S|}\sum_{(j,t)\in\mathcal S}
+      \|\mathbf x^+_{jt}-\mathbf x^-_{jt}\|_2 .
+  \end{aligned}
+  \label{eq:plan-history-update-metrics}
+\end{equation}
+式中 $\mathbf x^-_{jt}$、$\mathbf x^+_{jt}$ 分别为同一节点在同一历史时刻更新前后的位置估计；在稳定区具备参考真值时，进一步核查估计偏移是否引起精度退化。实验拟系统改变遮挡时长、遮挡边界及持续可见区的运动模式变化，刻画误差改善、稳定区偏移与计算开销随回溯窗口的权衡曲线，检验多轮连续更新下的累积漂移，并配对比较以更新前后最新状态作为外推起点时的预测精度增益。
 
-\noindent\textbf{（4）实验与科学问题检验}
+\Needspace{18\baselineskip}
+\subsubsection{观测区间外的连续时间外推与不确定性演化}
+\label{sec:plan-extrapolation}
 
-拟利用 TAP-Vid-DAVIS\cite{tapvid2022} 评价跨遮挡二维对应，结合具备三维轨迹和实例参考的 PointOdyssey\cite{pointodyssey2023} 等数据评价身份误合并、轨迹恢复与归属稳定性。分别比较仅采用外观和几何关联、引入运动检验、进一步引入归属引导运动更新的设置，并控制遮挡时长、相对运动差异与共动时段，分析连续运动支持对象归属判别的有效条件。部件级身份评价采用具有相应粒度参考的片段或受控合成数据。
-
-\subsubsection{结构约束关系变化下的动态场景表征维护}
-\label{sec:plan-topology}
-
-本项研究拟采用“时序关系特征编码—分类型约束假设检验—局部约束重配置—有效历史延续”的技术路线，将学习式关系推断与显式几何运动约束相结合，形成可随新观测更新的结构关系表征，如图~\ref{fig:plan-route-structure} 所示。
+针对科学问题四，图~\ref{fig:plan-route-extrapolation} 展示了无新增观测条件下，从更新后的共同状态出发完成连续演化推演、解耦误差来源并校准可靠预测时域的技术流程。
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{figures/chapters/ch03-plan/topology-change-route/figure.pdf}
-  \caption{结构约束关系变化下的动态场景表征维护技术路线}
-  \label{fig:plan-route-structure}
+  \includegraphics[width=\linewidth]{figures/chapters/ch03-plan/finite-horizon-route/figure.pdf}
+  \caption{无新增观测条件下的连续时间外推与时域评估路线}
+  \label{fig:plan-route-extrapolation}
 \end{figure}
 
-\noindent\textbf{（1）时序结构关系推断}
-
-以对象与部件为图节点，根据局部空间邻近、历史约束及相对运动建立候选关系边。节点编码器读取几何、连续运动及其不确定性和对象特征，边编码器提取相对位姿、相对速度、局部几何边界及可见性等证据。利用时序图网络聚合跨时刻节点和边特征，预测候选约束类型、相关约束参数及其支持程度。初期重点考虑固定连接、受限装配运动与无持续连接等可验证的关系类型，区分临时接触、观测共动与持续结构约束；对证据不足的关系保留待定状态。
-
-\noindent\textbf{（2）约束假设检验与动态重配置}
-
-针对候选关系 $e_{ij}$，比较保持原有约束和改变约束类型或作用范围等假设。结合历史关系的转移倾向、网络推断得分、独立观测窗口的拟合误差和模型复杂度代价，形成关系评分：
+\noindent\textbf{（1）从更新后的状态建立连续演化。}
+拟以最新观测时刻 $t_k$ 更新后的共同状态为初始输入，读取节点位置、速度、局部相对运动及估计不确定性。除作为可解释基线的常速度模型外，构建融合邻域相对位置与相对速度信息的连续动力学演化模型。对于节点 $j$，令 $\tau$ 为自预测起点 $t_k$ 起算的未来时间偏移，连续演化方程写为：
 \begin{equation}
-  s_{ij}^{(r)}=
-  h_{\phi,ij}^{(r)}
-  +\log\pi_{ij}^{(r)}
-  -\lambda_{\mathrm{fit}}E_{ij}^{(r)}
-  -\lambda_{\mathrm{cmp}}C_{ij}^{(r)},
-  \label{eq:route-structure-hypothesis-score}
+  \begin{aligned}
+    \dot{\mathbf p}_j(\tau)&=\mathbf v_j(\tau),\qquad
+    \dot{\mathbf v}_j(\tau)=a_\theta\bigl(\mathbf p_j(\tau),\mathbf v_j(\tau),\boldsymbol\ell_j(\tau)\bigr),\\
+    \bigl(\mathbf p_j(0),\mathbf v_j(0)\bigr)&=
+    \bigl(\widehat{\mathbf p}_j(t_k),\widehat{\mathbf v}_j(t_k)\bigr),
+  \end{aligned}
+  \label{eq:plan-continuous-extrapolation}
 \end{equation}
-其中，$h_{\phi,ij}^{(r)}$ 为学习式关系得分，$\pi_{ij}^{(r)}$ 为由历史状态得到的关系转移先验，$E_{ij}^{(r)}$ 为对应关系假设的观测误差，$C_{ij}^{(r)}$ 为模型复杂度代价。上述评分作为可学习的判别量，不在未验证条件独立性的情况下将其解释为严格的贝叶斯后验。采用归一化及独立数据校准获得关系支持分布。观测可区分程度不足时暂缓关系确认。
+其中局部运动描述符 $\boldsymbol\ell_j(\tau)$ 沿用式~\eqref{eq:plan-local-motion-descriptor} 的有限邻域聚合形式，邻居拓扑在预测起点依可靠对应建立，推演中的相对位置与相对速度由当前预测状态实时更新；常速度基线对应退化情形 $a_\theta\equiv\mathbf 0$。演化模型拟通过共享参数的轻量网络将节点速度与邻域聚合量映射为加速度残差，在缺乏可用邻域时自然退化为单节点动力学对照，并由预测位移同步驱动关联几何图元。
 
-根据有效关系及其类型参数构建局部运动与几何约束：
+在演化网络训练上，设 $\mathcal T_f$ 为训练阶段监督的未来时距集合，$\Omega_\tau$ 为时距 $\tau$ 上具备有效参考的节点子集，$w_\tau$ 为预设时间权重，多时长位移监督损失定义为：
 \begin{equation}
-  \mathcal L_{\mathrm{rel}}=
-  \sum_{(i,j)\in\mathcal E_{\mathrm{cand}}}
-  \int_{\mathcal T_k}
-  \sum_{r\in\mathcal Q}
-  w_{ij}^{(r)}(t)\ell_{ij}^{(r)}(t)\,\mathrm dt,
-  \label{eq:route-structure-typed-constraints}
+  L_{\rm dyn}=\sum_{\tau\in\mathcal T_f}
+     \frac{w_\tau}{|\Omega_\tau|}
+     \sum_{j\in\Omega_\tau}\rho\bigl(\|\widehat{\mathbf p}_j(\tau)-\mathbf p_j^\ast(\tau)\|_2\bigr).
+  \label{eq:plan-dynamics-loss}
 \end{equation}
-其中，$\mathcal Q$ 为候选关系类型集合，$w_{ij}^{(r)}$ 表示关系支持及有效范围所确定的约束权重，$\ell_{ij}^{(r)}$ 表示相应类型允许的相对运动或几何条件。对于无持续连接的关系，不施加持续连接约束。关系变化后，局部调整或解除失效约束，并通过观测、有效结构约束和稳定区域保持项联合更新相关区域的几何与运动。
+推演阶段由连续动力学模型按实际时间数值积分至任意目标查询时刻，保持统一的求解容差与最大积分步长，并沿用起点的观测可用性标记。
 
-\noindent\textbf{（3）关系有效时段与历史表征维护}
-
-记录关系类型、约束参数、有效性和有效时间范围。变化发生前的历史运动与几何按照当时有效的关系组织；变化后的运动按照新约束更新，不将新关系无条件施加于全部历史。稳定区域继承已有表征；必要时根据新增证据修正历史估计。对于材料连续性改变形成的新生表面，在具备相应几何或边界证据的条件下建立局部表面表征及其存在记录，并与已有表面因遮挡解除而首次显露的情形区分。
-
-模型训练以可获得的关系状态标注、局部几何与运动一致性以及历史保持为监督，使用具有已知约束类型和变化时刻的受控数据辅助学习和验证关系推断网络，避免仅凭拟合误差将所有关系解释为无约束。最终输出当前结构关系 $\mathcal E_k(t)$、关系有效历史及更新后的连续动态场景表征。
-
-\noindent\textbf{（4）实验与科学问题检验}
-
-拟首先在装配、连接解除等结构变化明确的受控序列中，评估关系类型识别准确率和变化时刻误差，再结合 IMPACT\cite{impact2026}、REASSEMBLE\cite{reassemble2025} 等真实交互记录开展验证。在相同观测和历史状态下，比较沿用旧约束、仅学习式关系预测、结合显式假设检验的局部更新及整体重置，分别报告变化区域的轨迹与几何误差、稳定区域更新前后的历史轨迹偏移。通过控制相对运动、可见性及变化持续时间，分析结构关系变化能够被可靠判别的条件；材料断裂等场景视参考数据逐步扩展验证。
-
-\subsubsection{基于连续动态表征的动作后果预测}
-\label{sec:plan-response}
-
-本项研究拟采用“预测性世界状态编码—动作空间对齐—分类型关系传播—连续时间动力学演化—几何与运动解码”的技术路线，在前三项研究形成的动态表征基础上学习动作条件下的状态演化规律。与直接回归整段轨迹参数的方法相比，拟将起点运动状态与有效关系直接纳入演化过程。技术路线如图~\ref{fig:plan-route-prediction} 所示。
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figures/chapters/ch03-plan/action-response-route/figure.pdf}
-  \caption{基于连续动态表征的动作后果预测技术路线}
-  \label{fig:plan-route-prediction}
-\end{figure}
-
-\noindent\textbf{（1）预测性世界状态与动作编码}
-
-以预测起点的连续运动支撑节点为演化单元，组织其位置、速度、几何特征、对象与部件归属、运动不确定性及有效结构关系。采用历史时序 Transformer 编码截至预测起点的观测和已执行动作，学习与动作响应相关的潜在状态；该状态用于补充视觉观测未能充分提供的动力学信息，不将潜在状态直接解释为已唯一辨识的物理参数。
-
-以带时间戳的末端位姿、夹爪状态或机器人表面三维点流等描述给定动作\cite{ref06}。通过动作编码器将动作映射至与场景节点一致的空间坐标系，并建立动作与潜在受影响区域的局部联系。预测阶段不得读取预测起点之后的真实场景观测。
-
-\noindent\textbf{（2）关系感知的连续时间演化网络}
-
-采用分类型图消息传递网络学习部件间的响应传播。设节点状态为 $\mathbf s_i=(\mathbf x_i,\mathbf v_i,\mathbf r_i)$，其中 $\mathbf r_i$ 为历史编码得到的潜在响应特征，初期在单次短时预测内将其作为固定条件；对于结构关系类型 $r$，使用对应的消息函数 $\psi_r$：
+\noindent\textbf{（2）区分起点误差、模型差异与推演不一致。}
+为系统剖析外推误差的来源，拟通过受控对照依次解耦初态估计误差、演化模型偏差与推演路径一致性。首先固定演化模型，分别对起点位置 $\delta\mathbf p_0$、起点速度 $\delta\mathbf v_0$ 施加以验证阶段估计误差为尺度的单独及联合扰动；以常速度模型为例，初态偏差随预测时距呈线性累积：
 \begin{equation}
-  \mathbf m_i(t)=
-  \sum_{j\in\mathcal N(i)}\sum_{r\in\mathcal Q_{\mathrm{eff}}}
-    w_{ij}^{(r)}\psi_r(\mathbf s_i(t),\mathbf s_j(t),\mathbf e_{ij})
-  +\mathbf m_i^{\mathrm{contact}}(t).
-  \label{eq:route-response-typed-message}
+  \delta\mathbf p_{\rm cv}(\tau)=\delta\mathbf p_0+\tau\,\delta\mathbf v_0 .
+  \label{eq:plan-cv-error-propagation}
 \end{equation}
-其中，$w_{ij}^{(r)}$ 来自第三项研究的有效关系估计，$\mathbf e_{ij}$ 为相应关系参数；$\mathbf m_i^{\mathrm{contact}}$ 为依据当前预测几何和给定动作建立的局部接触消息，用于区分临时接触与持续结构约束。无有效结构连接时，不施加相应的持续结构消息。以图消息、动作特征和潜在响应状态预测运动状态变化率：
+在局部耦合演化模型中，进一步考察相同初态扰动在不同邻域结构与运动机制下的放大特性，再固定起点状态对比常速度与局部演化模型的轨迹差异，并在具备独立位置与速度真值的基准上增设参考初态诊断对照，以检验模型差异在不同起点精度下的一致性。其次，检验推进算子 $P_\tau$ 的时间复合一致性：将总预测时距拆分为 $a$ 与 $b$ 两段，在分段节点完整传递位置、速度与必要局部运动状态，计算一次长步推演与分段短步推演在目标时刻的位置偏差：
 \begin{equation}
-  \frac{\mathrm d\mathbf x_i}{\mathrm dt}=\mathbf v_i,\qquad
-  \frac{\mathrm d\mathbf v_i}{\mathrm dt}
-  =f_\theta(\mathbf s_i,\mathbf m_i,\mathbf a_i(t)).
-  \label{eq:route-response-dynamics}
+  D_{\rm step}(a,b)=
+    \left\|\Pi_{\mathbf p} P_{a+b}(X_0)
+           -\Pi_{\mathbf p}P_b\bigl(P_a(X_0)\bigr)\right\|_2 ,
+  \label{eq:plan-rollout-consistency}
 \end{equation}
-以第一项研究提供的位置和速度初始化状态，拟采用固定步长的可微四阶 Runge--Kutta 积分，每次计算变化率时按当前预测状态重算图消息，并通过减半步长检查积分误差。初期沿用预测起点的持续结构关系，临时接触依据预测几何更新；动作诱发的持续结构变化需另行验证。通过对积分状态插值查询任意预测时刻，并利用局部运动映射更新场景几何。物理约束满足程度通过对应的监督与评价检验。
+其中 $\Pi_{\mathbf p}$ 提取节点三维位置，$X_0$ 为完整起点状态。对于自治连续动力学系统，可通过步长细化确认该差异是否仅源于数值离散误差；对于直接按时距映射的近似推演，则利用该指标诊断路径依赖性，并结合真实未来轨迹同步评价直接推演与分段推演的绝对精度。
 
+\noindent\textbf{（3）传播与校准预测不确定性。}
+在预测不确定性建模上，拟联合传播初态不确定性与演化过程残差：一方面依据估计初态协方差或保留空间及位置-速度相关性的经验误差样本采样初始状态，另一方面从训练序列统计的时间窗口残差中抽样过程扰动，分别执行仅含初态扰动与联合扰动的多次随机推演，在各目标时距 $\tau$ 上构造原始经验分位数区间 $[L^0_n(\tau),U^0_n(\tau)]$。
 
-\noindent\textbf{（3）训练监督与表征协同完善}
+\Needspace{5\baselineskip}
+借鉴共形分位数回归的校准思路，拟在独立校准序列上对每个时距的标量位置分量计算参考值 $y_n^\ast(\tau)$ 相对于原始区间的非负越界分数：
+\begin{equation}
+  s_n(\tau)=\max\{L^0_n(\tau)-y_n^\ast(\tau),\,
+                   y_n^\ast(\tau)-U^0_n(\tau),\,0\}.
+  \label{eq:plan-forecast-calibration-score}
+\end{equation}
+在每个时距上按序列等权汇总，以 $s_n(\tau)$ 的目标覆盖水平经验分位数向两侧扩张原始区间，得到校准区间 $[L_n(\tau),U_n(\tau)]$。随后在独立测试集上统计经验覆盖率 $\widehat C(\tau)$ 与平均区间宽度 $\widehat W(\tau)$，其中 $w_n(\tau)$ 为使各有效序列等权且和为 1 的样本权重：
+\begin{equation}
+  \begin{aligned}
+    \widehat C(\tau)&=\sum_{n=1}^{N_\tau}w_n(\tau)
+       \mathbb I\{L_n(\tau)\leq y_n^\ast(\tau)\leq U_n(\tau)\},\\
+    \widehat W(\tau)&=\sum_{n=1}^{N_\tau}w_n(\tau)
+       \bigl[U_n(\tau)-L_n(\tau)\bigr].
+  \end{aligned}
+  \label{eq:plan-forecast-interval-metrics}
+\end{equation}
+实验中拟对比仅传播初态误差、联合传播但不校准与联合传播并校准三种方案在相近覆盖率下的区间宽度。鉴于同一视频序列内的节点与时刻存在时空相关性，拟在序列级独立测试集上以分时距边际经验覆盖率与区间宽度作为核心校准指标，并按运动类别分组报告有效序列数与覆盖表现。
 
-利用公开动态序列预训练时序编码器，以留出时刻的运动与几何恢复学习历史表征；在具有动作记录的交互序列上训练动作条件演化模型，采用多步轨迹、可见区域投影、深度和适用的结构一致性监督。对自动估计的参考轨迹按其可靠性进行监督，不将其视作无误差真值。训练阶段利用后续观测约束预测模型及可训练的表征模块，推理阶段在真实新观测到达后修正世界状态并重新发起预测。
+\noindent\textbf{（4）验证与输出。}
+外推验证拟兼顾表~\ref{tab:data-sources} 中的两类轨迹来源。一方面，在 PointOdyssey 与 Syn4D 动作捕捉或动画驱动序列上，分别考察平稳运动、转向及局部非刚性形变片段的外推误差与区间覆盖；另一方面，依托受控重力抛体算例与 Kubric MOVi-B 刚体仿真开展物理动力学检验，并以近匀速片段作为对照。其中，受控抛体算例在给定重力加速度 $\mathbf g$、无空气阻力且无接触的条件下生成解析参考 $\mathbf p^\ast(\tau)=\mathbf p_0+\mathbf v_0\tau+\tfrac12\mathbf g\tau^2$，结合已知重力与参考初态诊断对照，定量分离常速度外推忽略重力加速产生的 $\tfrac12\mathbf g\tau^2$ 理论偏差；在 MOVi-B 仿真中，则以物体逐帧世界坐标及表面点换算轨迹作为参考，依据碰撞事件将测试片段划分为“首次接触前”“跨越首次接触”与“接触后”三组，重点考察接触发生前后外推性能的退化规律。
 
-\noindent\textbf{（4）实验与科学问题检验}
+在方法对比上，拟在相同起点状态、训练数据、监督时刻与相近参数预算下，对照连续演化模型与采用同类邻域编码的固定步长预测器：后者按固定间隔递推位置与速度并对网格外时刻作线性插值，连续模型则直接积分至任意目标时刻，从而在同一参考时刻集合上比较二者在网格内外的精度与计算开销。同时保留静止、常速度与常加速度基线并执行统一区间校准，并在相同演化模型下对比历史更新前后的外推精度。
 
-拟在 DROID\cite{droid2024}、PointWorld-DROID\cite{ref06} 及 PhysTwin\cite{phystwin2025} 等数据上开展分阶段验证。以 PointWorld 式直接三维点流预测和整段轨迹参数回归为对照，在统一的数据划分、动作接口和预测时域下评价三维轨迹及几何误差；有约束参考时，另行报告约束违反率。分别消融连续运动、对象组织、结构约束及历史编码；在固定模型和动作条件下扰动初始位置、速度、归属及结构关系，分析误差随预测时间变化及在部件之间的传递。
-
-在结构关系固定且演化函数满足局部 Lipschitz 条件的预测区间内，拟利用动态系统敏感性分析研究连续状态扰动所致的预测偏差界限。对于归属错配及结构关系误设等离散变化，另行分析其对关系传播路径与受影响区域的作用，不将两类误差直接等同。由此检验前三项研究形成的连续动态表征对动作条件演化预测的实际支持作用。
+对预设时距网格 $\tau_1<\cdots<\tau_m$，记 $E_i$ 为时距 $\tau_i$ 的轨迹误差，$C_{\min}$ 和 $W_{\max}(\tau_i)$ 分别为最低覆盖率与最大允许区间宽度，则可靠预测时域 $h_{\rm rel}$ 定义为从最短时距起连续满足三项约束的最大已测时距：
+\begin{equation}
+  h_{\rm rel}=\max\bigl\{\tau_j:\;
+    E_i\leq\varepsilon_p,\;
+    \widehat C(\tau_i)\geq C_{\min},\
+    \widehat W(\tau_i)\leq W_{\max}(\tau_i)
+    \quad \text{对所有 }i\leq j\bigr\}.
+  \label{eq:plan-reliable-horizon}
+\end{equation}
+主结果统一采用在整组时距均具备参考的同一批起点并报告各时距有效样本量；若所有已测时距均达标则可靠时域至少覆盖最大已测时长，若最短时距仍不达标则判定当前条件下尚无可靠外推时域。进一步地，拟结合起点已知观测条件估计参考时域，当查询时距超出参考时域或预测区间宽度超限时触发补充观测提示，并在独立测试序列上以位置误差超限为参考事件，与提示频率相近的固定时距规则对比漏报率与误报率。
 
 \npuTemplateHeading{2.研究计划可行性，研究条件落实情况，可能存在的问题及解决办法（可续页）}
 \subsection{研究计划可行性分析}
 
-本课题以已有动态场景建模和动作条件表征学习为基础，分阶段推进连续时间表征、空间结构、结构关系变化和动作响应四项研究。四项研究围绕同一连续动态场景表征展开，分别形成运动与几何恢复、对象空间组织、关系更新及动作条件预测的方法，并通过明确的输入、输出和评价目标保持研究边界清晰。
+\textbf{已有重建与内插结果。}CoFuse4D 已在 DyCheck 七个序列上与 MoSca 等重建方法对比新视角合成、关键点迁移和度量深度，并在采样步长 2 和 4 下完成留出时刻对比和时序高斯过程消融（表~\ref{tab:cofuse4d-dycheck}、表~\ref{tab:cofuse4d-temporal}）。这些结果为按观测支持配置时间自由度提供了实验基线。
 
-\textbf{理论与方法依据。}连续时间运动、跨时空关联、动态表面建模和动作条件演化均已有可借鉴的理论与方法。现有时序视觉、三维表示和状态空间建模方法，为各阶段的表征构建、状态更新及未来演化预测提供了方法基础。研究将依据各项任务的观测条件和目标选择相应的表示与评价方式，逐项实现，并通过基线比较、控制变量和模块消融检验关键机制；在单项方法具备稳定结果后，再研究模块间的信息传递及联合效果。
+\textbf{刚体仿真留出外推预实验。}在 MOVi-B 的 12 段验证序列中，以第 12 帧为起点、后 12 帧作为留出评测段，选取起点及此前两帧均可见的 67 个物体开展预实验。以这三帧的仿真质心位置作为输入，常速度基线在未来第 1、3、6、12 帧的序列等权平均三维位置误差依次为 0.053、0.224、0.512 与 1.177（仿真世界坐标单位）；外推至 1 秒时，静止与常加速度基线的误差分别为 2.037 和 4.754。该预实验基于仿真参考位置跑通了分时距外推基线验证流程，后续将进一步接入视频估计初态开展端到端外推检验。
 
-\textbf{前期工作积累。}CoFuse4D 已建立由共享控制图融合稠密轨迹与度量深度的连续时间重建流程，并在 DyCheck 上完成新视角、跨时刻对应、度量深度及时间降采样对比，为本课题分析观测可靠性和采样间隔对运动恢复的影响提供了实验基础。PS-VLA 建立了动作条件状态转移、观测更新与执行反馈相结合的建模流程，为持续维护预测状态提供研究基础。对象空间归属的持续维护、结构约束关系变化后的表征更新，以及这些信息对动作预测的作用，将在本课题中进一步研究和验证。
-
-\textbf{实施与验证路径。}四项研究先依托已有表示和公开数据独立验证，再通过共同表征接口逐步衔接。实验从观测与参考较明确的条件起步，逐步增加场景变化和交互因素；在评价某一环节时，固定其他模块或采用简化设置，以区分各组成部分的作用。对于相互衔接的环节，再开展逐步增加模块的对比实验，检查表征传递、预测效果和误差变化。该安排使各项研究均可形成独立阶段成果，并为后续联合验证提供基础。
+\textbf{分项检验与联合验证。}联合表征和局部历史修正可先在固定初态与受控遮挡条件下独立检验，外推模块可先借助仿真参考初态验证误差传播规律；集成后，将从同一批预测起点配对比较历史修正前后的状态误差及可靠时域，系统验证各模块协同工作的有效性。
 
 \subsection{研究条件落实情况}
 
-本课题依托陕西省信息获取与处理重点实验室开展，现有计算平台、软件基础、机器人设备及公开数据可支撑算法开发与比较实验；如研究进展和条件允许，机器人设备也可用于补充验证。研究以公开数据上的离线建模、模型训练和数据集评价为主，具体实机验证形式不在开题阶段预先限定。
+\textbf{计算与软件条件。}\ifnpuanonymous 本课题依托所在学院重点实验室开展\else 本课题依托陕西省信息获取与处理重点实验室开展\fi。实验室配有 16 张 \mbox{NVIDIA RTX PRO 6000D} GPU，具备充足的训练与渲染算力；课题组已积累三维动态重建、点跟踪及几何评测代码库，可直接复用其中的数据预处理与评价模块。
 
-\textbf{计算与软件条件：}实验室配备 16 张 \mbox{NVIDIA RTX PRO 6000D} GPU，单卡显存 84\,GB，可支持动态数据处理、模型训练及并行对比实验。已有数据处理、三维建模和评测工具可用于建立实验流程；研究中将按模型规模安排资源，并记录软件依赖、数据划分和主要实验设置，以支持结果复核。
-
-\textbf{机器人实验条件：}实验室现有机器人设备，可在研究进展和条件允许时为补充验证提供条件。开题阶段不预先限定具体操作对象、动作形式或实验协议；如开展相关验证，将根据方法成熟度和可获得数据逐步确定，并记录必要实验条件以支持结果比较。
-
-\textbf{数据与验证条件：}现有公开数据涵盖动态场景、多视角观测、轨迹标注及机器人交互等类型，主要数据规模、观测和标注见表~\ref{tab:data-sources}。各项研究可依据可用数据开展相应的模型训练、定量比较和机制分析；如条件允许，再结合机器人设备开展补充验证。
+\textbf{数据与验证条件。}本课题全部实验均依托公开可获取的数据基准与可复现的受控解析算例开展离线评价，各类数据源的可用观测量、真值参考及对应验证用途汇总于表~\ref{tab:data-sources}。上述数据集涵盖真实动态拍摄、动作捕捉驱动合成序列、多视角动画序列以及含碰撞记录的刚体物理仿真，能够分别支撑观测区间内几何与运动恢复、再观测历史更新以及不同动力学机制下的外推时域验证。
 
 \begin{table}[H]
   \centering
-  \caption{公开数据源及主要数据属性}
+  \caption{候选公开数据与受控序列的参考及验证用途}
   \label{tab:data-sources}
-  {
-  \renewcommand{\arraystretch}{1.12}
-  \setlength{\tabcolsep}{2.2pt}
-  \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}m{#1}}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}m{38mm}>{\raggedright\arraybackslash}m{18mm}>{\raggedright\arraybackslash}m{39mm}X@{}}
+  {\small
+  \renewcommand{\arraystretch}{1.16}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{28mm}>{\raggedright\arraybackslash}p{48mm}>{\raggedright\arraybackslash}X@{}}
     \hline
-    \textbf{数据集} & \textbf{类型} & \textbf{数据规模} & \textbf{主要观测与标注} \\
+    \textbf{数据集} & \textbf{可用观测和参考} & \textbf{主要验证用途} \\
     \hline
-    \textbf{DyCheck iPhone}\cite{dycheck2022} & 真实 & 14 段；28 GB & 单目 RGB、相机、深度与关键点 \\
-    \textbf{PointOdyssey}\cite{pointodyssey2023} & 合成 & 159 段；2,000 帧/段 & RGB-D、实例与 2D/3D 轨迹 \\
-    \textbf{Nerfies}\cite{nerfies2021,hypernerf2021} & 真实 & 7 段 & 动态多视角视频 \\
-    \textbf{Syn4D}\cite{syn4d2026} & 合成 & 4,700 段；140 万帧 & 多视角 RGB、深度与稠密轨迹 \\
-    \textbf{Deform360}\cite{deform3602026} & 真实 & 198 对象；1,980 段；215.7 h & 多视角视频、触觉、3D 粒子轨迹 \\
-    \textbf{DROID}\cite{droid2024} & 真实 & 7.6 万示范；350 h & 多视角视频、动作记录 \\
-    \textbf{PointWorld-DROID}\cite{ref06} & 派生 & 多 TB & 三维点流与有效性标记 \\
-    \textbf{PhysTwin}\cite{phystwin2025} & 真实 & 22 场景；每段 1--10 s & RGB-D 视频与手工轨迹点 \\
-    \textbf{IMPACT}\cite{impact2026} & 真实 & 112 试验；13 人；39.5 h & 多视角 RGB-D、组件状态、纠错标注 \\
-    \textbf{REASSEMBLE}\cite{reassemble2025} & 真实 & 4,551 示范；17 对象；781 min & 多视角 RGB、事件、力/力矩、音频 \\
+    DyCheck & 真实动态观测、相机、部分深度和跨帧关键点 &
+    验证真实观测下的留出时刻读出和可见区域恢复；在有参考的帧和区域内计算误差。 \\
+    \hline
+    PointOdyssey & 动作捕捉驱动的合成 RGB-D、二维与三维轨迹及可见性 &
+    受控采样与遮挡、状态成分对照、再观测更新；补充检验同类轨迹的外推。 \\
+    \hline
+    Syn4D & 动画驱动的多视角图像、深度与稠密三维轨迹 &
+    检验运动歧义、历史修订和动画片段的外推误差及区间覆盖。 \\
+    \hline
+    Kubric MOVi-B\newline （每段 24 帧，12 帧/秒） & 刚体仿真视频；逐帧三维位置、姿态、速度及碰撞事件 &
+    按无接触、跨接触、接触后三组检验外推误差与可靠时域；用三维轨迹作参考。 \\
+    \hline
+    受控抛体序列（拟构造） & 给定重力、无接触；相机投影或渲染，解析三维位置与速度 &
+    分离初态估计误差与演化误差，检验常速度外推遇到重力加速时的误差随时长变化。 \\
     \hline
   \end{tabularx}}
 \end{table}
@@ -420,32 +403,36 @@
 
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,labelsep=0.3em,
     itemsep=0.8ex,topsep=0.4ex,parsep=0pt]
-    \item \textbf{数据条件与验证安排。}
-    按各项研究所需的观测和标注选择公开数据；关系状态或变化时刻缺少参考时，采用受控序列补充验证。
-
-    \item \textbf{计算资源与实验周期。}
-    拟通过局部候选关系建图限制待检验边数，对比局部更新和整体重置的精度、耗时与峰值显存，并记录这些指标随节点数和候选边数的变化，以评估方法的可扩展性。
-
-    \item \textbf{补充验证与变量控制。}
-    公开数据上的分项评测为主；若开展实机补充验证，将记录观测配置和动作条件，通过重复试验检验稳定性。
+  \item \textbf{不同运动来源对外推规律与模型泛化的影响。}
+  问题在于：动作捕捉或动画驱动轨迹与真实物理动力学遵循不同的生成机制，单一外推模型难以在所有运动类别中保持一致优势。解决办法是：在建模上采用“物理运动基线加轻量加速度残差”的演化结构以降低跨机制过拟合风险；在验证上将动画轨迹、无接触重力运动与刚体接触仿真分组对照，借助常速度与常加速度基线明确不同运动条件下的适用范围与接触失效边界。
+  \item \textbf{真实场景观测歧义与三维参考真值不完备。}
+  问题在于：真实拍摄数据通常缺少全场景稠密三维轨迹与被遮挡区域的真值，直接评估难以剥离观测歧义与先验偏置。解决办法是：先依托 PointOdyssey 与 Syn4D 等合成序列的完整三维真值，系统控制采样间隔、遮挡范围与测量噪声，深入检验可辨识性与恢复机制；在 DyCheck 等真实序列上，则将共可见区域的显式参考评测与多视角重投影一致性、跨帧循环一致性等几何约束相结合，实现对真实动态恢复质量的综合检验。
+  \item \textbf{流式局部更新的时空范围界定与计算开销权衡。}
+  问题在于：回溯窗口过窄会遗漏受再观测约束的历史偏差，范围过大则会增加在线更新延迟并扰动稳定区估计。解决办法是：依据跨时刻对应置信度、连续新息门限与邻域运动相容性自适应确定活动节点集与时间支撑，通过边界接续与锚点保持项抑制非目标区漂移；同时对比不同回溯窗口下受影响区误差改善、稳定区偏移、计算耗时及显存占用，确定兼顾精度与效率的窗口策略。
+  \item \textbf{预测区间在不同运动条件与长时距下的校准失准。}
+  问题在于：跨运动机制或强非线性演化下，仅靠初态协方差线性传播往往导致预测区间覆盖不足或随时间过度扩张。解决办法是：联合传播初态不确定性与经验过程残差，并基于序列级独立校准集执行分时距越界分数校准；按运动类别、遮挡程度与预测时长分组检验覆盖率及区间宽度，并结合补充观测触发机制控制长时距预测的不确定性风险。
 \end{enumerate}
 
+\Needspace{280pt}
 \npuTemplateHeading{3.研究计划及预期成果}
 \npuSchedule{%
-  \textbf{2026.10--2027.03} & 完成开题及相关文献梳理，整理 CoFuse4D 的稿件和实验记录，完善 PS-VLA 并按进展推进投稿。建立实验基线，研究观测置信度约束的连续运动恢复，开展初步比较。形成开题报告、实验基线和阶段论文稿件。 \\[3pt]\hline
-  \textbf{2027.04--2027.09} & 完善不确定性感知的连续时间场景表征，分析采样和观测质量的影响；研究连续运动引导的空间归属与结构组织，开展多场景比较和关键消融。形成方法实现、实验分析及阶段研究稿件。 \\[3pt]\hline
-  \textbf{2027.10--2028.03} & 研究结构约束关系变化后的运动维护与局部更新，开展公开序列上的比较及历史保持、约束重配置消融；并行开展动态初始条件下的动作后果预测建模。形成结构关系适应和动作预测的阶段方法及实验结果。 \\[3pt]\hline
-  \textbf{2028.04--2028.10} & 完善公开交互数据上的动作响应预测验证，开展模型衔接、误差传递和失败情形分析；整理研究成果，完成博士学位论文撰写与修改，按学校安排推进送审及答辩。形成研究原型、可复核验证协议及论文。 \\
+  \textbf{2026.10--2027.03} & 完成开题论证与 CoFuse4D 前期结果整理，建立留出评测和观测扰动协议；搭建连续恢复与尾段外推基线。 \\[3pt]\hline
+  \textbf{2027.04--2027.09} & 完成研究内容一的观测支持与自由度配置实验，拟投稿论文一（帧间运动可辨识性与恢复）；并行开展联合状态对照。 \\[3pt]\hline
+  \textbf{2027.10--2028.01} & 完成研究内容二的状态消融与双任务检验，拟投稿论文二（几何与运动联合表征）；实现局部平滑与外推接口，开始撰写学位论文。 \\[3pt]\hline
+  \textbf{2028.02--2028.04} & 完成研究内容三的再观测与历史一致性实验，拟投稿论文三（流式局部历史修正）；并行开展连续与固定步长外推对照及区间校准。 \\[3pt]\hline
+  \textbf{2028.05--2028.07} & 完成研究内容四的分时距外推与联合验证，拟投稿论文四（误差传播、区间校准与可靠时域）；完成学位论文初稿。 \\[3pt]\hline
+  \textbf{2028.08--2028.10} & 补充复核实验，修改学位论文，按学校规定完成送审与答辩。 \\
 }
 
+\Needspace{14\baselineskip}
 \subsection{预期创新点及成果形式}
 
-本课题预期形成连续动态世界模型构建方法及研究原型，积累可复核的比较、消融与误差分析结果，形成学术论文和博士学位论文。拟取得的创新性认识与方法进展如下，其有效性和成立范围通过上述验证确定。
+预期成果包括连续时间世界模型原型、公开数据验证协议、分项投稿论文和博士学位论文。拟研究的创新点如下：
 
-（1）\textbf{观测支持与时间表达能力的联合配置机制。}在 CoFuse4D 连续运动恢复基础上，进一步估计由观测条件决定的运动后验，检验采样间隔和观测可靠性对运动估计误差及区间覆盖率的影响。
+（1）\textbf{观测支持驱动的连续运动自由度配置与可辨识性检验方法。}建立采样分布、空间可见性与测量噪声容限同帧间运动歧义之间的定量检验关系，提出基于局部残差正交敏感性的时间样条自由度配置策略，实现可辨识运动恢复与先验插值成分的明确区分。
 
-（2）\textbf{连续运动与空间归属的双向约束机制。}借鉴 MovingParts 的运动分组思路，利用连续运动检验历史身份关联，再由软归属限定运动约束的共享范围，检验遮挡和短时共动下纠正错误关联的能力。
+（2）\textbf{面向三维读出与短期预测的联合表征及经验充分性检验。}以同段历史的直接读出为参照，对照学习式潜在状态和各显式几何状态，在给定观测条件、短时距和容差下检验位置、速度与邻域相对运动的贡献，确定两项任务可共用的状态成分。
 
-（3）\textbf{结构约束关系变化下运动维护与历史延续的协调机制。}在 GauSTAR 等局部几何更新工作的基础上，将约束类型及有效时段纳入显式维护，检验关系改变时局部重配置能否同时恢复变化区域并保留稳定区域的历史。此项为拟重点验证的创新。
+（3）\textbf{再观测证据引导的局部历史平滑与一致性维护机制。}面向流式遮挡与再观测场景，提出依据对应一致性与邻域运动相容性界定回溯时空范围的局部平滑方法，在有效修正受影响区历史偏差的同时，将稳定区域的历史偏移控制在一致性边界内。
 
-（4）\textbf{基于连续运动与有效结构约束的动作响应预测。}拟结合部件运动、跨时刻归属、有效约束及交互历史，预测给定动作下的三维轨迹。分别扰动起点速度、部件归属和约束，分析哪些状态影响预测，以及误差如何随预测时长变化并在部件间传播。
+（4）\textbf{基于误差解耦与分时距校准的可靠预测时域刻画方法。}通过系统解耦初态估计误差、动力学演化偏差与多步推演路径差异，并结合联合不确定性传播与独立区间校准，构建按运动机制与误差容限定量界定可靠预测时域的评估体系。

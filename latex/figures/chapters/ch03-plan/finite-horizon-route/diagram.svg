@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="690" viewBox="0 0 1320 690"
+     role="img" aria-labelledby="title description" data-figure="ch03.finite-horizon-route">
+  <title id="title">无新增观测条件下的连续时间外推与时域评估路线</title>
+  <desc id="description">从冻结观测后的共同状态出发，按实际时间连续推演，并将起点不确定性与演化残差传播为预测区间。下方示意同一目标时刻的推演一致性对照和可靠时域的判断。</desc>
+  <style>
+    .heading { font-size: 31px; font-family: SimHei; fill: #124F8A; }
+    .body { font-size: 27px; font-family: SimSun; fill: #183B61; }
+    .note { font-size: 25px; font-family: SimSun; fill: #365871; }
+    .heading, .body, .note { text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L11 6L0 12Z" fill="#2E70B2"/>
+    </marker>
+  </defs>
+
+  <g id="pipeline">
+    <g fill="#F1F7FC" stroke="#A8C5E3" stroke-width="2">
+      <rect x="8" y="8" width="296" height="136" rx="9"/><rect x="344" y="8" width="296" height="136" rx="9"/>
+      <rect x="680" y="8" width="296" height="136" rx="9"/><rect x="1016" y="8" width="296" height="136" rx="9"/>
+    </g>
+    <g class="heading">
+      <text x="156" y="48">固定最新状态</text><text x="492" y="48">连续时间演化</text>
+      <text x="828" y="48">传播不确定性</text><text x="1164" y="48">分时长检验</text>
+    </g>
+    <g class="body">
+      <text x="156" y="91">位置、速度与邻域运动</text><text x="156" y="126">不再接入后续观测</text>
+      <text x="492" y="91">常速度与局部演化</text><text x="492" y="126">读出几何与轨迹</text>
+      <text x="828" y="91">起点采样与过程扰动</text><text x="828" y="126">用独立序列校准区间</text>
+      <text x="1164" y="91">对照后续参考轨迹</text><text x="1164" y="126">误差、覆盖率、宽度</text>
+    </g>
+    <g fill="none" stroke="#2E70B2" stroke-width="3.2" marker-end="url(#arrow)">
+      <path d="M304 77H344"/><path d="M640 77H680"/><path d="M976 77H1016"/>
+      <path d="M492 144V173H328V191"/><path d="M1164 144V173H992V191"/>
+    </g>
+  </g>
+
+  <g id="forecast-composition">
+    <rect x="8" y="191" width="640" height="359" rx="10" fill="#FBFDFF" stroke="#A8C5E3" stroke-width="2"/>
+    <text class="heading" x="328" y="235">同一起点、同一终点时刻</text>
+    <path d="M91 275V488H594" fill="none" stroke="#7893A7" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M244 274V489M553 266V489" stroke="#7893A7" stroke-width="2" stroke-dasharray="6 6"/>
+    <path d="M244 412C319 373 426 311 553 283V427C449 409 331 395 244 412Z" fill="#D6E8F7"/>
+    <path d="M118 441C153 438 182 428 244 412" fill="none" stroke="#516C84" stroke-width="3.5"/>
+    <path d="M244 412C356 391 448 356 553 333" fill="none" stroke="#1E659F" stroke-width="3.5"/>
+    <path d="M244 412C283 410 310 406 343 398S422 380 446 379S518 374 553 367" stroke="#547D9F" stroke-width="3.5" fill="none" stroke-dasharray="8 5"/>
+    <g fill="#547D9F" stroke="#FFFFFF" stroke-width="2">
+      <circle cx="343" cy="398" r="6"/><circle cx="446" cy="379" r="6"/><circle cx="553" cy="367" r="6"/>
+    </g>
+    <circle cx="244" cy="412" r="7" fill="#516C84"/>
+    <circle cx="553" cy="333" r="7" fill="#1E659F"/>
+    <g class="note">
+      <text x="144" y="290">位置分量</text><text x="454" y="310">预测区间</text>
+      <text x="397" y="345">一次长步</text><text x="432" y="442">多次短步</text>
+      <text x="244" y="524">预测起点</text><text x="535" y="524">目标时刻</text>
+    </g>
+  </g>
+
+  <g id="reliable-horizon">
+    <rect x="672" y="191" width="640" height="359" rx="10" fill="#FBFDFF" stroke="#A8C5E3" stroke-width="2"/>
+    <text class="heading" x="992" y="235">按预测时长确定可靠范围</text>
+    <rect x="757" y="273" width="294" height="170" fill="#E7F2FB"/>
+    <path d="M757 268V443H1253" fill="none" stroke="#7893A7" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M757 344H1241M1051 268V469" fill="none" stroke="#7294AF" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M789 420L875 409L963 391L1051 366L1139 322L1227 294" stroke="#2E70B2" stroke-width="3.5" fill="none"/>
+    <g fill="#2E70B2" stroke="#FFFFFF" stroke-width="2">
+      <circle cx="789" cy="420" r="7"/><circle cx="875" cy="409" r="7"/><circle cx="963" cy="391" r="7"/>
+      <circle cx="1051" cy="366" r="7"/><circle cx="1139" cy="322" r="7"/><circle cx="1227" cy="294" r="7"/>
+    </g>
+    <g class="note">
+      <text x="809" y="294">轨迹误差</text><text x="1169" y="374">误差容差</text>
+      <text x="1045" y="493">最大通过时长</text><text x="1213" y="472">时长</text>
+      <text x="991" y="530">同时检查覆盖率与宽度；曲线为机制示意</text>
+    </g>
+    <path d="M785 456V464H1051V456" fill="none" stroke="#547D9F" stroke-width="2.5"/>
+  </g>
+
+  <g id="error-isolation">
+    <rect x="8" y="578" width="1304" height="104" rx="9" fill="#EAF2FA" stroke="#A8C5E3" stroke-width="2"/>
+    <path d="M660 595V665" stroke="#A8C5E3" stroke-width="2"/>
+    <text class="heading" x="334" y="619">隔离初态误差</text>
+    <text class="body" x="334" y="659">固定演化模型，分别扰动位置与速度</text>
+    <text class="heading" x="986" y="619">诊断演化模型差异</text>
+    <text class="body" x="986" y="659">固定初态，对照固定步长与连续推演</text>
+  </g>
+</svg>
